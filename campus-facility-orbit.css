@@ -1,0 +1,20 @@
+/* Campus right-side facility orbit only. Existing grid, focus image and other sections are untouched. */
+#campus #campus-facility-orbit{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:30px minmax(0,1fr);gap:7px;height:388px;min-width:0;align-self:stretch;font-family:Outfit,Manrope,Arial,sans-serif;isolation:isolate}
+#campus .facility-orbit-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px;color:var(--ink)}
+#campus .facility-orbit-heading{font-size:13px;font-weight:500;white-space:nowrap;color:#173333;text-shadow:0 1px 6px #fff}
+#campus .facility-orbit-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+#campus .facility-orbit-counter{font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.045em;color:#173333;text-shadow:0 1px 6px #fff;margin-right:2px;white-space:nowrap}
+#campus .facility-orbit-stage{position:relative;min-height:0;min-width:0;perspective:900px;isolation:isolate;overflow:hidden}
+#campus .facility-orbit-card{position:absolute;top:50%;left:50%;width:calc(100% - 16px);height:60px;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0;padding:10px 13px;border-radius:19px;border:1px solid rgba(255,255,255,.68);color:var(--ink);background:linear-gradient(145deg,rgba(253,252,247,.93),rgba(237,240,231,.87));box-shadow:5px 7px 15px rgba(21,44,38,.21),-3px -3px 10px rgba(255,255,255,.38),inset 0 1px 1px #fff9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 13px/1.25 Outfit,Manrope,Arial,sans-serif;transform-origin:center;transform:translate(-50%,-50%) translate3d(var(--orbit-x,0px),var(--orbit-y,0px),var(--orbit-z,0px)) rotateX(var(--orbit-tilt,0deg)) scale(var(--orbit-scale,1));opacity:var(--orbit-opacity,1);z-index:var(--orbit-depth,3);transition:transform .58s cubic-bezier(.22,.75,.22,1),opacity .4s ease,height .48s cubic-bezier(.22,.75,.22,1),background .35s,box-shadow .35s;overflow:hidden;cursor:default}
+#campus .facility-orbit-card.is-active{height:156px;justify-content:center;padding:15px 16px;gap:9px;background:linear-gradient(145deg,rgba(253,252,247,.98),rgba(239,241,233,.95));box-shadow:8px 10px 23px rgba(21,44,38,.25),-4px -4px 12px rgba(255,255,255,.46),inset 0 1px 1px #fff;border-color:#ffffffe0}
+#campus .facility-orbit-top{display:flex;align-items:center;gap:11px;min-width:0}
+#campus .facility-orbit-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#e4c984;background:linear-gradient(145deg,#247465,#104b48);box-shadow:inset 0 1px 2px #ffffff33,2px 3px 6px #17333324}
+#campus .facility-orbit-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#campus .facility-orbit-title{font:500 15px/1.16 Outfit,Manrope,Arial,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+#campus .facility-orbit-card.is-active .facility-orbit-title{font-size:21px;letter-spacing:-.035em}
+#campus .facility-orbit-card.is-active .facility-orbit-icon{width:39px;height:39px}
+#campus .facility-orbit-description{display:none;color:#435a55;font:500 13px/1.43 Outfit,Manrope,Arial,sans-serif;letter-spacing:0}
+#campus .facility-orbit-card.is-active .facility-orbit-description{display:block}
+#campus .facility-orbit-card[data-facility-hidden="true"]{pointer-events:none}
+@media(max-width:580px){#campus #campus-facility-orbit{height:375px}#campus .facility-orbit-card.is-active{height:156px;padding:13px 14px}#campus .facility-orbit-card.is-active .facility-orbit-title{font-size:19px}#campus .facility-orbit-heading{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#campus .facility-orbit-card,
