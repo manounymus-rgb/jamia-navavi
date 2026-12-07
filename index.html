@@ -1002,7 +1002,7 @@ document.addEventListener('visibilitychange',sync);window.jamiaMediaChange(reduc
   var tagSize=parseFloat(getComputedStyle(tagline).fontSize);
   if(naturalWidth>0&&tagSize>0){
    var target=Math.max(1,titleRight-leadLeft);
-   var tagLimit=Math.min(52,titlePx*1.10);
+   var tagLimit=Math.min(68,titlePx*1.40); /* Serif glyphs need more natural size to reach the same optical edge. */
    var tagPx=Math.min(tagLimit,tagSize*target/naturalWidth);
    heading.style.setProperty("--jamia-tagline-fit",tagPx.toFixed(3)+"px");
    var end=second.getBoundingClientRect().right;
