@@ -50,8 +50,8 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   var nav=document.getElementById("nav");
   if(!nav)return;
   var home=window.location.pathname==="/"||window.location.pathname==="/index.html";
-  var sections={"/global.html":"#global","/institutions.html":"#institutions","/news.html":"#news"};
-  var links=nav.querySelectorAll('a[href="/global.html"],a[href="/institutions.html"],a[href="/news.html"]');
+  var sections={"/global.html":"#global","/institutions.html":"#institutions","/news.html":"#news","/campus.html":"#campus"};
+  var links=nav.querySelectorAll('a[href="/global.html"],a[href="/institutions.html"],a[href="/news.html"],a[href="/campus.html"]');
   for(var i=0;i<links.length;i++){
     var section=sections[links[i].getAttribute("href")];
     if(section)links[i].setAttribute("href",home?section:"/"+section);
@@ -323,4 +323,29 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   card.addEventListener('focusout',function(e){if(!card.contains(e.relatedTarget)){focused=false;sync();}});
   if(reduce.addEventListener)reduce.addEventListener('change',sync);
   else if(reduce.addListener)reduce.addListener(sync);
+})();
+
+
+/* Global engagement: official links on the existing map labels only. */
+(function(){
+  var links={
+    "jge-gaziantep":"https://www.gibtu.edu.tr/",
+    "jge-tunis":"https://uz.rnu.tn/",
+    "jge-doha":"https://www.dohadictionary.org/",
+    "jge-serbia":"https://fis.edu.rs/",
+    "jge-mexico":"https://uidal.edu.mx/",
+    "jge-florida":"https://usa.edu.eu/"
+  };
+  Object.keys(links).forEach(function(key){
+    var name=document.querySelector("#global .jge-labels ."+key+" > strong");
+    if(!name||name.querySelector("a"))return;
+    var a=document.createElement("a");
+    a.className="jge-official-link";
+    a.href=links[key];
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    a.style.cssText="color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;display:inline;pointer-events:auto";
+    while(name.firstChild)a.appendChild(name.firstChild);
+    name.appendChild(a);
+  });
 })();
