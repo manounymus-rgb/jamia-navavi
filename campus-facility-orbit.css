@@ -1,20 +1,132 @@
-/* Campus right-side facility orbit only. Existing grid, focus image and other sections are untouched. */
-#campus #campus-facility-orbit{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:30px minmax(0,1fr);gap:7px;height:388px;min-width:0;align-self:stretch;font-family:Outfit,Manrope,Arial,sans-serif;isolation:isolate}
-#campus .facility-orbit-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px;color:var(--ink)}
-#campus .facility-orbit-heading{font-size:13px;font-weight:500;white-space:nowrap;color:#173333;text-shadow:0 1px 6px #fff}
-#campus .facility-orbit-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
-#campus .facility-orbit-counter{font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.045em;color:#173333;text-shadow:0 1px 6px #fff;margin-right:2px;white-space:nowrap}
-#campus .facility-orbit-stage{position:relative;min-height:0;min-width:0;perspective:900px;isolation:isolate;overflow:hidden}
-#campus .facility-orbit-card{position:absolute;top:50%;left:50%;width:calc(100% - 16px);height:60px;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0;padding:10px 13px;border-radius:19px;border:1px solid rgba(255,255,255,.68);color:var(--ink);background:linear-gradient(145deg,rgba(253,252,247,.93),rgba(237,240,231,.87));box-shadow:5px 7px 15px rgba(21,44,38,.21),-3px -3px 10px rgba(255,255,255,.38),inset 0 1px 1px #fff9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 13px/1.25 Outfit,Manrope,Arial,sans-serif;transform-origin:center;transform:translate(-50%,-50%) translate3d(var(--orbit-x,0px),var(--orbit-y,0px),var(--orbit-z,0px)) rotateX(var(--orbit-tilt,0deg)) scale(var(--orbit-scale,1));opacity:var(--orbit-opacity,1);z-index:var(--orbit-depth,3);transition:transform .58s cubic-bezier(.22,.75,.22,1),opacity .4s ease,height .48s cubic-bezier(.22,.75,.22,1),background .35s,box-shadow .35s;overflow:hidden;cursor:default}
-#campus .facility-orbit-card.is-active{height:156px;justify-content:center;padding:15px 16px;gap:9px;background:linear-gradient(145deg,rgba(253,252,247,.98),rgba(239,241,233,.95));box-shadow:8px 10px 23px rgba(21,44,38,.25),-4px -4px 12px rgba(255,255,255,.46),inset 0 1px 1px #fff;border-color:#ffffffe0}
-#campus .facility-orbit-top{display:flex;align-items:center;gap:11px;min-width:0}
-#campus .facility-orbit-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#e4c984;background:linear-gradient(145deg,#247465,#104b48);box-shadow:inset 0 1px 2px #ffffff33,2px 3px 6px #17333324}
-#campus .facility-orbit-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-#campus .facility-orbit-title{font:500 15px/1.16 Outfit,Manrope,Arial,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
-#campus .facility-orbit-card.is-active .facility-orbit-title{font-size:21px;letter-spacing:-.035em}
-#campus .facility-orbit-card.is-active .facility-orbit-icon{width:39px;height:39px}
-#campus .facility-orbit-description{display:none;color:#435a55;font:500 13px/1.43 Outfit,Manrope,Arial,sans-serif;letter-spacing:0}
-#campus .facility-orbit-card.is-active .facility-orbit-description{display:block}
-#campus .facility-orbit-card[data-facility-hidden="true"]{pointer-events:none}
-@media(max-width:580px){#campus #campus-facility-orbit{height:375px}#campus .facility-orbit-card.is-active{height:156px;padding:13px 14px}#campus .facility-orbit-card.is-active .facility-orbit-title{font-size:19px}#campus .facility-orbit-heading{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#campus .facility-orbit-card,
+/* Homepage facilities only — isolated from all other sections. */
+#campus.jf-home{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#d4e7df 0%,#f3f2ed 19%,#faf9f6 100%);padding:clamp(54px,7vw,106px) max(5%,calc((100% - 1280px)/2)) clamp(76px,8vw,120px);border-radius:0;box-shadow:none}
+#campus.jf-home> :not(.jf-showcase){display:none!important}
+#campus.jf-home:before{display:none!important}
+#campus.jf-home:after{content:none;display:none}
+#campus .jf-showcase{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,6vw,92px);align-items:center;max-width:1280px;margin:0 auto;width:100%}
+#campus .jf-copy{min-width:0;padding:0}
+#campus .jf-kicker{display:flex;align-items:center;gap:14px;color:#594719;font:700 13px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 22px}
+#campus .jf-kicker:after{content:"";height:1px;width:53px;background:#92773f}
+#campus .jf-title{font:700 clamp(30.6px,3.96vw,57.6px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;color:#083a3c;margin:0 0 22px;overflow-wrap:break-word}
+#campus .jf-desc{font:500 clamp(15px,1.35vw,19px)/1.65 "Plus Jakarta Sans",sans-serif;color:#294b48;max-width:39ch;margin:0 0 28px;text-wrap:pretty}
+#campus .jf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+
+
+
+
+
+#campus .jf-visual{position:relative;isolation:isolate;min-width:0;padding:9% 0 0}
+#campus .jf-visual:before{content:"";position:absolute;inset:0 0 13% 13%;background:var(--jf-backdrop-image,url("campus.webp")) center/cover no-repeat;border-radius:64px 64px 24px 64px;z-index:-1;filter:blur(14px);clip-path:inset(0 round 64px 64px 24px 64px)}
+#campus .jf-figure{position:relative;margin:0 8% 0 0;aspect-ratio:1.5;overflow:hidden;border-radius:60px 32px 60px 32px;background:#d3e1d9}
+#campus .jf-figure img{width:100%;height:100%;display:block;object-fit:cover}
+#campus .jf-outline{position:absolute;inset:5% 4% 9% 29%;border:1px solid #ffffffb0;border-radius:38px;pointer-events:none}
+#campus .jf-caption{display:block;font:500 11px/1.4 "Plus Jakarta Sans",sans-serif;color:#65716d;margin:10px 8% 0 0;text-align:right}
+#campus .jf-nav{display:flex;align-items:center;justify-content:center;gap:8px;margin:13px 0 0}
+#campus .jf-arrow{width:40px;height:40px;border:1px solid #b8cec5;background:#faf9f6;border-radius:50%;color:#0c5c60;font:600 21px/1 Manrope,sans-serif;cursor:pointer}
+#campus .jf-arrow:hover{background:#dcece5}
+#campus .jf-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:300px;gap:2px}
+#campus .jf-dot{width:17px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+#campus .jf-dot:before{content:"";width:6px;height:6px;background:#b1bcb6;border-radius:50%}
+#campus .jf-dot[aria-current="true"]:before{width:14px;border-radius:5px;background:#0c5c60}
+#campus .jf-count{font:700 11px/1.5 Manrope,sans-serif;color:#65716d;white-space:nowrap;letter-spacing:.08em}
+#campus .jf-showcase button:focus-visible,#campus .jf-showcase a:focus-visible{outline:2px solid #0c5c60;outline-offset:4px}
+@media(max-width:800px){#campus.jf-home{padding:54px 6% 78px}#campus .jf-showcase{grid-template-columns:1fr;gap:32px}#campus .jf-figure{border-radius:34px 20px 34px 20px}#campus .jf-visual:before{border-radius:38px}#campus .jf-outline{border-radius:25px}}
+@media(max-width:440px){#campus .jf-nav{gap:4px;flex-wrap:wrap}#campus .jf-dots{max-width:255px}#campus .jf-dot{width:15px}#campus .jf-arrow{width:36px;height:36px}}
+
+/* Preserve the original photo reveal; trigger text from its own viewport position. */
+@media(prefers-reduced-motion:no-preference){
+  .js main > #campus.jf-home.reveal > .jf-showcase > .jf-right{
+    opacity:0;transform:translateY(16px);transition:opacity .65s,transform .65s;
+  }
+  .js main > #campus.jf-home.reveal:is(.show,:focus-within) > .jf-showcase > .jf-right{
+    opacity:1;transform:none;
+  }
+  #campus.jf-home .jf-copy.jf-copy-motion > :is(.jf-kicker,[aria-live],.jf-actions){
+    opacity:0;transform:translateY(16px);transition:opacity .65s,transform .65s;
+  }
+  #campus.jf-home .jf-copy.jf-copy-motion:is(.jf-copy-visible,:focus-within) > :is(.jf-kicker,[aria-live],.jf-actions){
+    opacity:1;transform:none;
+  }
+  #campus.jf-home .jf-copy.jf-copy-motion.jf-copy-visible > [aria-live]{transition-delay:80ms}
+  #campus.jf-home .jf-copy.jf-copy-motion.jf-copy-visible > .jf-actions{transition-delay:160ms}
+  #campus.jf-home .jf-copy.jf-copy-motion:focus-within > *{transition-delay:0ms}
+}
+@media(prefers-reduced-motion:reduce){
+  #campus.jf-home .jf-copy > :is(.jf-kicker,[aria-live],.jf-actions){opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* Facilities CTA: match the approved Institutions button without affecting any other CTA. */
+#campus .jf-actions > a.jn-btn.jf-next{
+  min-height:45px;padding-inline:25px;box-shadow:4px 5px 13px #193d3424;
+  background:var(--goldlight,#e8c77e);color:#173333;border-color:transparent;
+  transition:transform .25s,box-shadow .25s,background .25s;
+}
+#campus .jf-actions > a.jn-btn.jf-next:hover{
+  background:#d6b566;box-shadow:4px 5px 13px #193d3424;
+}
+#campus .jf-actions > a.jn-btn.jf-next:focus-visible{outline:2px solid #b18a43;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  #campus .jf-actions > a.jn-btn.jf-next:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #campus .jf-actions > a.jn-btn.jf-next{transition:none!important}
+  #campus .jf-actions > a.jn-btn.jf-next:hover{transform:none}
+}
+
+/* Facilities photo: remove only the decorative white outline. */
+#campus .jf-outline{display:none}
+
+/* Keep blur clipped to the existing rear-card silhouette on mobile. */
+@media(max-width:800px){#campus .jf-visual:before{clip-path:inset(0 round 38px)}}
+
+/* Facilities only: restrained neumorphic depth, preserving dimensions and layout. */
+#campus .jf-arrow{
+  background:#a5cec3;
+  border-color:transparent;
+  box-shadow:4px 4px 9px rgba(48,96,86,.27),-4px -4px 9px rgba(222,245,237,.55);
+}
+#campus .jf-arrow:hover{background:#afd5ca;box-shadow:4px 5px 10px rgba(48,96,86,.31),-4px -4px 9px rgba(222,245,237,.65)}
+#campus .jf-arrow:active{background:#9bc5ba;box-shadow:inset 3px 3px 6px rgba(48,96,86,.25),inset -3px -3px 6px rgba(222,245,237,.52)}
+#campus .jf-dots{
+  border-radius:999px;
+  background:#95bfb4;
+  box-shadow:inset 2px 2px 5px rgba(48,96,86,.2),inset -2px -2px 5px rgba(222,245,237,.45);
+}
+#campus .jf-dot:before{background:#c0dcd3;box-shadow:0 1px 2px rgba(48,96,86,.16)}
+#campus .jf-dot[aria-current="true"]:before{background:#0c5c60}
+#campus .jf-figure{box-shadow:7px 9px 21px rgba(33,76,68,.19),-3px -3px 12px rgba(222,245,237,.20)}
+#campus .jf-visual:after{
+  content:"";position:absolute;inset:0 0 13% 13%;
+  border-radius:64px 64px 24px 64px;z-index:-1;pointer-events:none;
+  box-shadow:inset 3px 3px 10px rgba(235,250,243,.24),inset -3px -3px 10px rgba(42,85,76,.12);
+}
+@media(max-width:800px){#campus .jf-visual:after{border-radius:38px}}
+#campus .jf-actions > a.jn-btn.jf-next{
+  box-shadow:4px 5px 13px rgba(25,61,52,.20),-3px -3px 9px rgba(242,247,226,.38);
+}
+#campus .jf-actions > a.jn-btn.jf-next:hover{
+  box-shadow:5px 6px 14px rgba(25,61,52,.23),-3px -3px 9px rgba(242,247,226,.43);
+}
+
+/* Facilities slider only: reserve the tallest title and description at every width. */
+#campus .jf-copy > [aria-live]{
+  display:grid;grid-template-columns:minmax(0,1fr);
+}
+#campus .jf-copy > [aria-live] > .jf-title{grid-area:1/1;align-self:start;min-width:0}
+#campus .jf-copy > [aria-live] > .jf-desc{grid-area:2/1;align-self:start;min-width:0}
+#campus .jf-copy > [aria-live] > .jf-size-reserve{
+  visibility:hidden!important;pointer-events:none;user-select:none;
+}
+
+/* Facilities only: keep the reserved outer height, with natural title-to-description spacing. */
+#campus .jf-copy > [aria-live]{position:relative}
+#campus .jf-copy > [aria-live] > .jf-visible-copy{position:absolute;inset:0 0 auto;display:flow-root;min-width:0}
+#campus .jf-visible-copy > .jf-title{margin-bottom:22px}
+
+/* Facilities autoplay: preserve existing controls and layer geometry. */
+#campus .jf-nav > .jf-autoplay-toggle{flex:none;font-size:14px;line-height:1}
+#campus .jf-nav > .jf-autoplay-toggle[hidden]{display:none!important}
+#campus .jf-figure > .jf-fade-front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#campus .jf-visual > .jf-fade-rear{position:absolute;inset:0 0 13% 13%;border-radius:64px 64px 24px 64px;background-position:center;background-size:cover;background-repeat:no-repeat;z-index:-1;filter:blur(14px);clip-path:inset(0 round 64px 64px 24px 64px);pointer-events:none}
+@media(max-width:800px){#campus .jf-visual > .jf-fade-rear{border-radius:38px;clip-path:inset(0 round 38px)}}
+@media(prefers-reduced-motion:reduce){#campus .jf-fade-front,#campus .jf-fade-rear{display:none!important}}
