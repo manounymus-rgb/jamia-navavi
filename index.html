@@ -796,7 +796,16 @@ main>.section::after,main>.section.dark::after,.frame>.footer::after,.frame>.foo
 @media(max-width:500px){#global .jge-labels{grid-template-columns:1fr;gap:18px}#global .jge-atlas .jamia-global-map{aspect-ratio:2/1}#global .jge-vision{padding:16px 9px 18px}}
 </style><link rel="stylesheet" href="/jamia-pages.css"><style id="jamia-home-admissions-style">
 /* Homepage admissions only — scoped to the existing admissions anchor. */
-#admissions.jn-admission-gateway{position:relative;isolation:isolate;display:block;overflow:hidden;margin:0;padding:clamp(48px,5vw,82px) max(var(--gutter),calc((100% - 1320px)/2)) clamp(72px,8vw,120px);background:linear-gradient(180deg,#7eb5a8 0px,rgba(126,181,168,.74) 32px,rgba(126,181,168,.29) 80px,rgba(126,181,168,.07) 115px,transparent 140px),radial-gradient(ellipse at 78% 15%,#fffdf7 0%,transparent 62%),linear-gradient(180deg,#f3f0e7 0%,#f8f5ed 45%,#f4f1e7 100%);color:var(--ink)}
+/* Continuous Campus-to-Admissions canvas; only this adjacent section pair. */
+main>#institutions.jia-section+#campus.jf-home{background:linear-gradient(180deg,#b2d6ce 0%,#9fc9bd 52%,#93bfb4 64%,#b2d1c5 82%,#d9e6db 100%)}
+@media(prefers-reduced-motion:no-preference){
+  .js main>#admissions.jn-admission-gateway.reveal{opacity:1;transform:none;transition:none}
+  .js main>#admissions.jn-admission-gateway.reveal > .jn-ag-inner > .jn-ag-hero > .jn-ag-photo,
+  .js main>#admissions.jn-admission-gateway.reveal > .jn-ag-inner > .jn-ag-enquiries{opacity:0;transform:translateY(16px);transition:opacity .65s,transform .65s}
+  .js main>#admissions.jn-admission-gateway.reveal:is(.show,:focus-within) > .jn-ag-inner > .jn-ag-hero > .jn-ag-photo,
+  .js main>#admissions.jn-admission-gateway.reveal:is(.show,:focus-within) > .jn-ag-inner > .jn-ag-enquiries{opacity:1;transform:none}
+}
+#admissions.jn-admission-gateway{position:relative;isolation:isolate;display:block;overflow:hidden;margin:0;padding:clamp(48px,5vw,82px) max(var(--gutter),calc((100% - 1320px)/2)) clamp(72px,8vw,120px);background:linear-gradient(180deg,#d9e6db 0%,rgba(217,230,219,.65) 7%,rgba(217,230,219,.22) 15%,transparent 24%),radial-gradient(ellipse at 78% 15%,#fffdf7 0%,transparent 62%),linear-gradient(180deg,#f3f0e7 0%,#f8f5ed 45%,#f4f1e7 100%);color:var(--ink)}
 #admissions.jn-admission-gateway .jn-ag-inner{position:relative;z-index:2;max-width:1320px;margin:auto}
 #admissions.jn-admission-gateway .jn-ag-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,84px);align-items:center}
 #admissions.jn-admission-gateway .jn-ag-copy{min-width:0;padding-block:clamp(0px,1vw,16px)}
