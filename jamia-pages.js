@@ -44,14 +44,14 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   });
 })();
 
-/* Main navigation routes Global, Institutions and News & Events to homepage sections.
+/* Main navigation routes Global, Institutions, Campus, News & Events and Admissions to homepage sections.
    Dedicated page URLs and in-section Explore links remain independent. */
 (function(){
   var nav=document.getElementById("nav");
   if(!nav)return;
   var home=window.location.pathname==="/"||window.location.pathname==="/index.html";
-  var sections={"/global.html":"#global","/institutions.html":"#institutions","/news.html":"#news","/campus.html":"#campus"};
-  var links=nav.querySelectorAll('a[href="/global.html"],a[href="/institutions.html"],a[href="/news.html"],a[href="/campus.html"]');
+  var sections={"/global.html":"#global","/institutions.html":"#institutions","/news.html":"#news","/campus.html":"#campus","/admissions.html":"#admissions"};
+  var links=nav.querySelectorAll('a[href="/global.html"],a[href="/institutions.html"],a[href="/news.html"],a[href="/campus.html"],a[href="/admissions.html"]');
   for(var i=0;i<links.length;i++){
     var section=sections[links[i].getAttribute("href")];
     if(section)links[i].setAttribute("href",home?section:"/"+section);
