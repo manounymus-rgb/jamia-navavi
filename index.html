@@ -334,8 +334,9 @@ main>.section::after,main>.section.dark::after,.frame>.footer::after,.frame>.foo
 </style><link id="jamia-header-arabic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&display=swap">
 <style id="jamia-header-original-artwork">
 /* Homepage header brand only. Original source pixels; clip transparent margins and isolate Arabic line. */
-#home.hero>header .jn-header-emblem{position:relative;display:block;flex:none;width:58px;aspect-ratio:770/596;overflow:hidden}
-#home.hero>header .jn-header-emblem img{position:absolute;display:block;left:-31.30%;top:-7.89%;width:162.857143%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/652;object-fit:contain;filter:none;background:transparent;border:0;border-radius:0;mix-blend-mode:normal;opacity:1}
+#home.hero>header .jn-header-emblem{position:relative;display:block;flex:none;width:58px;aspect-ratio:770/596;overflow:visible;isolation:isolate}
+#home.hero>header .jn-header-emblem::before{content:"";position:absolute;inset:-34% -29%;z-index:0;pointer-events:none;background:radial-gradient(ellipse closest-side at center,rgba(255,249,234,.98) 0%,rgba(255,249,234,.94) 42%,rgba(255,249,234,.76) 60%,rgba(255,249,234,.34) 79%,rgba(255,249,234,.08) 92%,transparent 100%)}
+#home.hero>header .jn-header-emblem img{position:absolute;display:block;left:-31.30%;top:-7.89%;width:162.857143%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/652;object-fit:contain;filter:none;background:transparent;border:0;border-radius:0;mix-blend-mode:normal;opacity:1;z-index:1;clip-path:inset(7.212% 19.38% 1.377% 19.219%)}
 #home.hero>header .jn-header-arabic-art{position:relative;display:block}
 #home.hero>header .jn-header-arabic-measure{visibility:hidden}
 #home.hero>header .jn-header-arabic-crop{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:768/65;overflow:hidden;direction:ltr}
