@@ -946,10 +946,10 @@ main:has(>#news.jnh-section)+footer#contact.footer.jn-premium-footer.dark{paddin
 </style><style id="jamia-architectural-navbar">
 /* Approved immersive hero navbar: preserve campus, supplied brand artwork and all navigation destinations. */
 html{scroll-padding-top:80px}
-#home.hero>header.jn-architectural-header{position:fixed;inset:0 0 auto;z-index:100;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.5vw,24px);width:100%;max-width:none;min-height:86px;padding:12px max(var(--hero-edge),calc((100% - 1320px)/2));background:transparent;color:#fff;border:0;box-shadow:none}
+#home.hero>header.jn-architectural-header{position:absolute;inset:0 0 auto;z-index:100;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.5vw,24px);width:100%;max-width:none;min-height:86px;padding:12px max(var(--hero-edge),calc((100% - 1320px)/2));background:transparent;color:#fff;border:0;box-shadow:none}
 #home.hero>header.jn-architectural-header::before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,35,37,.99),rgba(5,37,39,.91) 42%,rgba(5,38,40,.54) 68%,rgba(5,38,40,0) 100%)}
 #home.hero>header.jn-architectural-header::after{content:"";position:absolute;bottom:0;left:var(--hero-edge);right:var(--hero-edge);height:1px;background:rgba(234,221,185,.36);pointer-events:none}
-#home.hero>header.jn-architectural-header.jn-scrolled{min-height:68px;padding-block:7px;background:#092f32;box-shadow:0 5px 24px #041e2230}
+#home.hero>header.jn-architectural-header.jn-scrolled{position:fixed;min-height:68px;padding-block:7px;background:#092f32;box-shadow:0 5px 24px #041e2230}
 #home.hero>header.jn-architectural-header.jn-scrolled::before{display:none}
 #home.hero>header.jn-architectural-header.jn-scrolled::after{left:0;right:0;background:#e8c77e35}
 #home.hero>header.jn-architectural-header .bilingual-brand{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:11px;padding-right:clamp(10px,1.2vw,20px);border-right:1px solid #e8c77e45;text-decoration:none;text-shadow:none}
@@ -1261,10 +1261,10 @@ document.addEventListener('visibilitychange',sync);window.jamiaMediaChange(reduc
 var head=document.querySelector('#home.hero>header.jn-architectural-header'),nav=document.getElementById('nav'),menu=document.getElementById('menu'),search=document.getElementById('search');
 if(!head||!nav||!menu)return;
 var mobile=window.matchMedia('(max-width:1199px)'),pending=false;
-function sync(){pending=false;head.classList.toggle('jn-scrolled',window.scrollY>48);}
+function sync(){pending=false;head.classList.toggle('jn-scrolled',head.parentElement.getBoundingClientRect().bottom<=0);}
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');nav.querySelectorAll('details').forEach(function(d){d.open=false;});}
-window.addEventListener('scroll',function(){if(!pending){pending=true;requestAnimationFrame(sync);}},{passive:true});sync();
-function onResize(){if(!mobile.matches)closeMenu();}
+window.addEventListener('scroll',function(){if(!pending){pending=true;requestAnimationFrame(sync);}},{passive:true});window.addEventListener('resize',sync);sync();
+function onResize(){if(!mobile.matches)closeMenu();sync();}
 if(mobile.addEventListener)mobile.addEventListener('change',onResize);else mobile.addListener(onResize);
 document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!head.contains(e.target))closeMenu();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')&&!nav.querySelector('details[open]')){closeMenu();menu.focus();}});
