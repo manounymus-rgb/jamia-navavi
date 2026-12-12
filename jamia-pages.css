@@ -178,8 +178,8 @@
 
 /* Homepage only — continuous colour journey, preserving all existing content and photo motion.
    Each section starts at the exact preceding section's final background colour. */
-main>#news.jnh-section+#institutions.jia-section{
-  background:linear-gradient(180deg,#e6f1eb 0%,#dcece6 23%,#d0e7df 48%,#c2dfd6 76%,#b2d6ce 100%);
+main>#academics.jamia-courses+#institutions.jia-section{
+  background:linear-gradient(180deg,#ffffff 0%,#e6f1eb 12%,#dcece6 23%,#d0e7df 48%,#c2dfd6 76%,#b2d6ce 100%);
 }
 main>#institutions.jia-section+#campus{
   background:linear-gradient(180deg,#b2d6ce 0%,#9fc9bd 52%,#7eb5a8 100%);
