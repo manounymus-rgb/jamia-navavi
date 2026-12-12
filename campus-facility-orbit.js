@@ -48,7 +48,7 @@ function canAuto(){return autoplayVisible&&!document.hidden&&!hovered&&!keyboard
 reschedule=()=>{
   stopAuto();
   if(!canAuto())return;
-  const delay=Math.max(6000,manualUntil-Date.now());
+  const delay=Math.max(3000,manualUntil-Date.now());
   autoTimer=setTimeout(()=>{autoTimer=null;if(!canAuto())return;if(Date.now()<manualUntil){reschedule();return;}show(index+1);reschedule();},delay);
 };
 el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovered=true;reschedule();}});
