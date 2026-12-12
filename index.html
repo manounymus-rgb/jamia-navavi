@@ -1415,7 +1415,20 @@ main > #tibyan-highlight.jtb-banner{--tb-gold:#e7c77a;--tb-white:#f7f8fa;positio
 #tibyan-highlight .jtb-first .jtb-amount{text-shadow:0 0 28px #f1d99822}
 @media(max-width:760px){main > #tibyan-highlight.jtb-banner{padding:29px 19px 34px}#tibyan-highlight .jtb-watermark svg{height:65%;max-width:85%}#tibyan-highlight .jtb-logo{width:116px}#tibyan-highlight .jtb-content h2{font-size:clamp(24px,5vw,34px)}#tibyan-highlight .jtb-copy{font-size:14px}#tibyan-highlight .jtb-metric dd{font-size:clamp(24px,6.4vw,35px)}#tibyan-highlight .jtb-awards .jtb-metric{--amount-size:clamp(18px,4.8vw,30px)}#tibyan-highlight .jtb-awards .jtb-first{--amount-size:clamp(20px,5.2vw,34px)}#tibyan-highlight .jtb-metric dt,#tibyan-highlight .jtb-metric-label{font-size:clamp(10px,2.65vw,13px)}}
 @media(max-width:360px){main > #tibyan-highlight.jtb-banner{padding-inline:12px}#tibyan-highlight .jtb-metrics{gap:5px}}
-@media(prefers-reduced-motion:no-preference){#tibyan-highlight .jtb-content.jtb-enter{animation:jtbContentEnter .65s ease both}@keyframes jtbContentEnter{from{opacity:.35;translate:0 12px}to{opacity:1;translate:0 0}}}
+/* Text-only scroll reveal, consistent with Courses and Departments. */
+@media(prefers-reduced-motion:no-preference){
+ #tibyan-highlight.jtb-motion-ready .jtb-reveal-unit{transition:opacity .68s cubic-bezier(.2,.65,.25,1),transform .68s cubic-bezier(.2,.65,.25,1);transition-delay:var(--jtb-reveal-delay,0ms)}
+ #tibyan-highlight.jtb-motion-ready .jtb-reveal-unit:not(.jtb-reveal-visible){opacity:0;transform:translate3d(0,18px,0)}
+ #tibyan-highlight.jtb-motion-ready .jtb-reveal-unit.jtb-reveal-visible{opacity:1;transform:none}
+ #tibyan-highlight .jtb-heading h2{--jtb-reveal-delay:65ms}
+ #tibyan-highlight .jtb-copy{--jtb-reveal-delay:130ms}
+ #tibyan-highlight .jtb-counts .jtb-metric:nth-child(1){--jtb-reveal-delay:60ms}
+ #tibyan-highlight .jtb-counts .jtb-metric:nth-child(2){--jtb-reveal-delay:120ms}
+ #tibyan-highlight .jtb-counts .jtb-metric:nth-child(3){--jtb-reveal-delay:180ms}
+ #tibyan-highlight .jtb-awards .jtb-metric:nth-child(2){--jtb-reveal-delay:60ms}
+ #tibyan-highlight .jtb-awards .jtb-first{--jtb-reveal-delay:120ms}
+ #tibyan-highlight .jtb-awards .jtb-third{--jtb-reveal-delay:180ms}
+}
 
 /* Prize hierarchy: preserve semantic ranking, place the winner visually in the center. */
 #tibyan-highlight .jtb-awards .jtb-first{grid-column:2;grid-row:1;--metal:#ffe4a3;--amount-size:clamp(27px,3.85vw,55px);position:relative;isolation:isolate}
@@ -1435,7 +1448,7 @@ main > #tibyan-highlight.jtb-banner{--tb-gold:#e7c77a;--tb-white:#f7f8fa;positio
 <div class="jtb-group"><h3>Global Participation</h3><dl class="jtb-metrics jtb-counts"><div class="jtb-metric"><dt>Countries</dt><dd aria-label="80 plus"><span aria-hidden="true">80+</span></dd></div><div class="jtb-metric"><dt>Registrations</dt><dd aria-label="700 plus"><span aria-hidden="true">700+</span></dd></div><div class="jtb-metric"><dt>Contestants</dt><dd aria-label="300 plus"><span aria-hidden="true">300+</span></dd></div></dl></div>
 <div class="jtb-group jtb-prize-group"><h3>Prize Awards</h3><ol class="jtb-metrics jtb-awards"><li class="jtb-metric jtb-first"><span class="jtb-metric-label">First Prize</span><strong class="jtb-amount">333,333</strong></li><li class="jtb-metric"><span class="jtb-metric-label">Second Prize</span><strong class="jtb-amount">111,111</strong></li><li class="jtb-metric jtb-third"><span class="jtb-metric-label">Third Prize</span><strong class="jtb-amount">55,555</strong></li></ol></div>
 </div></section>
-<script id="jamia-tibyan-banner-motion">(()=>{const root=document.querySelector("main > #tibyan-highlight.jtb-banner");if(!root||!("IntersectionObserver" in window)||!window.matchMedia||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();root.querySelector(".jtb-content").classList.add("jtb-enter")},{threshold:.15});observer.observe(root)})();</script>
+<script id="jamia-tibyan-banner-motion">(()=>{const root=document.querySelector("main > #tibyan-highlight.jtb-banner");if(!root||!("IntersectionObserver" in window)||!window.matchMedia)return;const motion=window.matchMedia("(prefers-reduced-motion: reduce)");const targets=Array.from(root.querySelectorAll(".jtb-kicker,.jtb-heading h2,.jtb-copy,.jtb-group h3,.jtb-counts dt,.jtb-counts dd,.jtb-awards .jtb-metric-label,.jtb-awards .jtb-amount"));let observer=null;function setup(){if(observer)observer.disconnect();root.classList.remove("jtb-motion-ready");targets.forEach(el=>el.classList.remove("jtb-reveal-unit","jtb-reveal-visible"));if(motion.matches||!targets.length)return;observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add("jtb-reveal-visible");else if(entry.boundingClientRect.top>=window.innerHeight||entry.boundingClientRect.bottom<=0)entry.target.classList.remove("jtb-reveal-visible")})},{threshold:[0,.12]});targets.forEach(el=>{const r=el.getBoundingClientRect();el.classList.add("jtb-reveal-unit");if(r.top<window.innerHeight&&r.bottom>0)el.classList.add("jtb-reveal-visible");observer.observe(el)});root.classList.add("jtb-motion-ready")}setup();if(motion.addEventListener)motion.addEventListener("change",setup);else if(motion.addListener)motion.addListener(setup)})();</script>
 <!-- END TIBYAN BANNER -->
 <section class="section jamia-courses" id="academics" aria-labelledby="jamia-courses-title"><div class="jamia-courses-intro"><span class="jamia-courses-kicker">OUR COURSES</span><h2 id="jamia-courses-title">Courses <span class="jamia-courses-at">@</span> Jamia</h2><p>Explore our specialised academic programmes designed to combine authentic Islamic scholarship, Qur’anic excellence, and intellectual development.</p></div><style id="jamia-course-showcase-v1">
 #academics .jamia-courses-at{color:#d6b878}
