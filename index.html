@@ -1388,10 +1388,34 @@ root.classList.add('jbi-enhanced');show(0);
 </div></section>
 <!-- BEGIN TIBYAN BANNER -->
 <style id="jamia-tibyan-banner-style">
-main > #tibyan-highlight.jtb-banner{display:block;position:relative;width:100%;max-width:none;margin:0;padding:0;aspect-ratio:2048 / 682;overflow:hidden;background:#05374d;isolation:isolate}
-#tibyan-highlight.jtb-banner > img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;object-fit:contain}
+main > #tibyan-highlight.jtb-banner{--tb-gold:#f0d397;display:grid;place-items:center;position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:none;min-height:clamp(340px,33.3vw,540px);margin:0;padding:clamp(28px,3.2vw,48px) clamp(20px,8vw,130px);overflow:hidden;border:0;border-radius:0;background:#05374d url("/tibyan-blue-banner.webp") center / cover no-repeat;color:#fff;font-family:Sora,Manrope,sans-serif;text-align:center}
+#tibyan-highlight.jtb-banner::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#001d2b14,#001d2b33 50%,#001d2b14)}
+#tibyan-highlight.jtb-banner::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("/tibyan-arch-watermark.svg") center / auto 82% no-repeat;opacity:.09}
+#tibyan-highlight .jtb-content{position:relative;width:min(100%,1120px);min-width:0;margin:auto}
+#tibyan-highlight .jtb-kicker{display:block;color:var(--tb-gold);font-size:clamp(10px,.9vw,13px);font-weight:650;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px;line-height:1.4}
+#tibyan-highlight .jtb-content h2{margin:0;color:#fff;font-family:inherit;font-size:clamp(25px,3.05vw,43px);font-weight:700;line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+#tibyan-highlight .jtb-copy{max-width:91ch;margin:10px auto 0;color:#f1f5f5;font-family:inherit;font-size:clamp(14px,1.16vw,17px);font-weight:500;line-height:1.65;text-wrap:pretty}
+#tibyan-highlight .jtb-group{margin:clamp(16px,1.7vw,25px) 0 0}
+#tibyan-highlight .jtb-group h3{font-family:inherit;font-size:clamp(15px,1.4vw,20px);font-weight:650;line-height:1.3;color:var(--tb-gold);margin:0 0 clamp(10px,1vw,15px);letter-spacing:0}
+#tibyan-highlight .jtb-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,920px);margin:0 auto;padding:0;list-style:none}
+#tibyan-highlight .jtb-metric{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:2px clamp(3px,1vw,14px)}
+#tibyan-highlight .jtb-metric+.jtb-metric{border-left:1px solid #f0d39738}
+#tibyan-highlight .jtb-metric dt,#tibyan-highlight .jtb-metric-label{font-family:inherit;font-size:clamp(11px,1.12vw,15px);font-weight:500;color:#f3f7f7;line-height:1.35;letter-spacing:0;margin:0}
+#tibyan-highlight .jtb-metric dd,#tibyan-highlight .jtb-amount{font-family:inherit;font-size:clamp(26px,3.4vw,48px);font-weight:700;color:var(--tb-gold);line-height:1.12;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums;margin:0;white-space:nowrap}
+#tibyan-highlight .jtb-counts .jtb-metric{flex-direction:column-reverse}
+#tibyan-highlight .jtb-awards .jtb-amount{font-size:clamp(22px,2.85vw,40px)}
+@media(max-width:760px){main > #tibyan-highlight.jtb-banner{padding:30px 20px;min-height:0;background-position:center}#tibyan-highlight.jtb-banner::after{background-size:auto 67%;opacity:.08}#tibyan-highlight .jtb-content h2{font-size:clamp(24px,5vw,34px)}#tibyan-highlight .jtb-copy{font-size:14px}#tibyan-highlight .jtb-group{margin-top:21px}#tibyan-highlight .jtb-metric dd{font-size:clamp(23px,6vw,34px)}#tibyan-highlight .jtb-awards .jtb-amount{font-size:clamp(18px,4.8vw,28px)}#tibyan-highlight .jtb-metric dt,#tibyan-highlight .jtb-metric-label{font-size:clamp(10px,2.6vw,13px)}}
+@media(max-width:360px){main > #tibyan-highlight.jtb-banner{padding-inline:13px}#tibyan-highlight .jtb-metric{padding-inline:2px}}
+@media(prefers-reduced-motion:no-preference){#tibyan-highlight .jtb-content.jtb-enter{animation:jtbContentEnter .65s ease both}@keyframes jtbContentEnter{from{opacity:.35;translate:0 12px}to{opacity:1;translate:0 0}}}
 </style>
-<div id="tibyan-highlight" class="jtb-banner" aria-hidden="true"><img src="/tibyan-blue-banner.webp" width="2048" height="682" loading="lazy" decoding="async" alt=""></div>
+<section id="tibyan-highlight" class="jtb-banner" aria-labelledby="jtb-banner-title">
+<div class="jtb-content">
+<div class="jtb-heading"><span class="jtb-kicker">International Highlight</span><h2 id="jtb-banner-title">Tibyan International Hifz Competition</h2><p class="jtb-copy">An international platform bringing together talented Huffaz from different countries, promoting excellence in Qur’anic memorisation, recitation, and global scholarly engagement.</p></div>
+<div class="jtb-group"><h3>Global Participation</h3><dl class="jtb-metrics jtb-counts"><div class="jtb-metric"><dt>Countries</dt><dd aria-label="80 plus"><span aria-hidden="true" data-jtb-count="80">80+</span></dd></div><div class="jtb-metric"><dt>Registrations</dt><dd aria-label="700 plus"><span aria-hidden="true" data-jtb-count="700">700+</span></dd></div><div class="jtb-metric"><dt>Contestants</dt><dd aria-label="300 plus"><span aria-hidden="true" data-jtb-count="300">300+</span></dd></div></dl></div>
+<div class="jtb-group"><h3>Prize Awards</h3><ol class="jtb-metrics jtb-awards"><li class="jtb-metric"><span class="jtb-metric-label">First Prize</span><strong class="jtb-amount">333,333</strong></li><li class="jtb-metric"><span class="jtb-metric-label">Second Prize</span><strong class="jtb-amount">111,111</strong></li><li class="jtb-metric"><span class="jtb-metric-label">Third Prize</span><strong class="jtb-amount">55,555</strong></li></ol></div>
+</div>
+</section>
+<script id="jamia-tibyan-banner-motion">(()=>{const root=document.querySelector("main > #tibyan-highlight.jtb-banner");if(!root||!("IntersectionObserver" in window)||!window.matchMedia||!window.requestAnimationFrame)return;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");if(reduced.matches)return;const stats=[...root.querySelectorAll("[data-jtb-count]")];const finish=()=>stats.forEach(el=>el.textContent=el.dataset.jtbCount+"+");const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();if(reduced.matches){finish();return}root.querySelector(".jtb-content").classList.add("jtb-enter");let start=null;function frame(t){if(reduced.matches){finish();return}if(start===null)start=t;const p=Math.min(1,(t-start)/950),ease=1-Math.pow(1-p,3);stats.forEach(el=>el.textContent=Math.round(Number(el.dataset.jtbCount)*ease)+"+");if(p<1)requestAnimationFrame(frame);else finish()}requestAnimationFrame(frame)},{threshold:.15});observer.observe(root)})();</script>
 <!-- END TIBYAN BANNER -->
 <section class="section jamia-courses" id="academics" aria-labelledby="jamia-courses-title"><div class="jamia-courses-intro"><span class="jamia-courses-kicker">OUR COURSES</span><h2 id="jamia-courses-title">Courses <span class="jamia-courses-at">@</span> Jamia</h2><p>Explore our specialised academic programmes designed to combine authentic Islamic scholarship, Qur’anic excellence, and intellectual development.</p></div><style id="jamia-course-showcase-v1">
 #academics .jamia-courses-at{color:#d6b878}
