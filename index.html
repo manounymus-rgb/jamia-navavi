@@ -1416,6 +1416,17 @@ main > #tibyan-highlight.jtb-banner{--tb-gold:#e7c77a;--tb-white:#f7f8fa;positio
 @media(max-width:760px){main > #tibyan-highlight.jtb-banner{padding:29px 19px 34px}#tibyan-highlight .jtb-watermark svg{height:65%;max-width:85%}#tibyan-highlight .jtb-logo{width:116px}#tibyan-highlight .jtb-content h2{font-size:clamp(24px,5vw,34px)}#tibyan-highlight .jtb-copy{font-size:14px}#tibyan-highlight .jtb-metric dd{font-size:clamp(24px,6.4vw,35px)}#tibyan-highlight .jtb-awards .jtb-metric{--amount-size:clamp(18px,4.8vw,30px)}#tibyan-highlight .jtb-awards .jtb-first{--amount-size:clamp(20px,5.2vw,34px)}#tibyan-highlight .jtb-metric dt,#tibyan-highlight .jtb-metric-label{font-size:clamp(10px,2.65vw,13px)}}
 @media(max-width:360px){main > #tibyan-highlight.jtb-banner{padding-inline:12px}#tibyan-highlight .jtb-metrics{gap:5px}}
 @media(prefers-reduced-motion:no-preference){#tibyan-highlight .jtb-content.jtb-enter{animation:jtbContentEnter .65s ease both}@keyframes jtbContentEnter{from{opacity:.35;translate:0 12px}to{opacity:1;translate:0 0}}}
+
+/* Prize hierarchy: preserve semantic ranking, place the winner visually in the center. */
+#tibyan-highlight .jtb-awards .jtb-first{grid-column:2;grid-row:1;--metal:#ffe4a3;--amount-size:clamp(27px,3.85vw,55px);position:relative;isolation:isolate}
+#tibyan-highlight .jtb-awards .jtb-metric:nth-child(2){grid-column:1;grid-row:1}
+#tibyan-highlight .jtb-awards .jtb-third{grid-column:3;grid-row:1}
+#tibyan-highlight .jtb-awards .jtb-first::before{content:"";position:absolute;inset:-12px -4% -12px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#e7c77a19,transparent 72%)}
+#tibyan-highlight .jtb-awards .jtb-first .jtb-metric-label{font-weight:700;color:#ffe4a3}
+#tibyan-highlight .jtb-awards .jtb-first .jtb-amount{text-shadow:0 0 22px #e7c77a46}
+#tibyan-highlight .jtb-awards .jtb-amount{min-height:clamp(38px,4.6vw,65px)}
+@media(max-width:760px){#tibyan-highlight .jtb-awards .jtb-first{--amount-size:clamp(20px,5.7vw,38px)}#tibyan-highlight .jtb-awards .jtb-amount{min-height:clamp(30px,7vw,44px)}}
+@media(max-width:360px){#tibyan-highlight .jtb-awards .jtb-first{--amount-size:20px}}
 </style>
 <section id="tibyan-highlight" class="jtb-banner" aria-labelledby="jtb-banner-title">
 <svg class="jtb-waves" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="jtb-wave-fill" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#0c687e" stop-opacity=".28"/><stop offset="1" stop-color="#001725" stop-opacity=".35"/></linearGradient><linearGradient id="jtb-wave-edge" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#16859a" stop-opacity=".22"/><stop offset="1" stop-color="#001725" stop-opacity="0"/></linearGradient></defs><path d="M0 0H510C350 20 300 70 223 131S85 210 0 235Z" fill="url(#jtb-wave-fill)"/><path d="M0 0H310C190 20 145 95 0 128Z" fill="url(#jtb-wave-edge)"/><path d="M0 465C143 474 221 539 321 584S553 655 730 680H0Z" fill="url(#jtb-wave-fill)"/><path d="M0 600C163 603 210 662 368 680H0Z" fill="#001a29" opacity=".28"/><path d="M1440 423C1280 434 1200 497 1108 558S913 649 820 680H1440Z" fill="url(#jtb-wave-fill)"/><path d="M1440 530C1304 518 1222 617 1110 650L1000 680H1440Z" fill="url(#jtb-wave-edge)"/></svg>
