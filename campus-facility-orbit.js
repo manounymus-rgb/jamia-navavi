@@ -19,7 +19,7 @@ function prepare(i){
     if(next.complete&&next.naturalWidth)next.onload();
   });
   prepared.set(i,pending);
-  pending.then(node=>{if(!node&&prepared.get(i)===pending)prepared.delete(i)});
+  pending.then(node=>{pending.readyImage=node;if(!node&&prepared.get(i)===pending)prepared.delete(i)});
   return pending;
 }
 function warmNearby(i){
@@ -95,16 +95,40 @@ function syncLive(){
   const unavailable=motionQuery.matches||!("IntersectionObserver" in window);
   liveCopy.setAttribute("aria-live",unavailable||keyboardFocused?"polite":"off");
 }
-function stopAuto(){if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}}
+let autoDue=0,autoProbe=1,probeIndex=-1;
+function stopAuto(){if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}autoDue=0;}
 function canAuto(){return autoplayVisible&&!document.hidden&&!hovered&&!keyboardFocused&&!motionQuery.matches&&("IntersectionObserver" in window);}
+/* Only commit a decoded slide on a timer tick; never let an outstanding load
+   reset the autoplay clock or change text before its matching image is ready. */
+function advanceAuto(){
+  if(requestedIndex!==index)return;
+  if(probeIndex!==index){probeIndex=index;autoProbe=1;}
+  const candidates=Array.from(new Set([1,2,autoProbe,Math.min(data.length-1,autoProbe+1)].map(offset=>normalize(index+offset)))).filter(i=>i!==index);
+  for(const i of candidates){
+    const job=prepare(i);
+    if(job.readyImage){requestSerial++;commitSlide(i,job.readyImage);autoProbe=1;return;}
+  }
+  /* If nearby images are unavailable, keep retrying them while probing
+     farther ahead on subsequent ticks, with a bounded warm cache. */
+  for(const key of prepared.keys())if(!candidates.includes(key)&&key!==requestedIndex)prepared.delete(key);
+  autoProbe=autoProbe>=data.length-1?1:autoProbe+1;
+}
 reschedule=()=>{
+  if(!canAuto()){stopAuto();return;}
+  if(autoTimer!==null&&autoDue>=manualUntil)return;
   stopAuto();
-  if(!canAuto())return;
-  const delay=Math.max(3000,manualUntil-Date.now());
-  autoTimer=setTimeout(()=>{autoTimer=null;if(!canAuto())return;if(Date.now()<manualUntil){reschedule();return;}requestSlide(index+1,true);},delay);
+  const now=Date.now();autoDue=Math.max(now+3000,manualUntil);
+  autoTimer=setTimeout(()=>{
+    autoTimer=null;autoDue=0;
+    if(!canAuto())return;
+    /* Schedule the next tick before rendering, independently of image loading. */
+    reschedule();
+    if(Date.now()>=manualUntil)advanceAuto();
+  },Math.max(0,autoDue-now));
 };
-el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovered=true;reschedule();}});
-el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hovered=false;reschedule();}});
+const autoNav=el.querySelector(".jf-nav");
+autoNav.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovered=true;reschedule();}});
+autoNav.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hovered=false;reschedule();}});
 el.addEventListener("pointerdown",()=>{keyboardMode=false;keyboardFocused=false;syncLive();reschedule();});
 document.addEventListener("keydown",e=>{if(e.key==="Tab")keyboardMode=true;},true);
 el.addEventListener("focusin",e=>{keyboardFocused=keyboardMode||e.target.matches(":focus-visible");syncLive();reschedule();});
