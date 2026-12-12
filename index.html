@@ -1289,6 +1289,38 @@ root.classList.add('jbi-enhanced');show(0);
 <article class="jal-volume" id="jal-volume-11" aria-labelledby="jal-title-11" style="--jal-leather:#826b45"><div class="jal-openbook"><div class="jal-frontispiece"><div class="jal-edition-block"><span class="jal-edition">JAMIA IMAM NAVAVI (RA)</span><span class="jal-edition jal-roman">VOLUME XI</span></div><h3 id="jal-title-11" tabindex="-1">Islam and Science</h3><span class="jal-edition">ACADEMIC DEPARTMENT</span></div><div class="jal-paper"><div class="jal-group"><h4>Areas of Study</h4><ol><li>Science in the holy Quran</li><li>Prophetic medicine</li><li>Islamic environmental</li><li>Health care in prophetic teaching</li><li>Astronomy with quran</li></ol></div></div></div></article><div class="jal-reader-nav" hidden><button type="button" class="jal-prev">Previous</button><button type="button" class="jal-close">Close volume</button><button type="button" class="jal-next">Next</button></div></div>
 <div class="jal-endmark" aria-hidden="true"></div></div></section>
 <script id="jamia-academic-library-script">(function(){'use strict';var root=document.getElementById('departments');if(!root)return;var books=Array.from(root.querySelectorAll('.jal-spine')),volumes=Array.from(root.querySelectorAll('.jal-volume')),reader=root.querySelector('.jal-reader'),nav=root.querySelector('.jal-reader-nav'),prev=root.querySelector('.jal-prev'),next=root.querySelector('.jal-next'),close=root.querySelector('.jal-close'),active=-1;if(books.length!==11||volumes.length!==11)return;root.classList.add('jal-enhanced');function show(i,scroll){active=i;books.forEach(function(b,j){b.setAttribute('aria-expanded',String(i===j))});volumes.forEach(function(v,j){v.hidden=i!==j});reader.hidden=i<0;nav.hidden=i<0;prev.disabled=i<=0;next.disabled=i>=books.length-1;if(i>=0&&scroll){var v=volumes[i],reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(v.getBoundingClientRect().bottom>window.innerHeight||v.getBoundingClientRect().top<0){v.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'})}}}books.forEach(function(b,i){b.addEventListener('click',function(ev){ev.preventDefault();show(i===active?-1:i,true);if(active>=0&&ev.detail===0){volumes[active].querySelector('h3').focus({preventScroll:true})}})});prev.addEventListener('click',function(){if(active>0){show(active-1,true);if(prev.disabled)next.focus()}});next.addEventListener('click',function(){if(active<books.length-1){show(active+1,true);if(next.disabled)prev.focus()}});close.addEventListener('click',function(){var i=active;show(-1,false);if(i>=0)books[i].focus()});root.addEventListener('keydown',function(e){if(e.key==='Escape'&&active>=0){var i=active;show(-1,false);books[i].focus()}});var initial=volumes.findIndex(function(v){return '#'+v.id===location.hash});show(initial,false)})();</script>
+
+<!-- ACADEMIC LIBRARY SCROLL MOTION: content only -->
+<style id="jamia-library-scroll-motion">
+@media(prefers-reduced-motion:no-preference){
+ #departments.jal-motion-ready .jal-intro>.jal-reveal-unit,#departments.jal-motion-ready .jal-hint.jal-reveal-unit{transition:opacity .68s cubic-bezier(.2,.65,.25,1),transform .68s cubic-bezier(.2,.65,.25,1);transition-delay:var(--jal-reveal-delay,0ms)}
+ #departments.jal-motion-ready .jal-intro>.jal-reveal-unit:not(.jal-reveal-visible):not(:focus-within),#departments.jal-motion-ready .jal-hint.jal-reveal-unit:not(.jal-reveal-visible){opacity:0;transform:translate3d(0,18px,0)}
+ #departments.jal-motion-ready .jal-intro>.jal-reveal-visible,#departments.jal-motion-ready .jal-hint.jal-reveal-visible{opacity:1;transform:none}
+ #departments .jal-intro h2{--jal-reveal-delay:65ms}
+ #departments .jal-intro p{--jal-reveal-delay:130ms}
+ /* Shelf and section surfaces stay still; each binding animates independently.
+    Keep the existing transform-based hover and selected-book lift separate. */
+ #departments.jal-motion-ready .jal-shelf-scroll.jal-reveal-unit .jal-spine{
+  transition:transform .3s ease,box-shadow .3s ease,opacity .62s cubic-bezier(.2,.65,.25,1),translate .62s cubic-bezier(.2,.65,.25,1);
+  transition-delay:0ms,0ms,var(--jal-book-delay,0ms),var(--jal-book-delay,0ms);
+ }
+ #departments.jal-motion-ready .jal-shelf-scroll.jal-reveal-unit:not(.jal-reveal-visible):not(:focus-within) .jal-spine{opacity:.08;translate:0 10px}
+ #departments.jal-motion-ready .jal-shelf-scroll.jal-reveal-visible .jal-spine,#departments.jal-motion-ready .jal-shelf-scroll:focus-within .jal-spine{opacity:1;translate:0 0}
+ #departments.jal-motion-ready .jal-shelf-scroll:focus-within .jal-spine{transition-delay:0ms;transition-property:transform,box-shadow}
+ #departments .jal-spine:nth-child(2){--jal-book-delay:40ms}
+ #departments .jal-spine:nth-child(3){--jal-book-delay:80ms}
+ #departments .jal-spine:nth-child(4){--jal-book-delay:120ms}
+ #departments .jal-spine:nth-child(5){--jal-book-delay:160ms}
+ #departments .jal-spine:nth-child(6){--jal-book-delay:200ms}
+ #departments .jal-spine:nth-child(7){--jal-book-delay:240ms}
+ #departments .jal-spine:nth-child(8){--jal-book-delay:280ms}
+ #departments .jal-spine:nth-child(9){--jal-book-delay:320ms}
+ #departments .jal-spine:nth-child(10){--jal-book-delay:360ms}
+ #departments .jal-spine:nth-child(11){--jal-book-delay:400ms}
+}
+</style>
+<script id="jamia-library-scroll-motion-script">(()=>{const root=document.getElementById('departments');if(!root||!('IntersectionObserver' in window)||!window.matchMedia)return;const motion=window.matchMedia('(prefers-reduced-motion: reduce)');const targets=Array.from(root.querySelectorAll('.jal-intro > .jal-kicker,.jal-intro > h2,.jal-intro > p,.jal-shelf-scroll,.jal-hint'));let observer=null;function setup(){if(observer)observer.disconnect();root.classList.remove('jal-motion-ready');targets.forEach(el=>el.classList.remove('jal-reveal-unit','jal-reveal-visible'));if(motion.matches||!targets.length)return;observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('jal-reveal-visible');else if(entry.boundingClientRect.top>=window.innerHeight||entry.boundingClientRect.bottom<=0)entry.target.classList.remove('jal-reveal-visible')})},{threshold:[0,.12]});targets.forEach(el=>{const r=el.getBoundingClientRect();el.classList.add('jal-reveal-unit');if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('jal-reveal-visible');observer.observe(el)});root.classList.add('jal-motion-ready')}setup();if(motion.addEventListener)motion.addEventListener('change',setup);else if(motion.addListener)motion.addListener(setup)})();</script>
+<!-- END ACADEMIC LIBRARY SCROLL MOTION -->
 <!-- END JAMIA ACADEMIC LIBRARY -->
 
 <section class="section jamia-courses" id="academics" aria-labelledby="jamia-courses-title"><div class="jamia-courses-intro"><span class="jamia-courses-kicker">OUR COURSES</span><h2 id="jamia-courses-title">Courses <span class="jamia-courses-at">@</span> Jamia</h2><p>Explore our specialised academic programmes designed to combine authentic Islamic scholarship, Qur’anic excellence, and intellectual development.</p></div><style id="jamia-course-showcase-v1">
