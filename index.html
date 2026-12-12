@@ -1179,6 +1179,40 @@ root.classList.add('jbi-enhanced');show(0);
 @media(max-width:600px){#departments.jal-section{padding:38px 20px 24px}#departments .jal-shelf-area{margin-top:18px}#departments .jal-shelf-scroll{margin:0 -10px;padding:20px 10px 0;scroll-snap-type:x proximity}#departments .jal-shelf{min-width:850px;padding:0 5px}#departments .jal-spine{flex:0 0 var(--jal-mobile-width,70px);min-width:64px;height:calc(var(--jal-height) * .86);scroll-snap-align:center}#departments .jal-spine-title{font-size:14px;width:calc(var(--jal-height) * .86 - 68px)}#departments .jal-openbook{grid-template-columns:1fr;border-width:4px}#departments .jal-frontispiece{min-height:160px;gap:12px;padding:25px;background:linear-gradient(#e9dfc9,#fbf7ed 20%,#f6efdf)}#departments .jal-paper{padding:23px;background:linear-gradient(#e3d8c2,#fffaf1 9%)}#departments .jal-reader-nav button{padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){#departments .jal-spine{transition:none}#departments.jal-enhanced .jal-volume:not([hidden]) .jal-paper{animation:none}}
 </style>
+<!-- REVERSIBLE ACADEMIC LIBRARY NEUMORPHISM TRIAL -->
+<style id="jamia-library-neumorphism-trial">
+/* Optional surface treatment only; remove this entire style block to restore original design. */
+#departments .jal-shelf-scroll{
+  background:radial-gradient(ellipse 60% 18px at 50% 100%,#193b3119,transparent 100%),linear-gradient(150deg,#f8f9f6 0%,#fff 46%,#f9faf7 100%);
+  border-radius:18px 18px 3px 3px;
+  box-shadow:inset 5px 6px 14px #2440320b,inset -5px -5px 14px #ffffff,0 1px 0 #e9ece6;
+}
+#departments .jal-shelf-base{
+  box-shadow:inset 0 1px 1px #fff5,inset 0 -2px 4px #081b1844,5px 7px 14px #223d3320,-4px -4px 10px #fff;
+}
+#departments .jal-spine[aria-expanded="true"]{
+  box-shadow:0 10px 18px #1733332c,3px 4px 7px #19352f18,inset 1px 0 1px #fff3,inset -2px 0 3px #0005;
+}
+#departments .jal-openbook{
+  box-shadow:8px 10px 24px #263d2b1a,-5px -5px 14px #fff,0 2px 4px #17333312;
+}
+#departments .jal-frontispiece{box-shadow:inset 5px 3px 12px #a3916e13,inset -6px 0 12px #8c795b0b}
+#departments .jal-paper{box-shadow:inset 6px 0 15px #8d7a5812,inset -3px -3px 12px #fff9}
+#departments .jal-reader-nav button{
+  background:#f9faf7;
+  border:1px solid #e4e8e1;
+  border-radius:9px;
+  box-shadow:3px 4px 9px #263b2b12,-3px -3px 9px #fff;
+  transition:box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+#departments .jal-reader-nav button:hover:not(:disabled){background:#fff;box-shadow:4px 5px 10px #263b2b18,-3px -3px 9px #fff}
+#departments .jal-reader-nav button:active:not(:disabled){box-shadow:inset 3px 3px 7px #263b2b16,inset -3px -3px 7px #fff}
+#departments .jal-reader-nav .jal-close{border-color:#e4e8e1}
+#departments .jal-reader-nav button:disabled{box-shadow:none}
+@media(prefers-reduced-motion:reduce){#departments .jal-reader-nav button{transition:none}}
+</style>
+<!-- END REVERSIBLE ACADEMIC LIBRARY NEUMORPHISM TRIAL -->
+
 <section id="departments" class="jal-section" aria-labelledby="jal-heading"><div class="jal-inner">
 <div class="jal-intro"><span class="jal-kicker">OUR DEPARTMENTS</span><h2 id="jal-heading">Explore Our Diverse Academic Departments</h2><p>Jamia Imam Navavi (RA) offers a comprehensive range of academic departments designed to nurture intellectual, spiritual, and personal excellence. With programs tailored for every learner, from foundational to advanced levels, we combine classical Islamic knowledge with modern disciplines. Our curriculum fosters deep understanding, ethical development, and the skills to make meaningful contributions to society. Explore our departments and embark on a journey of lifelong learning rooted in faith and innovation.</p></div>
 <div class="jal-shelf-area"><nav class="jal-shelf-scroll" aria-label="Academic department volumes"><div class="jal-shelf"><a class="jal-spine" href="#jal-volume-1" aria-controls="jal-volume-1" style="--jal-leather:#174c43;--jal-height:312px;--jal-width:82px;--jal-mobile-width:78px" aria-label="Holy Quran Memorization"><span class="jal-spine-band" aria-hidden="true"></span><span class="jal-spine-title">Quran Memorization</span></a>
