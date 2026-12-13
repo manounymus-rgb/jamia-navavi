@@ -1538,6 +1538,10 @@ main > #tibyan-highlight.jtb-banner{--tb-gold:#e7c77a;--tb-white:#f7f8fa;positio
 /* BEGIN JAMIA COURSES ROUNDED TRANSITION */
 main>#academics.jamia-courses{border-radius:clamp(32px,6vw,80px) clamp(32px,6vw,80px) 0 0;box-shadow:0 -9px 22px -8px rgba(23,51,51,.19),inset 0 1px 0 #e3e5df}
 /* END JAMIA COURSES ROUNDED TRANSITION */
+/* BEGIN JAMIA COURSES CORNER BACKDROP FIX */
+main>#jamia-special-programme{position:relative}
+main>#jamia-special-programme::after{content:"";position:absolute;top:100%;left:0;right:0;height:clamp(32px,6vw,80px);background:#fff;pointer-events:none;z-index:-1}
+/* END JAMIA COURSES CORNER BACKDROP FIX */
 #academics .jamia-courses-at{color:#d6b878}
 #academics .jcs-wrap{display:grid;grid-template-columns:minmax(175px,19fr) minmax(0,49fr) minmax(0,27fr);gap:clamp(15px,2.05vw,32px);align-items:stretch;margin:clamp(30px,4.1vw,60px) auto 0;max-width:1470px;padding:clamp(12px,1.4vw,22px);background:#fff;border-radius:30px;box-shadow:0 12px 32px #162d3410,0 2px 7px #162d3406;text-align:left}
 #academics .jcs-tabs{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px);padding:clamp(10px,1.7vw,24px) 0;min-width:0}
