@@ -1,0 +1,107 @@
+/* Inner-page navbar only. Approved homepage artwork, layout and interaction styles. */
+html:has(body.jn-subpage){scroll-padding-top:80px}
+.jn-subpage .jn-top{--hero-edge:max(clamp(24px,5vw,76px),calc((100% - 1320px)/2));position:relative;z-index:100;padding:0;border:0;background:#09292e;min-height:86px}
+.jn-subpage .jn-top>header.jn-architectural-header .brand{max-width:100%;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+.jn-subpage .jn-top>header.jn-architectural-header .brand-wordmark{display:flex;flex-direction:column;line-height:1.08}
+.jn-subpage .jn-top>header.jn-architectural-header .brand-arabic{font-family:Alexandria,"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-weight:700;letter-spacing:normal}
+.jn-subpage .jn-top>header.jn-architectural-header .nav summary,.jn-subpage .jn-top>header.jn-architectural-header .head-actions button{cursor:pointer}
+
+/* Homepage header brand only. Original source pixels; clip transparent margins and isolate Arabic line. */
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{position:relative;display:block;flex:none;width:58px;aspect-ratio:770/596;overflow:visible;isolation:isolate}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem::before{content:"";position:absolute;inset:-34% -29%;z-index:0;pointer-events:none;background:radial-gradient(ellipse closest-side at center,rgba(255,249,234,.98) 0%,rgba(255,249,234,.94) 42%,rgba(255,249,234,.76) 60%,rgba(255,249,234,.34) 79%,rgba(255,249,234,.08) 92%,transparent 100%)}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem img{position:absolute;display:block;left:-31.30%;top:-7.89%;width:162.857143%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/652;object-fit:contain;filter:none;background:transparent;border:0;border-radius:0;mix-blend-mode:normal;opacity:1;z-index:1;clip-path:inset(7.212% 19.38% 1.377% 19.219%)}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-art{position:relative;display:block}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-measure{visibility:hidden}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-crop{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:768/65;overflow:hidden;direction:ltr}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-crop img{position:absolute;display:block;left:-31.51%;top:-10.77%;width:163.28125%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/222;object-fit:contain;background:transparent;border:0;border-radius:0;filter:brightness(0) invert(1);mix-blend-mode:normal;opacity:1}
+@media(max-width:580px){.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:43px}}
+@media(max-width:360px){.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:34px}}
+
+
+/* Approved immersive hero navbar: preserve campus, supplied brand artwork and all navigation destinations. */
+
+.jn-subpage .jn-top>header.jn-architectural-header{position:absolute;inset:0 0 auto;z-index:100;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.5vw,24px);width:100%;max-width:none;min-height:86px;padding:12px max(var(--hero-edge),calc((100% - 1320px)/2));background:transparent;color:#fff;border:0;box-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header::before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,35,37,.99),rgba(5,37,39,.91) 42%,rgba(5,38,40,.54) 68%,rgba(5,38,40,0) 100%)}
+.jn-subpage .jn-top>header.jn-architectural-header::after{content:"";position:absolute;bottom:0;left:var(--hero-edge);right:var(--hero-edge);height:1px;background:rgba(234,221,185,.36);pointer-events:none}
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{position:fixed;min-height:68px;padding-block:7px;background:linear-gradient(135deg,#205451 0%,#103d3e 52%,#09292e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.16),0 8px 24px rgba(3,22,24,.22)}
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled::before{display:block;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 18%,transparent 42%)}
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled::after{left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(232,199,126,.55) 18%,rgba(232,199,126,.42) 50%,rgba(232,199,126,.55) 82%,transparent 100%)}
+.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:11px;padding-right:clamp(10px,1.2vw,20px);border-right:1px solid #e8c77e45;text-decoration:none;text-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:clamp(49px,4.2vw,65px)}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem::before{display:none}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem img{filter:brightness(0) saturate(100%) invert(83%) sepia(35%) saturate(574%) hue-rotate(348deg) brightness(100%) contrast(91%);mix-blend-mode:normal;opacity:1}
+.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-wordmark{display:flex;justify-content:center;align-items:flex-start;gap:4px;min-width:0}
+.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-arabic{width:clamp(175px,16vw,246px);font-size:clamp(12px,1.05vw,16px);line-height:1.45;white-space:nowrap;color:white;text-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-wordmark strong{display:block;color:#e8c77e;font:600 clamp(9px,.85vw,12px)/1.3 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;text-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header .nav{display:flex;position:static;flex:1 1 auto;justify-content:center;align-items:center;gap:clamp(12px,1.25vw,20px);min-width:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:white;font:600 clamp(12px,.96vw,14px)/1.45 "Plus Jakarta Sans",Arial,sans-serif;overflow:visible}
+.jn-subpage .jn-top>header.jn-architectural-header .nav>a,.jn-subpage .jn-top>header.jn-architectural-header .nav summary{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 0;color:#fff;background:none;border:0;border-radius:0;white-space:nowrap;list-style:none;text-decoration:none}
+.jn-subpage .jn-top>header.jn-architectural-header .nav summary::-webkit-details-marker{display:none}
+.jn-subpage .jn-top>header.jn-architectural-header .nav>a.active,.jn-subpage .jn-top>header.jn-architectural-header .nav>a:hover,.jn-subpage .jn-top>header.jn-architectural-header .nav summary:hover,.jn-subpage .jn-top>header.jn-architectural-header .nav details[open]>summary{color:#e8c77e;background:none}
+.jn-subpage .jn-top>header.jn-architectural-header .nav>a.active::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#e8c77e;border-radius:1px}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details{position:relative}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details>div{position:absolute;top:calc(100% + 10px);left:0;min-width:208px;width:max-content;max-width:280px;padding:8px;background:#0c383b;color:#fff;border:1px solid #e8c77e40;border-radius:8px;box-shadow:0 16px 32px #00181b50}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details:last-of-type>div{left:auto;right:0}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details a{display:block;padding:10px 12px;line-height:1.5;font-size:13px;color:#e8f0ec;border-radius:4px;white-space:normal}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details a:hover,.jn-subpage .jn-top>header.jn-architectural-header .nav details a:focus-visible{background:#1d5051;color:#f2d393}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions{display:flex;align-items:center;flex:none;gap:clamp(8px,1vw,16px)}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions button{align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff;text-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions .search{display:inline-flex}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions .menu{display:none}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions svg{display:block;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 15px;background:#e8c77e;color:#092f32;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid #e8c77e;border-radius:24px;box-shadow:none;text-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions .btn svg{width:15px;height:15px}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions .btn:hover{background:#f2d99b;border-color:#f2d99b;color:#092f32;box-shadow:none}
+.jn-subpage .jn-top>header.jn-architectural-header .head-actions button:hover{color:#e8c77e}
+.jn-subpage .jn-top>header.jn-architectural-header :is(a,button,summary):focus-visible{outline:2px solid #e8c77e;outline-offset:4px}
+@media(min-width:1200px) and (max-width:1350px){.jn-subpage .jn-top>header.jn-architectural-header{gap:12px}.jn-subpage .jn-top>header.jn-architectural-header .nav{gap:12px}.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand{gap:9px;padding-right:11px}.jn-subpage .jn-top>header.jn-architectural-header .head-actions{gap:5px}.jn-subpage .jn-top>header.jn-architectural-header .head-actions .btn{padding-inline:12px}}
+@media(max-width:1199px){
+ .jn-subpage .jn-top>header.jn-architectural-header{min-height:76px;padding-block:10px}
+ .jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand{border:0;padding-right:0}
+ .jn-subpage .jn-top>header.jn-architectural-header .head-actions .menu{display:inline-flex}
+ .jn-subpage .jn-top>header.jn-architectural-header .head-actions .btn{display:none}
+ .jn-subpage .jn-top>header.jn-architectural-header .nav{display:none;position:absolute;top:100%;left:var(--hero-edge);right:var(--hero-edge);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:10px 16px;background:#092f32;border:1px solid #e8c77e45;border-radius:0 0 10px 10px;box-shadow:0 16px 32px #00191c55}
+ .jn-subpage .jn-top>header.jn-architectural-header .nav.open{display:flex}
+ .jn-subpage .jn-top>header.jn-architectural-header .nav>a,.jn-subpage .jn-top>header.jn-architectural-header .nav summary{justify-content:space-between;min-height:44px;padding:12px 4px;font-size:14px;border-bottom:1px solid #ffffff16}
+ .jn-subpage .jn-top>header.jn-architectural-header .nav>a.active::after{right:auto;width:34px}
+ .jn-subpage .jn-top>header.jn-architectural-header .nav details>div{position:static;width:auto;max-width:none;min-width:0;margin:4px 0 8px;padding:2px 10px;background:#103d3e;border:0;box-shadow:none}
+ .jn-subpage .jn-top>header.jn-architectural-header .nav details a{padding:12px}
+}
+@media(max-width:580px){
+ .jn-subpage .jn-top>header.jn-architectural-header{gap:4px;min-height:72px;padding:10px var(--hero-edge)}
+ .jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand{gap:7px;flex:1 1 auto}
+ .jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:43px}
+ .jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-arabic{width:clamp(133px,43vw,208px);font-size:12px}
+ .jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-wordmark strong{font-size:clamp(8px,2.15vw,10px);letter-spacing:.015em}
+ .jn-subpage .jn-top>header.jn-architectural-header .head-actions{gap:0}
+ .jn-subpage .jn-top>header.jn-architectural-header .head-actions button{width:40px;height:44px}
+ .jn-subpage .jn-top>header.jn-architectural-header .head-actions svg{width:20px;height:20px}
+ .jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{min-height:64px}
+}
+@media(max-width:360px){.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:35px}.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-arabic{width:130px}.jn-subpage .jn-top>header.jn-architectural-header .head-actions button{width:34px}.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-wordmark strong{font-size:7.5px}}
+@media(prefers-reduced-motion:no-preference){.jn-subpage .jn-top>header.jn-architectural-header{transition:background-color .22s,box-shadow .22s,min-height .22s,padding .22s}.jn-subpage .jn-top>header.jn-architectural-header .nav>a,.jn-subpage .jn-top>header.jn-architectural-header .nav summary{transition:color .18s}}
+@media(prefers-reduced-motion:reduce){.jn-subpage .jn-top>header.jn-architectural-header,.jn-subpage .jn-top>header.jn-architectural-header *{transition:none!important}}
+
+/* After the hero, reveal the desktop navbar only at the top cursor edge.
+   Touch devices retain their existing sticky navigation. Keyboard focus remains accessible. */
+@media(hover:hover) and (pointer:fine){
+ .jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{transform:translateY(calc(-100% - 28px));pointer-events:none}
+ .jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled.jn-cursor-reveal,.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled:focus-within:has(:focus-visible){transform:translateY(0);pointer-events:auto}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{transition:transform .24s ease,background-color .22s,box-shadow .22s,min-height .22s,padding .22s}
+}
+
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled .head-actions .btn{background:linear-gradient(180deg,#f0d698 0%,#e8c77e 55%,#dcb665 100%);border-color:rgba(232,199,126,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(4,24,24,.18)}
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled .head-actions .btn:hover{background:linear-gradient(180deg,#f4dda6 0%,#edd08a 58%,#e2be70 100%);border-color:#f2d99b;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 16px rgba(4,24,24,.22)}
+
+/* Standalone inner-page header: no homepage photograph behind it. */
+.jn-subpage .jn-top>header.jn-architectural-header{position:relative;inset:auto;background:linear-gradient(180deg,#052325,#052729);}
+.jn-subpage .jn-top>header.jn-architectural-header::before{inset:0;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 100%);}
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{position:fixed;inset:0 0 auto;}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details:not([open])>div{display:none}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details:has(a[aria-current="page"])>summary,.jn-subpage .jn-top>header.jn-architectural-header .nav details a[aria-current="page"]{color:#e8c77e}
+.jn-subpage .jn-top>header.jn-architectural-header .nav details:has(a[aria-current="page"])>summary::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#e8c77e;border-radius:1px}
+@media(max-width:1199px){.jn-subpage .jn-top{min-height:76px}.jn-subpage .jn-top>header.jn-architectural-header .nav details:has(a[aria-current="page"])>summary::after{right:auto;width:34px}.jn-subpage .jn-top>header.jn-architectural-header .nav.open{-webkit-overflow-scrolling:touch}}
+@media(max-width:580px){.jn-subpage .jn-top{--hero-edge:clamp(14px,5vw,24px);min-height:72px}}
+@media(max-width:760px){.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-wordmark strong,.jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand .brand-arabic{white-space:normal;overflow-wrap:break-word}}
+@media(pointer:coarse){.jn-subpage .jn-top>header.jn-architectural-header :is(.menu,.search,.btn,.nav summary,.nav>a){touch-action:manipulation}}
