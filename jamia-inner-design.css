@@ -1,0 +1,53 @@
+/* Inner-page editorial design preview. Only .ji-main descendants; existing navbar and footer remain unchanged. */
+.jn-subpage .ji-main{--ji-green:#103d35;--ji-deep:#092f32;--ji-gold:#b18a43;--ji-light:#e8c77e;--ji-paper:#faf8f2;--ji-line:#dcded2;padding-inline:clamp(18px,4.4vw,68px);padding-top:clamp(12px,2.2vw,30px)}
+.ji-main .jn-pagehero{position:relative;isolation:isolate;border:0;border-radius:clamp(18px,3vw,36px);padding:clamp(26px,5vw,76px);min-height:clamp(320px,38vw,490px);color:#fff;background:radial-gradient(ellipse at 100% 0,#34665b 0,transparent 62%),linear-gradient(125deg,#092f32,#154e45);overflow:hidden;gap:clamp(20px,4vw,58px)}
+.ji-main .jn-pagehero:after{content:"";position:absolute;inset:13px;border:1px solid #e8c77e35;border-radius:inherit;z-index:-1;pointer-events:none}
+.ji-main .jn-pagehero h1{color:#fff;font-family:Manrope,"Plus Jakarta Sans",sans-serif;font-size:clamp(35px,5vw,76px);font-weight:800;letter-spacing:-.055em;text-wrap:balance;line-height:1.06}
+.ji-main .jn-pagehero p{color:#e0ebe6;font-size:clamp(14px,1.2vw,18px);line-height:1.75}
+.ji-main .jn-pagehero .jn-crumb{color:#e0ebe6;margin-bottom:clamp(14px,2.8vw,36px)}
+.ji-main .jn-pagehero .jn-kicker{color:#e8c77e}
+.ji-main .jn-pagehero .jn-goldline{background:#e8c77e}
+.ji-main .jn-pagehero .jn-motif{color:#e8c77e;opacity:.66}
+.ji-main .jn-pagehero .jn-heroimage{border:1px solid #e8c77e60;border-radius:48% 48% 13px 13px / 30% 30% 13px 13px;box-shadow:0 20px 50px #001d2370;aspect-ratio:5/4;min-width:0}
+.ji-main .jn-block{padding-block:clamp(38px,5.5vw,82px)}
+.ji-main .jn-section-head{margin-bottom:clamp(20px,3vw,38px);max-width:850px}
+.ji-main .jn-section-head .jn-kicker{color:#94712f;letter-spacing:.18em}
+.ji-main .jn-section-head h2{font-family:Manrope,"Plus Jakarta Sans",sans-serif;color:var(--ji-green);font-size:clamp(29px,4vw,58px);letter-spacing:-.05em}
+.ji-main .jn-card,.ji-main .projects .soft{border:1px solid #e0dfd3;background:linear-gradient(145deg,#fffefa,#f6f3e9);border-radius:18px;box-shadow:0 7px 20px #13352e0a;transition:box-shadow .25s,transform .25s}
+.ji-main .jn-card:hover,.ji-main .projects .soft:hover{box-shadow:0 12px 24px #13352e12}
+.ji-main .jn-num{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid #b18a43;color:#967435;font-size:12px;padding:0 0 6px;margin-bottom:13px}
+.ji-main .jn-note{background:#f4f1e8;border:1px solid #ded9c9;border-left:3px solid #b18a43;box-shadow:none;border-radius:8px}
+.ji-main .jn-cta{border:1px solid #e8c77e4d;border-radius:22px;background:linear-gradient(120deg,#092f32,#195347)}
+.ji-main .jn-cta .jn-secondary{color:#fff}
+.ji-about .jn-profile>img{aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.ji-about .jn-profile>div{padding:clamp(16px,2vw,25px)}
+.ji-department-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ji-department-list li{display:flex;align-items:center;gap:12px;background:#fdfbf4;border:1px solid #ded9c9;border-radius:10px;padding:16px;line-height:1.4}
+.ji-department-list li span{flex:none;display:grid;place-items:center;min-width:38px;height:48px;padding:4px;color:#e8c77e;background:#164b40;border:1px solid #b18a43;border-radius:3px;font-family:Georgia,serif}
+.ji-department-list li strong{font-size:14px;color:#103d35}
+.ji-archive-link{margin-top:20px}
+.ji-faculty-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,22px)}
+.ji-faculty-card{min-width:0;text-align:center}
+.ji-faculty-image{background:linear-gradient(#e7e5d9,#fdfaf2);aspect-ratio:4/5;border-radius:48% 48% 8px 8px / 30% 30% 8px 8px;overflow:hidden;border:1px solid #d7d1bd}
+.ji-faculty-image img{height:100%;width:100%;object-fit:contain}
+.ji-faculty-card h3{color:#103d35;font-size:clamp(16px,1.55vw,22px);line-height:1.25;margin:14px 0 5px;overflow-wrap:anywhere}
+.ji-faculty-card p{font-size:13px;color:#526561;margin:0 0 4px}
+.ji-faculty-card span,.ji-duration{color:#8e6b30;font-size:12px;font-weight:700;letter-spacing:.045em}
+.ji-duration{display:block;margin:0 0 12px}
+.ji-institutions .jia-profile{overflow:hidden}
+.ji-institution-photo{margin:0 0 20px;aspect-ratio:16/10;overflow:hidden;border-radius:12px;border:1px solid #dcd9ce}
+.ji-institution-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ji-institution-photo:hover img{transform:scale(1.035)}
+.ji-campus .jn-grid .jn-card:not(.jn-photo){border-radius:10px;border-top:2px solid #b18a43}
+.ji-gallery .jn-photo,.ji-convocation .jn-photo{border-radius:12px}
+.ji-gallery .jn-photo img,.ji-convocation .jn-photo img{aspect-ratio:4/3;transition:transform .35s}
+.ji-gallery .jn-photo-open:hover img,.ji-convocation .jn-photo-open:hover img{transform:scale(1.025)}
+.ji-projects .projects .soft{border-top:3px solid #b18a43}
+.ji-contact address{font-style:normal}
+.ji-global #global.jge-section{border:1px solid #dfded2;border-radius:20px;margin-top:28px}
+.ji-news .je-archive{border:0}
+.ji-programmes-2026 #jamia-programme-archive{border:1px solid #dedbd0;border-radius:24px;overflow:hidden}
+.ji-programmes-2026 #jamia-programme-archive .jsp-archive-hero{background:radial-gradient(ellipse at 50% 0,#f0e7d3,#faf8f2 66%);border-bottom:1px solid #cbb98e}
+@media(max-width:850px){.ji-main .jn-pagehero{grid-template-columns:1fr;min-height:0}.ji-main .jn-pagehero .jn-heroimage{aspect-ratio:16/10;border-radius:16px}.ji-department-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ji-faculty-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ji-main .jn-pagehero{padding:28px 21px}.ji-main .jn-pagehero:after{inset:7px}.ji-main .jn-pagehero h1{font-size:clamp(33px,9vw,45px)}.ji-main .jn-pagehero .jn-heroimage{aspect-ratio:4/3}.ji-department-list{grid-template-columns:1fr}.ji-faculty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ji-faculty-card h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.ji-main *{scroll-behavior:auto}.ji-main .jn-card,.ji-main .jn-heroimage img,.ji-main .ji-institution-photo img,.ji-main .jn-photo img{transition:none}}
