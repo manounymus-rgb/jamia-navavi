@@ -156,7 +156,7 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
   tip.style.setProperty("--jl-tip-arrow",side==="left"||side==="right"?clamp(r.top+r.height/2-parseFloat(tip.style.top),8,Math.max(8,h-8))+"px":clamp(r.left+r.width/2-parseFloat(tip.style.left),8,Math.max(8,w-8))+"px");
  }
  function syncTip(){
-  const show=(intro||hover||keyboard)&&!pressed&&!drag&&!dismissed&&!document.hidden&&!isOpen()&&!otherOverlay();
+  const show=(intro||hover||keyboard)&&!pressed&&!drag&&!dismissed&&!document.hidden&&!isOpen()&&!otherOverlay()&&!bubble.dataset.edgeState;
   if(show)positionTip();
   tip.dataset.visible=String(show);
  }
@@ -179,7 +179,7 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
   if(isOpen()){stopIntro();hover=false;keyboard=false;dismissed=true}
   syncTip();
  });
- watch.observe(bubble,{attributes:true,attributeFilter:["style","data-dragging"]});
+ watch.observe(bubble,{attributes:true,attributeFilter:["style","data-dragging","data-edge-state"]});
  watch.observe(viewer,{attributes:true,attributeFilter:["open"]});
  window.addEventListener("resize",syncTip,{passive:true});
  window.visualViewport?.addEventListener("resize",syncTip,{passive:true});
@@ -194,7 +194,7 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
  document.body.append(hint);
  let hovering=false,pressed=false;
  function syncHint(){
-  const show=hovering&&!pressed&&!drag&&!document.hidden&&!isOpen()&&!otherOverlay();
+  const show=hovering&&!pressed&&!drag&&!document.hidden&&!isOpen()&&!otherOverlay()&&!bubble.dataset.edgeState;
   if(show){
    const r=bubble.getBoundingClientRect(),v=window.visualViewport;
    const left=(v?.offsetLeft||0)+4,top=(v?.offsetTop||0)+2;
@@ -213,11 +213,77 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
  for(const event of ["pointerup","pointercancel","lostpointercapture"])bubble.addEventListener(event,()=>{pressed=false;syncHint()});
  bubble.addEventListener("click",()=>{hovering=false;syncHint()});
  const watch=new MutationObserver(()=>{if(isOpen())hovering=false;syncHint()});
- watch.observe(bubble,{attributes:true,attributeFilter:["style","data-dragging"]});
+ watch.observe(bubble,{attributes:true,attributeFilter:["style","data-dragging","data-edge-state"]});
  watch.observe(viewer,{attributes:true,attributeFilter:["open"]});
  window.addEventListener("resize",syncHint,{passive:true});
  window.visualViewport?.addEventListener("resize",syncHint,{passive:true});
  window.visualViewport?.addEventListener("scroll",syncHint,{passive:true});
  document.addEventListener("visibilitychange",syncHint);
+})();
+
+// JAMIA LIVE — temporary edge docking during document scroll.
+// The saved drag position stays untouched; only a visual horizontal offset is applied.
+(()=>{
+ const IDLE=800,TRANSITION=360;
+ let idleTimer=0,settleTimer=0,holding=false;
+ function clearTimers(){clearTimeout(idleTimer);clearTimeout(settleTimer);idleTimer=settleTimer=0}
+ function instantOffset(x){
+  bubble.dataset.edgeInstant="true";
+  bubble.style.setProperty("--jl-edge-x",x+"px");
+  // Commit the instantaneous offset before the existing drag handler measures it.
+  void bubble.offsetWidth;
+  delete bubble.dataset.edgeInstant;
+ }
+ function finishReturn(){
+  clearTimeout(settleTimer);settleTimer=0;
+  delete bubble.dataset.edgeState;
+  bubble.style.removeProperty("--jl-edge-x");
+ }
+ function returnHome(instant=false){
+  clearTimers();
+  if(!bubble.dataset.edgeState)return;
+  if(instant){instantOffset(0);finishReturn();return}
+  bubble.dataset.edgeState="returning";
+  bubble.style.setProperty("--jl-edge-x","0px");
+  settleTimer=setTimeout(finishReturn,TRANSITION+40);
+ }
+ function dock(){
+  const v=window.visualViewport;
+  const left=v?.offsetLeft||0,right=left+(v?.width||document.documentElement.clientWidth);
+  const width=bubble.offsetWidth,center=bubble.offsetLeft+width/2;
+  if(!width||right<=left)return;
+  const target=center-left<=right-center?left:right;
+  bubble.dataset.edgeState="docked";
+  bubble.style.setProperty("--jl-edge-x",(target-center)+"px");
+ }
+ function onScroll(){
+  if(drag||holding||document.hidden||isOpen()||otherOverlay()){if(!drag&&!holding)returnHome(true);return}
+  clearTimers();dock();
+  idleTimer=setTimeout(()=>returnHome(),IDLE);
+ }
+ function repositionDock(){if(bubble.dataset.edgeState==="docked"&&!holding&&!drag)dock()}
+ // Only page scrolling docks the bubble; scrolling inside a modal does not.
+ window.addEventListener("scroll",onScroll,{passive:true});
+ window.addEventListener("resize",repositionDock,{passive:true});
+ window.visualViewport?.addEventListener("resize",repositionDock,{passive:true});
+ window.visualViewport?.addEventListener("scroll",repositionDock,{passive:true});
+ // Freeze the currently visible half on press so a tap is reliable even mid-animation.
+ bubble.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary||e.button!==0||!bubble.dataset.edgeState)return;
+  holding=true;clearTimers();
+  const offset=bubble.getBoundingClientRect().left-bubble.offsetLeft;
+  instantOffset(offset);
+ },true);
+ // When a real drag starts, remove docking before the original handler updates position.
+ bubble.addEventListener("pointermove",e=>{
+  if(!holding||!drag||drag.id!==e.pointerId)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){holding=false;returnHome(true)}
+ },true);
+ function release(){if(!holding)return;holding=false;returnHome()}
+ for(const name of ["pointerup","pointercancel","lostpointercapture"])bubble.addEventListener(name,release);
+ const watch=new MutationObserver(()=>{if(isOpen()){holding=false;returnHome(true)}});
+ watch.observe(viewer,{attributes:true,attributeFilter:["open"]});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){holding=false;returnHome(true)}});
+ window.addEventListener("pagehide",()=>{holding=false;returnHome(true)});
 })();
 })();

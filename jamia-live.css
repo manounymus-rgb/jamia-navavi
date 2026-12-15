@@ -43,3 +43,9 @@ html:has(#jl-live-viewer[open]),body:has(#jl-live-viewer[open]){overflow:hidden!
 #jl-live-drag-hint{position:fixed;z-index:951;display:block;width:max-content;max-width:calc(100vw - 8px);padding:0;margin:0;border:0;background:none;box-shadow:none;color:#41534d;font:600 10px/13px "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.01em;text-align:center;text-shadow:0 0 3px #fff,0 0 5px #fff;white-space:nowrap;pointer-events:none;user-select:none;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s ease}
 #jl-live-drag-hint[data-visible="true"]{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){#jl-live-drag-hint{transition:none}}
+
+/* JAMIA LIVE — scrolling edge docking; no layout or saved-position changes. */
+#jl-live-bubble{transform:translateX(var(--jl-edge-x,0px));transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+#jl-live-bubble[data-edge-instant="true"],#jl-live-bubble[data-dragging="true"]{transition:none}
+#jl-live-bubble[data-edge-state] ~ #jl-live-tooltip,#jl-live-bubble[data-edge-state] ~ #jl-live-drag-hint{opacity:0;visibility:hidden;transition:none}
+@media(prefers-reduced-motion:reduce){#jl-live-bubble{transition:none}}
