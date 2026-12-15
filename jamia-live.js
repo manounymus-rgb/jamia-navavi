@@ -186,4 +186,38 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
  window.visualViewport?.addEventListener("scroll",syncTip,{passive:true});
  document.addEventListener("visibilitychange",syncTip);
 })();
+
+// JAMIA LIVE — separate, unboxed mouse-hover drag hint.
+(()=>{
+ const hint=document.createElement("span");
+ hint.id="jl-live-drag-hint";hint.textContent="Drag to move";hint.setAttribute("aria-hidden","true");hint.dataset.visible="false";
+ document.body.append(hint);
+ let hovering=false,pressed=false;
+ function syncHint(){
+  const show=hovering&&!pressed&&!drag&&!document.hidden&&!isOpen()&&!otherOverlay();
+  if(show){
+   const r=bubble.getBoundingClientRect(),v=window.visualViewport;
+   const left=(v?.offsetLeft||0)+4,top=(v?.offsetTop||0)+2;
+   const right=(v?.offsetLeft||0)+(v?.width||document.documentElement.clientWidth)-4,bottom=(v?.offsetTop||0)+(v?.height||window.innerHeight)-2;
+   const w=hint.offsetWidth,h=hint.offsetHeight,gap=4;
+   // Prefer directly below; use above only if the bubble has been dragged to the bottom edge.
+   const y=r.bottom+gap+h<=bottom?r.bottom+gap:r.top-gap-h;
+   hint.style.left=clamp(r.left+(r.width-w)/2,left,Math.max(left,right-w))+"px";
+   hint.style.top=clamp(y,top,Math.max(top,bottom-h))+"px";
+  }
+  hint.dataset.visible=String(show);
+ }
+ bubble.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"||e.pointerType==="pen"){hovering=true;syncHint()}});
+ bubble.addEventListener("pointerleave",()=>{hovering=false;syncHint()});
+ bubble.addEventListener("pointerdown",()=>{pressed=true;hovering=false;syncHint()});
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])bubble.addEventListener(event,()=>{pressed=false;syncHint()});
+ bubble.addEventListener("click",()=>{hovering=false;syncHint()});
+ const watch=new MutationObserver(()=>{if(isOpen())hovering=false;syncHint()});
+ watch.observe(bubble,{attributes:true,attributeFilter:["style","data-dragging"]});
+ watch.observe(viewer,{attributes:true,attributeFilter:["open"]});
+ window.addEventListener("resize",syncHint,{passive:true});
+ window.visualViewport?.addEventListener("resize",syncHint,{passive:true});
+ window.visualViewport?.addEventListener("scroll",syncHint,{passive:true});
+ document.addEventListener("visibilitychange",syncHint);
+})();
 })();
