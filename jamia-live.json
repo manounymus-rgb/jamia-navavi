@@ -1,4 +1,24 @@
 {
   "version": 1,
-  "announcements": []
+  "announcements": [
+    {
+      "id": "admissions-2026-27-poster-v1",
+      "enabled": true,
+      "title": "Admissions 2026–27",
+      "image": "/jamia-live/admissions-2026-27.jpeg",
+      "alt": "Jamia Imam Navavi (RA) admission open 2026–27. Learn, lead, inspire. Registration QR code and admission enquiry numbers are shown on the poster.",
+      "priority": 20,
+      "link": "/#admissions",
+      "linkLabel": "Admission enquiries"
+    },
+    {
+      "id": "swalath-anniversary-2027-01-31-v1",
+      "enabled": true,
+      "title": "Swalath anniversary & Urs Mubarak",
+      "image": "/jamia-live/swalath-anniversary-2027.jpeg",
+      "alt": "സ്വലാത്തുസ്സആദഃ വാർഷികവും ഉർസ് മുബാറകും — 31 January 2027, Sunday, Jamia campus, Vennenad, Pavaratty, Thrissur.",
+      "priority": 10,
+      "expiresAt": "2027-02-01T00:00:00+05:30"
+    }
+  ]
 }

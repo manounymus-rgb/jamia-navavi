@@ -34,3 +34,12 @@
 #jl-live-viewer .jl-live-hint{font-size:11px;letter-spacing:.05em;color:#a7beb5;text-align:center;margin:0}
 @media(max-width:767px){#jl-live-bubble{--jl-size:54px;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}#jl-live-viewer .jl-live-shell{width:100%;gap:10px;padding-inline:12px}#jl-live-viewer .jl-live-stage{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}#jl-live-viewer .jl-live-stage .jl-live-control{width:34px;height:44px;border-radius:10px}#jl-live-viewer .jl-live-image{max-height:calc(100dvh - 230px)}}
 @media(prefers-reduced-motion:reduce){#jl-live-bubble[data-unread="true"]::before{animation:none}}
+
+/* Timed story playback: scoped to the announcement viewer only. */
+#jl-live-viewer .jl-live-progress span{position:relative;overflow:hidden;background:#ffffff35!important}
+#jl-live-viewer .jl-live-progress span i{display:block;height:100%;width:0;background:#e8c77e;border-radius:inherit}
+#jl-live-viewer .jl-live-progress span[data-current="true"] i{background:#fff1c9}
+#jl-live-viewer .jl-live-play{font-size:17px;font-weight:700}
+#jl-live-viewer .jl-live-stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#jl-live-viewer .jl-live-image{object-fit:contain;-webkit-user-drag:none;user-select:none}
+#jl-live-viewer .jl-live-description:empty{display:none}
