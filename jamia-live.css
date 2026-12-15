@@ -28,3 +28,13 @@ html:has(#jl-live-viewer[open]),body:has(#jl-live-viewer[open]){overflow:hidden!
 #jl-live-viewer [hidden]{display:none!important}
 @media(max-width:767px){#jl-live-bubble{--jl-size:54px;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}#jl-live-viewer .jl-live-shell{padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right))}#jl-live-viewer .jl-live-head{padding-inline:8px;gap:9px}}
 @media(prefers-reduced-motion:reduce){#jl-live-bubble[data-unread="true"]::before{animation:none}}
+
+/* JAMIA LIVE discovery tooltip only; bubble and story viewer remain unchanged. */
+#jl-live-tooltip{position:fixed;z-index:951;box-sizing:border-box;width:max-content;max-width:calc(100vw - 16px);padding:10px 14px;border:1px solid #b18a43;border-radius:9px;background:#103d35;color:#fff;box-shadow:0 5px 18px #062a3438;font:700 12px/1.3 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.015em;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;--jl-tip-arrow:50%}
+#jl-live-tooltip[data-visible="true"]{opacity:1;visibility:visible}
+#jl-live-tooltip::after{content:"";position:absolute;width:8px;height:8px;background:#103d35;transform:rotate(45deg);box-sizing:border-box}
+#jl-live-tooltip[data-side="left"]::after{right:-5px;top:calc(var(--jl-tip-arrow) - 4px);border-top:1px solid #b18a43;border-right:1px solid #b18a43}
+#jl-live-tooltip[data-side="right"]::after{left:-5px;top:calc(var(--jl-tip-arrow) - 4px);border-bottom:1px solid #b18a43;border-left:1px solid #b18a43}
+#jl-live-tooltip[data-side="above"]::after{bottom:-5px;left:calc(var(--jl-tip-arrow) - 4px);border-right:1px solid #b18a43;border-bottom:1px solid #b18a43}
+#jl-live-tooltip[data-side="below"]::after{top:-5px;left:calc(var(--jl-tip-arrow) - 4px);border-left:1px solid #b18a43;border-top:1px solid #b18a43}
+@media(prefers-reduced-motion:reduce){#jl-live-tooltip{transition:none}}

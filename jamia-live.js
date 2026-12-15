@@ -132,4 +132,58 @@ bubble.addEventListener("click",e=>{if(now()<blockClickUntil&&e.detail!==0){e.pr
 window.addEventListener("resize",restore,{passive:true});window.visualViewport?.addEventListener("resize",restore,{passive:true});window.visualViewport?.addEventListener("scroll",restore,{passive:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopStory()}else{refresh();fetchData();startStory()}});
 restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
+
+// JAMIA LIVE — independent, viewport-aware discovery tooltip.
+(()=>{
+ const tip=document.createElement("div");
+ tip.id="jl-live-tooltip";tip.setAttribute("role","tooltip");tip.textContent="Latest Updates";tip.dataset.visible="false";tip.dataset.side="left";
+ document.body.append(tip);
+ bubble.setAttribute("aria-describedby",tip.id);
+ let intro=false,hover=false,keyboard=false,pressed=false,dismissed=false,introStart=0,introEnd=0;
+ function positionTip(){
+  const r=bubble.getBoundingClientRect(),v=window.visualViewport;
+  const l=(v?.offsetLeft||0)+8,t=(v?.offsetTop||0)+8;
+  const right=(v?.offsetLeft||0)+(v?.width||document.documentElement.clientWidth)-8,bottom=(v?.offsetTop||0)+(v?.height||window.innerHeight)-8;
+  const w=tip.offsetWidth,h=tip.offsetHeight,gap=12;
+  let x,y,side;
+  if(r.left-l>=w+gap){side="left";x=r.left-w-gap;y=r.top+(r.height-h)/2}
+  else if(right-r.right>=w+gap){side="right";x=r.right+gap;y=r.top+(r.height-h)/2}
+  else if(r.top-t>=h+gap){side="above";x=r.left+(r.width-w)/2;y=r.top-h-gap}
+  else{side="below";x=r.left+(r.width-w)/2;y=r.bottom+gap}
+  tip.dataset.side=side;
+  tip.style.left=clamp(x,l,Math.max(l,right-w))+"px";
+  tip.style.top=clamp(y,t,Math.max(t,bottom-h))+"px";
+  tip.style.setProperty("--jl-tip-arrow",side==="left"||side==="right"?clamp(r.top+r.height/2-parseFloat(tip.style.top),8,Math.max(8,h-8))+"px":clamp(r.left+r.width/2-parseFloat(tip.style.left),8,Math.max(8,w-8))+"px");
+ }
+ function syncTip(){
+  const show=(intro||hover||keyboard)&&!pressed&&!drag&&!dismissed&&!document.hidden&&!isOpen()&&!otherOverlay();
+  if(show)positionTip();
+  tip.dataset.visible=String(show);
+ }
+ function stopIntro(){clearTimeout(introStart);clearTimeout(introEnd);intro=false}
+ introStart=setTimeout(()=>{
+  if(document.hidden||isOpen()||otherOverlay()||pressed||drag||dismissed)return;
+  intro=true;syncTip();
+  introEnd=setTimeout(()=>{intro=false;syncTip()},4000);
+ },3000);
+ bubble.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"||e.pointerType==="pen"){hover=true;dismissed=false;syncTip()}});
+ bubble.addEventListener("pointerleave",()=>{hover=false;intro=false;syncTip()});
+ bubble.addEventListener("focus",()=>{keyboard=bubble.matches(":focus-visible");if(keyboard)dismissed=false;syncTip()});
+ bubble.addEventListener("blur",()=>{keyboard=false;syncTip()});
+ bubble.addEventListener("pointerdown",()=>{pressed=true;hover=false;keyboard=false;stopIntro();syncTip()});
+ function releaseTip(){pressed=false;syncTip()}
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])bubble.addEventListener(event,releaseTip);
+ bubble.addEventListener("click",()=>{stopIntro();hover=false;keyboard=false;dismissed=true;syncTip()});
+ bubble.addEventListener("keydown",e=>{if(e.key==="Escape"){stopIntro();dismissed=true;syncTip()}});
+ const watch=new MutationObserver(()=>{
+  if(isOpen()){stopIntro();hover=false;keyboard=false;dismissed=true}
+  syncTip();
+ });
+ watch.observe(bubble,{attributes:true,attributeFilter:["style","data-dragging"]});
+ watch.observe(viewer,{attributes:true,attributeFilter:["open"]});
+ window.addEventListener("resize",syncTip,{passive:true});
+ window.visualViewport?.addEventListener("resize",syncTip,{passive:true});
+ window.visualViewport?.addEventListener("scroll",syncTip,{passive:true});
+ document.addEventListener("visibilitychange",syncTip);
+})();
 })();
