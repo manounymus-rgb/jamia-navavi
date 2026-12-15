@@ -76,3 +76,13 @@
  #departments.jal-section .jal-spine .jal-spine-band{top:13px}
  #departments.jal-section .jal-spine::after{bottom:13px}
 }
+
+/* Book title readability only — preserves cover styling, dimensions and interactions. */
+#departments.jal-section .jal-spine .jal-spine-title{
+  color:#ffedbc;
+  text-shadow:0 1px 1px #000b,0 0 .35px currentColor;
+}
+#departments.jal-section .jal-spine.jal-light .jal-spine-title{
+  color:#302415;
+  text-shadow:0 1px 0 #fff8,0 0 .35px currentColor;
+}
