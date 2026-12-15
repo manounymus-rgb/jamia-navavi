@@ -5,9 +5,10 @@ const CONFIG="/jamia-live.json",KEY="jamia-live:v1",DELAY=12000,POLL=60000,MAX=1
 const now=()=>Date.now();
 const started=now();
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{return {}}};
-let memory=read(),seen=new Set(Array.isArray(memory.seen)?memory.seen:[]),handled=new Set(Array.isArray(memory.handled)?memory.handled:[]);
-let position=memory.position||null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:[...seen].slice(-500),handled:[...handled].slice(-500),position}))}catch{}}
+// Unread and auto-open state belong to this page visit, not persistent storage.
+const seen=new Set(),handled=new Set();
+let position=read().position||null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({position}))}catch{}}
 const safeURL=(value,localOnly=false)=>{try{if(typeof value!=="string"||!value.trim())return "";const u=new URL(value,location.origin);if(u.protocol!=="https:"&&u.protocol!=="http:")return "";if(localOnly&&u.origin!==location.origin)return "";return u.href}catch{return ""}};
 function normalize(data,at=now()){
  const out=[],ids=new Set();
@@ -33,7 +34,7 @@ const unread=()=>active.filter(p=>!seen.has(p.id));
 const eligible=()=>unread().filter(p=>!handled.has(p.id));
 function ring(){const n=unread().length;bubble.dataset.unread=String(n>0);bubble.setAttribute("aria-label",n?"Jamia Live — "+n+" unread announcement"+(n===1?"":"s"):"Jamia Live announcements")}
 function cancelAuto(){clearTimeout(autoTimer);autoTimer=0;autoDue=0;batchKey=""}
-function suppressBatch(){for(const p of active)handled.add(p.id);save();cancelAuto()}
+function suppressBatch(){for(const p of active)handled.add(p.id);cancelAuto()}
 let storyTimer=0,storyElapsed=0,storyStarted=0,storyReady=false,storyBar=null,hold=false,userPaused=false,gesture=null;
 function paintStory(){if(storyBar)storyBar.style.width=Math.min(100,100*(storyElapsed+(storyTimer?Math.max(0,now()-storyStarted):0))/STORY_DURATION)+"%"}
 function stopStory(reset=false){if(storyTimer){storyElapsed+=Math.max(0,now()-storyStarted);clearTimeout(storyTimer);storyTimer=0}if(reset){storyElapsed=0;storyReady=false;storyBar=null}else paintStory()}
@@ -83,7 +84,7 @@ function render(){
   img.alt=p.alt;
   if(displayed!==img){media.replaceChildren(img);displayed=img}
   status.hidden=true;delete status.dataset.error;
-  seen.add(p.id);save();ring();readyStory();
+  seen.add(p.id);ring();readyStory();
  }
  delete status.dataset.error;
  show();
@@ -129,7 +130,6 @@ function finishDrag(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.m
 bubble.addEventListener("pointerup",finishDrag);bubble.addEventListener("pointercancel",finishDrag);bubble.addEventListener("lostpointercapture",finishDrag);
 bubble.addEventListener("click",e=>{if(now()<blockClickUntil&&e.detail!==0){e.preventDefault();return}openViewer(true)});
 window.addEventListener("resize",restore,{passive:true});window.visualViewport?.addEventListener("resize",restore,{passive:true});window.visualViewport?.addEventListener("scroll",restore,{passive:true});
-window.addEventListener("storage",e=>{if(e.key!==KEY)return;const m=read();for(const id of Array.isArray(m.seen)?m.seen:[])seen.add(id);for(const id of Array.isArray(m.handled)?m.handled:[])handled.add(id);ring();schedule()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopStory()}else{refresh();fetchData();startStory()}});
 restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
 })();
