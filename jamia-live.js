@@ -2,13 +2,15 @@
 (()=>{"use strict";
 if(document.getElementById("jl-live-bubble"))return;
 const CONFIG="/jamia-live.json",KEY="jamia-live:v1",DELAY=12000,POLL=60000,MAX=100,STORY_DURATION=10000;
+const mobilePositionMedia=matchMedia("(max-width: 600px)");
+function positionKey(){return mobilePositionMedia.matches?"jamia-live:mobile:v1":KEY;}
 const now=()=>Date.now();
 const started=now();
-const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{return {}}};
+const read=()=>{try{return JSON.parse(localStorage.getItem(positionKey())||"{}")||{}}catch{return {}}};
 // Unread and auto-open state belong to this page visit, not persistent storage.
 const seen=new Set(),handled=new Set();
 let position=read().position||null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({position}))}catch{}}
+function save(){try{localStorage.setItem(positionKey(),JSON.stringify({position}))}catch{}}
 const safeURL=(value,localOnly=false)=>{try{if(typeof value!=="string"||!value.trim())return "";const u=new URL(value,location.origin);if(u.protocol!=="https:"&&u.protocol!=="http:")return "";if(localOnly&&u.origin!==location.origin)return "";return u.href}catch{return ""}};
 function normalize(data,at=now()){
  const out=[],ids=new Set();
@@ -306,4 +308,6 @@ edgeWatch.observe(viewer,{attributes:true,attributeFilter:["open"]});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){edgeHolding=false;syncManualDock(true)}});
 window.addEventListener("pagehide",()=>{edgeHolding=false;syncManualDock(true)});
 syncManualDock(true);
+function switchPositionLayout(){if(drag)return;position=read().position||null;restore();syncManualDock(true);}
+if(mobilePositionMedia.addEventListener)mobilePositionMedia.addEventListener("change",switchPositionLayout);else if(mobilePositionMedia.addListener)mobilePositionMedia.addListener(switchPositionLayout);
 })();
