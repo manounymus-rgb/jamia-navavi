@@ -2134,4 +2134,20 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 })();
 </script>
 <!-- END REVERSIBLE MOBILE FACULTY IDENTIFICATION -->
+
+<!-- BEGIN REVERSIBLE MOBILE SEAM CORRECTION -->
+<style id="jamia-mobile-seam-correction" media="(max-width:600px)">
+@media(max-width:600px){
+  /* Reach solid white just before the clipped portrait edge, avoiding a fractional-pixel hairline. */
+  #faculty .jf-stage::after{
+    background:linear-gradient(180deg,transparent 0%,transparent 70%,rgba(255,255,255,.14) 79%,rgba(255,255,255,.72) 91%,#fff 96%,#fff 100%);
+  }
+  /* Paint over the fractional boundary with the identical existing endpoint colour.
+     No negative margins, layout changes, image changes, or motion changes. */
+  main>#institutions.jia-section+#campus.jf-home{box-shadow:0 -2px 0 #b2d6ce}
+  main>#campus.jf-home+#admissions.jn-admission-gateway{box-shadow:0 -2px 0 #d9e6db}
+  main:has(>#admissions.jn-admission-gateway)+footer#contact.footer.jn-premium-footer.dark{box-shadow:0 -2px 0 #083a3c}
+}
+</style>
+<!-- END REVERSIBLE MOBILE SEAM CORRECTION -->
 </body></html>
