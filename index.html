@@ -2045,7 +2045,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #faculty.jf-mobile-identification .jf-mobile-pick:focus-visible{outline:2px solid #b18a43;outline-offset:-2px}
   #faculty.jf-mobile-identification .jf-mobile-thumb{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:block;width:48px;height:48px;overflow:hidden;border:1px solid #d2c3a3;border-radius:50%;background:#eef0e9;box-shadow:0 2px 5px #17333318;box-sizing:border-box}
   #faculty.jf-mobile-identification .jf-mobile-thumb img{position:absolute;display:block;width:76px;height:auto;max-width:none;top:-6px;left:50%;transform:translateX(-50%);pointer-events:none}
-  #faculty.jf-mobile-identification .jf-person:nth-child(4) .jf-mobile-thumb img{top:-15px}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-turki.webp"]{top:-15px}
   /* Per-portrait mobile avatar framing; original wall and other portraits remain untouched. */
   #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-mustapha.webp"]{width:58px;top:-2px;left:calc(50% - 3px)}
   #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-salim.webp"]{width:60px;top:-2px;left:calc(50% + 1px)}
@@ -2060,7 +2060,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #faculty.jf-mobile-identification .jf-person{grid-template-columns:46px minmax(0,1fr);column-gap:9px}
   #faculty.jf-mobile-identification .jf-mobile-thumb{width:44px;height:44px}
   #faculty.jf-mobile-identification .jf-mobile-thumb img{width:70px;top:-5px}
-  #faculty.jf-mobile-identification .jf-person:nth-child(4) .jf-mobile-thumb img{top:-13px}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-turki.webp"]{top:-13px}
   #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-mustapha.webp"]{width:53px;top:-2px;left:calc(50% - 3px)}
   #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-salim.webp"]{width:55px;top:-2px;left:calc(50% + 1px)}
   #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-zakariyya.webp"]{width:55px;top:-3px;left:calc(50% - 4px)}
@@ -2077,6 +2077,8 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   var portraits=Array.from(stage.querySelectorAll(':scope > .jf-portrait'));
   if(!rows.length||rows.length!==portraits.length)return;
   var mobile=window.matchMedia('(max-width:600px)'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* Original row/portrait references remain paired; only mobile display order changes. */
+  var mobileOrder=[2,3,1,4,0];
   var enabled=false,selected=-1,buttons=[],guide=null;
   function select(index, reveal){
     selected=index===selected?-1:index;
@@ -2116,6 +2118,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
       buttons.push(button);
       button.addEventListener('click',function(e){if(mobile.matches)select(i,e.detail>0);});
     });
+    if(rows.length===mobileOrder.length)mobileOrder.forEach(function(i){list.appendChild(rows[i]);});
   }
   function disable(){
     if(!enabled)return;
@@ -2123,6 +2126,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
     stage.classList.remove('jf-mobile-has-selection');
     rows.forEach(function(row,i){row.classList.remove('jf-mobile-selected');portraits[i].classList.remove('jf-mobile-selected');});
     buttons.forEach(function(button){button.remove();});buttons=[];
+    rows.forEach(function(row){list.appendChild(row);});
     if(guide){guide.remove();guide=null;}
     root.classList.remove('jf-mobile-identification');
     enabled=false;
@@ -2134,4 +2138,20 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 })();
 </script>
 <!-- END REVERSIBLE MOBILE FACULTY IDENTIFICATION -->
+
+<!-- BEGIN REVERSIBLE MOBILE SEAM CORRECTION -->
+<style id="jamia-mobile-seam-correction" media="(max-width:600px)">
+@media(max-width:600px){
+  /* Reach solid white just before the clipped portrait edge, avoiding a fractional-pixel hairline. */
+  #faculty .jf-stage::after{
+    background:linear-gradient(180deg,transparent 0%,transparent 70%,rgba(255,255,255,.14) 79%,rgba(255,255,255,.72) 91%,#fff 96%,#fff 100%);
+  }
+  /* Paint over the fractional boundary with the identical existing endpoint colour.
+     No negative margins, layout changes, image changes, or motion changes. */
+  main>#institutions.jia-section+#campus.jf-home{box-shadow:0 -2px 0 #b2d6ce}
+  main>#campus.jf-home+#admissions.jn-admission-gateway{box-shadow:0 -2px 0 #d9e6db}
+  main:has(>#admissions.jn-admission-gateway)+footer#contact.footer.jn-premium-footer.dark{box-shadow:0 -2px 0 #083a3c}
+}
+</style>
+<!-- END REVERSIBLE MOBILE SEAM CORRECTION -->
 </body></html>
