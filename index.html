@@ -2542,4 +2542,96 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 }
 </style>
 <!-- END REVERSIBLE MOBILE SCROLLED NAVBAR GLASS -->
+
+<!-- BEGIN REVERSIBLE DESKTOP NAVBAR DROPDOWN LAYER FIX -->
+<style id="jamia-desktop-navbar-dropdown-layer-fix" media="(min-width:1200px)">
+@media(min-width:1200px){
+  /* Keep the header divider in place, but paint each open dropdown above it. */
+  #home.hero>header.jn-architectural-header .nav details[open]>div{z-index:1}
+}
+</style>
+<!-- END REVERSIBLE DESKTOP NAVBAR DROPDOWN LAYER FIX -->
+
+<!-- BEGIN REVERSIBLE MOBILE HOMEPAGE FOOTER COMPACT -->
+<style id="jamia-mobile-footer-compact" media="(max-width:600px)">
+@media(max-width:600px){
+  /* Compact the homepage footer only; keep the existing curve, palette, content and links. */
+  main:has(>#news.jnh-section)+footer#contact.footer.jn-premium-footer.dark{
+    padding:26px 22px 18px;
+  }
+  #contact.footer.jn-premium-footer .footergrid{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;
+  }
+  #contact.footer.jn-premium-footer .footer-identity{
+    grid-column:1/-1;display:grid;grid-template-columns:clamp(86px,25vw,108px) minmax(0,1fr);
+    align-items:center;gap:14px;padding:0 0 15px;
+    border-bottom:1px solid rgba(232,199,126,.2);
+  }
+  #contact.footer.jn-premium-footer .jn-pf-gold-brand{
+    width:100%;margin:0;
+  }
+  #contact.footer.jn-premium-footer .footer-label{
+    margin:0 0 5px;font-size:10px;line-height:1.4;gap:6px;letter-spacing:.08em;
+  }
+  #contact.footer.jn-premium-footer .footer-label svg{
+    width:14px;height:14px;flex:0 0 14px;
+  }
+  #contact.footer.jn-premium-footer .footer-address address{
+    margin-left:20px;font-size:12px;line-height:1.65;overflow-wrap:break-word;
+  }
+  #contact.footer.jn-premium-footer h3{
+    margin:0 0 7px;font-size:clamp(15px,4vw,17px);line-height:1.3;gap:7px;
+  }
+  #contact.footer.jn-premium-footer h3:after{
+    flex:0 1 16px;width:16px;min-width:9px;
+  }
+  #contact.footer.jn-premium-footer .jn-pf-links a{
+    min-height:36px;margin:0;font-size:13px;line-height:1.45;
+    padding:5px 0;box-sizing:border-box;
+  }
+  #contact.footer.jn-premium-footer .footer-contact{
+    grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 14px;align-items:start;padding:13px 12px 8px;
+    border:1px solid rgba(232,199,126,.16);border-radius:13px;
+    background:rgba(3,30,32,.15);
+  }
+  #contact.footer.jn-premium-footer .footer-contact h3{
+    grid-column:1/-1;margin:0 0 3px;
+  }
+  #contact.footer.jn-premium-footer .contact-group{
+    min-width:0;margin:0;
+  }
+  #contact.footer.jn-premium-footer .contact-group:last-child{
+    grid-column:1/-1;margin:0;padding:9px 0 0;
+    border-top:1px solid rgba(232,199,126,.14);
+  }
+  #contact.footer.jn-premium-footer .contact-group a{
+    min-height:36px;margin:0;display:flex;align-items:center;
+    font-size:12px;line-height:1.45;padding:4px 0;
+    box-sizing:border-box;
+  }
+  #contact.footer.jn-premium-footer .footer-management{
+    grid-column:1/-1;display:grid;gap:3px;margin:0;
+  }
+  #contact.footer.jn-premium-footer .footer-management .footer-label{margin:0}
+  #contact.footer.jn-premium-footer .footer-management p{font-size:12px;line-height:1.55}
+  #contact.footer.jn-premium-footer .footnote{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:10px;margin:16px 0 0;padding-top:12px;font-size:11px;line-height:1.5;
+  }
+  #contact.footer.jn-premium-footer .jn-pf-top{
+    min-height:44px;gap:6px;font-size:11px;
+  }
+  #contact.footer.jn-premium-footer .jn-pf-top span{width:30px;height:30px}
+}
+@media(max-width:359px){
+  main:has(>#news.jnh-section)+footer#contact.footer.jn-premium-footer.dark{padding-inline:16px}
+  #contact.footer.jn-premium-footer .footer-identity{gap:10px}
+  #contact.footer.jn-premium-footer .footer-address address{margin-left:0}
+  #contact.footer.jn-premium-footer .footer-contact{gap:8px 10px;padding-inline:11px}
+  #contact.footer.jn-premium-footer .footnote{grid-template-columns:minmax(0,1fr);gap:5px}
+  #contact.footer.jn-premium-footer .jn-pf-top{justify-self:end}
+}
+</style>
+<!-- END REVERSIBLE MOBILE HOMEPAGE FOOTER COMPACT -->
 </body></html>
