@@ -2046,6 +2046,10 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #faculty.jf-mobile-identification .jf-mobile-thumb{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:block;width:48px;height:48px;overflow:hidden;border:1px solid #d2c3a3;border-radius:50%;background:#eef0e9;box-shadow:0 2px 5px #17333318;box-sizing:border-box}
   #faculty.jf-mobile-identification .jf-mobile-thumb img{position:absolute;display:block;width:76px;height:auto;max-width:none;top:-6px;left:50%;transform:translateX(-50%);pointer-events:none}
   #faculty.jf-mobile-identification .jf-person:nth-child(4) .jf-mobile-thumb img{top:-15px}
+  /* Per-portrait mobile avatar framing; original wall and other portraits remain untouched. */
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-mustapha.webp"]{width:58px;top:-2px;left:calc(50% - 3px)}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-salim.webp"]{width:60px;top:-2px;left:calc(50% + 1px)}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-zakariyya.webp"]{width:60px;top:-3px;left:calc(50% - 4px)}
   #faculty.jf-mobile-identification .jf-person.jf-mobile-selected{background:#f5f7f2;border-radius:8px}
   #faculty.jf-mobile-identification .jf-mobile-selected .jf-mobile-thumb{border:2px solid #b18a43;box-shadow:0 0 0 2px #e7dcc4}
   #faculty.jf-mobile-identification .jf-stage.jf-mobile-has-selection .jf-portrait:not(.jf-mobile-selected){opacity:.27}
@@ -2057,6 +2061,9 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #faculty.jf-mobile-identification .jf-mobile-thumb{width:44px;height:44px}
   #faculty.jf-mobile-identification .jf-mobile-thumb img{width:70px;top:-5px}
   #faculty.jf-mobile-identification .jf-person:nth-child(4) .jf-mobile-thumb img{top:-13px}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-mustapha.webp"]{width:53px;top:-2px;left:calc(50% - 3px)}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-salim.webp"]{width:55px;top:-2px;left:calc(50% + 1px)}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img[src="faculty-zakariyya.webp"]{width:55px;top:-3px;left:calc(50% - 4px)}
 }
 </style>
 <script id="jamia-mobile-faculty-identification-script">
