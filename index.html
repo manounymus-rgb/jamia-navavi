@@ -2009,11 +2009,11 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
       window.jamiaMediaChange && window.jamiaMediaChange(mobile,sync);
       sync();
     }
-    // Keep a selected item fully visible plus at least 40% of its next neighbour.
+    // Keep a selected item fully visible plus at least 40% of its neighbour in the selection direction.
     // No scroll listeners or JS animation loops: native swipe and native smooth scroll remain independent.
     function watchPeek(rail,itemSelector,attribute) {
       if (!rail || !window.MutationObserver) return;
-      var selector=itemSelector+'['+attribute+'="true"]', last=null, frame=0, target=null;
+      var selector=itemSelector+'['+attribute+'="true"]', last=null, frame=0, target=null, lastChoice=null, backward=false;
       function reveal() {
         frame=0;
         var item=target;
@@ -2022,23 +2022,27 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
         if(max<=0)return;
         var bounds=rail.getBoundingClientRect(), left=bounds.left+rail.clientLeft+3,
             right=bounds.left+rail.clientLeft+rail.clientWidth-3,
-            box=item.getBoundingClientRect(), next=item.nextElementSibling,
-            requiredRight=box.right;
-        if(next&&next.matches(itemSelector)){
-          var n=next.getBoundingClientRect();
-          requiredRight=Math.max(requiredRight,n.left+n.width*.4);
+            box=item.getBoundingClientRect(), neighbour=backward?item.previousElementSibling:item.nextElementSibling,
+            requiredLeft=box.left, requiredRight=box.right;
+        if(neighbour&&neighbour.matches(itemSelector)){
+          var n=neighbour.getBoundingClientRect();
+          if(backward)requiredLeft=Math.min(requiredLeft,n.right-n.width*.4);
+          else requiredRight=Math.max(requiredRight,n.left+n.width*.4);
         }
         var delta=0;
-        if(box.left<left)delta=box.left-left;
+        if(requiredLeft<left)delta=requiredLeft-left;
         if(requiredRight>right+delta)delta=requiredRight-right;
         var x=Math.max(0,Math.min(max,rail.scrollLeft+delta));
         if(Math.abs(x-rail.scrollLeft)<2)return;
         if(rail.scrollTo)rail.scrollTo({left:x,behavior:reduce.matches?'instant':'smooth'});
         else rail.scrollLeft=x;
       }
-      function queue(item){target=item;if(!frame)frame=requestAnimationFrame(reveal);}
+      function queue(item){
+        if(lastChoice&&lastChoice!==item)backward=!!(lastChoice.compareDocumentPosition(item)&Node.DOCUMENT_POSITION_PRECEDING);
+        lastChoice=item;target=item;if(!frame)frame=requestAnimationFrame(reveal);
+      }
       function sync(){
-        if(!mobile.matches){last=null;target=null;return;}
+        if(!mobile.matches){last=null;target=null;lastChoice=null;backward=false;return;}
         var item=rail.querySelector(selector);
         if(item===last)return;
         last=item;
