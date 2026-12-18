@@ -2744,24 +2744,25 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   }
   #home.hero>.visual:after{
     background:linear-gradient(180deg,rgba(4,28,40,.24) 0%,transparent 18%,transparent 34%,
-      rgba(8,38,40,.16) 40%,rgba(8,38,40,.69) 55%,rgba(9,48,48,.90) 72%,
-      rgba(8,49,49,.95) 92%,#0b3032 100%);
+      rgba(8,38,40,.15) 40%,rgba(8,32,35,.51) 55%,rgba(9,39,41,.65) 72%,
+      rgba(8,39,41,.63) 92%,rgba(8,39,41,.67) 100%);
   }
   #home.hero>.visual>.hero-story{
     grid-row:2;position:relative;inset:auto;left:auto;right:auto;bottom:auto;
-    grid-template-columns:minmax(0,1fr);gap:13px;align-self:end;
+    grid-template-columns:minmax(0,1fr);gap:20px;align-self:end;
     width:100%;min-width:0;margin:0;
   }
   #home.hero .hero-story-heading{margin:0;min-width:0}
   #home.hero .hero-story-heading::before,#home.hero .hero-story-detail::before{content:none}
   #home.hero .hero-story-heading>.hero-campus-name{
-    margin:0 0 9px;line-height:1.11;text-align:left;white-space:nowrap;
-    text-shadow:0 2px 7px rgba(4,22,24,.56);
+    margin:0 0 11px;line-height:1.11;text-align:left;white-space:nowrap;
+    text-shadow:0 2px 5px rgba(4,22,24,.65),0 3px 13px rgba(4,22,24,.40);
   }
   #home.hero .hero-story-heading>h1{
     display:block;top:0;padding:0;margin:0;text-align:left;
-    font-size:clamp(19px,6.4vw,34px);line-height:1.08;
-    letter-spacing:0;text-wrap:initial;white-space:normal;
+    font-size:clamp(21px,7.15vw,37px);line-height:1.12;
+    letter-spacing:-.012em;text-wrap:initial;white-space:normal;
+    text-shadow:0 2px 6px rgba(4,22,24,.72);
   }
   #home.hero .hero-story-heading>h1::before{display:none}
   #home.hero .hero-story-heading>h1>.hero-tagline-lead,
@@ -2769,8 +2770,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #home.hero .hero-story-heading>h1>.hero-tagline-second{display:block;padding:0;white-space:normal}
   #home.hero .hero-story-detail{border:0;padding:0;margin:0}
   #home.hero .hero-story .hero-intro p{
-    font-size:clamp(13px,3.5vw,16px);line-height:1.54;max-width:none;
-    margin:0 0 15px;color:#fff;text-shadow:0 1px 4px rgba(3,23,24,.55);
+    display:none; /* Keep the full institutional description in the source and on desktop. */
   }
   #home.hero .hero-story .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   #home.hero .hero-story .hero-actions .btn{
