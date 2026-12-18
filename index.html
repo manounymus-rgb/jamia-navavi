@@ -2491,4 +2491,28 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 })();
 </script>
 <!-- END REVERSIBLE MOBILE CARD AUTO-SCROLL -->
+
+<!-- BEGIN REVERSIBLE MOBILE FACILITY SCROLLBAR INSET -->
+<style id="jamia-mobile-facility-scrollbar-inset" media="(max-width:600px)">
+@media(max-width:600px){
+  /* The rail keeps its original layout and native horizontal scroll.
+     Clip only at its existing rounded silhouette, including the native scrollbar. */
+  #campus .jf-dots{
+    clip-path:inset(0 round 999px);
+  }
+  @supports selector(::-webkit-scrollbar){
+    #campus .jf-dots{scrollbar-width:auto;scrollbar-color:auto}
+    #campus .jf-dots::-webkit-scrollbar{height:6px}
+    #campus .jf-dots::-webkit-scrollbar-track{
+      margin-left:20px;margin-right:20px;background:transparent;border-radius:999px;
+    }
+    #campus .jf-dots::-webkit-scrollbar-thumb{
+      background-color:#0c5c60;background-clip:padding-box;
+      border-top:1px solid transparent;border-bottom:2px solid transparent;
+      border-radius:999px;
+    }
+  }
+}
+</style>
+<!-- END REVERSIBLE MOBILE FACILITY SCROLLBAR INSET -->
 </body></html>
