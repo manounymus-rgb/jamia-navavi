@@ -2203,4 +2203,150 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 }
 </style>
 <!-- END REVERSIBLE MOBILE SEAM CORRECTION -->
+
+<!-- BEGIN REVERSIBLE MOBILE CENTRE CARD CAROUSELS -->
+<style id="jamia-mobile-centre-cards" media="(max-width:600px)">
+@media(max-width:600px){
+  #jamia-special-programme .jsp-cards.jc-centre-rail,
+  #institutions.jia-section .jia-arcade.jc-centre-rail{
+    --jc-gap:5px;
+    position:relative;display:flex;align-items:stretch;gap:var(--jc-gap);
+    width:calc(100% + 44px);max-width:none;margin-inline:-22px;
+    padding:18px 0 23px;box-sizing:border-box;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  #jamia-special-programme .jsp-cards.jc-centre-rail{--jc-card-width:clamp(202px,70vw,320px)}
+  #institutions.jia-section .jia-arcade.jc-centre-rail{--jc-card-width:clamp(180px,56vw,268px)}
+  #jamia-special-programme .jsp-cards.jc-centre-rail::-webkit-scrollbar,
+  #institutions.jia-section .jia-arcade.jc-centre-rail::-webkit-scrollbar{display:none}
+  #jamia-special-programme .jsp-cards.jc-centre-rail::before,
+  #jamia-special-programme .jsp-cards.jc-centre-rail::after,
+  #institutions.jia-section .jia-arcade.jc-centre-rail::before,
+  #institutions.jia-section .jia-arcade.jc-centre-rail::after{
+    content:"";flex:0 0 max(0px,calc((100% - var(--jc-card-width))/2 - var(--jc-gap)));pointer-events:none;
+  }
+  #jamia-special-programme .jsp-cards.jc-centre-rail>.jsp-card,
+  #institutions.jia-section .jia-arcade.jc-centre-rail>.jia-arch{
+    flex:0 0 var(--jc-card-width);width:var(--jc-card-width);max-width:none;
+    box-sizing:border-box;scroll-snap-align:center;scale:.88;transform-origin:center;
+    transition:scale .24s cubic-bezier(.2,.7,.25,1)!important;
+  }
+  #jamia-special-programme .jsp-cards.jc-centre-rail>.jsp-card.jc-centre-active,
+  #institutions.jia-section .jia-arcade.jc-centre-rail>.jia-arch.jc-centre-active{scale:1}
+  #institutions.jia-section .jia-arcade.jc-centre-rail>.jia-arch{
+    min-height:max(252px,calc(var(--jc-card-width)*1.31));
+    padding-top:max(124px,calc(var(--jc-card-width)*.64));
+  }
+  #jamia-special-programme .jc-centre-nav,#institutions .jc-centre-nav{
+    display:flex;align-items:center;justify-content:center;gap:0;margin:-10px auto 0;min-height:44px;
+  }
+  #jamia-special-programme .jc-centre-nav button,#institutions .jc-centre-nav button{
+    display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+    padding:0;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:50%;
+  }
+  #jamia-special-programme .jc-centre-nav button::before,#institutions .jc-centre-nav button::before{
+    content:"";width:7px;height:7px;border-radius:999px;background:#acc4ba;
+    transition:width .2s ease,background-color .2s ease!important;
+  }
+  #jamia-special-programme .jc-centre-nav button[aria-current="true"]::before,
+  #institutions .jc-centre-nav button[aria-current="true"]::before{width:22px;background:#b18a43}
+  #jamia-special-programme .jc-centre-nav button:focus-visible,
+  #institutions .jc-centre-nav button:focus-visible{outline:2px solid #b18a43;outline-offset:-6px}
+  #jamia-special-programme .jsp-cards.jc-centre-rail:focus-visible,
+  #institutions .jia-arcade.jc-centre-rail:focus-visible{outline:2px solid #b18a43;outline-offset:-3px}
+  @media(prefers-reduced-motion:reduce){
+    #jamia-special-programme .jsp-cards.jc-centre-rail>.jsp-card,
+    #institutions.jia-section .jia-arcade.jc-centre-rail>.jia-arch,
+    #jamia-special-programme .jc-centre-nav button::before,
+    #institutions .jc-centre-nav button::before{transition:none!important}
+  }
+}
+</style>
+<script id="jamia-mobile-centre-cards-script">
+(function(){
+  'use strict';
+  var mobile=matchMedia('(max-width:600px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  function setup(selector,cardSelector,label,initial){
+    var rail=document.querySelector(selector);
+    if(!rail)return;
+    var cards=Array.from(rail.children).filter(function(c){return c.matches(cardSelector)});
+    if(cards.length<2)return;
+    var enabled=false,active=-1,frame=0,positions=[],width=0,nav=null,dots=[],observer=null;
+    var oldTabindex=rail.getAttribute('tabindex'),oldLabel=rail.getAttribute('aria-label');
+    function highlight(i){
+      if(i===active)return;
+      if(active>=0){cards[active].classList.remove('jc-centre-active');dots[active].removeAttribute('aria-current');}
+      active=i;cards[i].classList.add('jc-centre-active');dots[i].setAttribute('aria-current','true');
+    }
+    function measure(){
+      width=rail.clientWidth;
+      positions=cards.map(function(c){return c.offsetLeft+c.offsetWidth/2-width/2});
+    }
+    function centre(i,instant){
+      if(!enabled||i<0||i>=cards.length)return;
+      var x=Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,positions[i]));
+      rail.scrollTo({left:x,behavior:instant||reduced.matches?'instant':'smooth'});
+    }
+    function update(){
+      frame=0;
+      if(!enabled||!positions.length)return;
+      var x=rail.scrollLeft,best=0,d=Infinity;
+      positions.forEach(function(p,i){var dist=Math.abs(p-x);if(dist<d){best=i;d=dist}});
+      highlight(best);
+    }
+    function onScroll(){if(enabled&&!frame)frame=requestAnimationFrame(update)}
+    function onResize(){
+      if(!enabled||rail.clientWidth===width)return;
+      measure();centre(Math.max(0,active),true);onScroll();
+    }
+    function onKey(e){
+      if(e.target!==rail)return;
+      var i=active;
+      if(e.key==='ArrowRight')i=Math.min(cards.length-1,active+1);
+      else if(e.key==='ArrowLeft')i=Math.max(0,active-1);
+      else if(e.key==='Home')i=0;else if(e.key==='End')i=cards.length-1;else return;
+      e.preventDefault();centre(i,false);
+    }
+    function enable(){
+      if(enabled)return;
+      enabled=true;
+      rail.classList.add('jc-centre-rail');rail.setAttribute('tabindex','0');
+      if(!oldLabel)rail.setAttribute('aria-label',label);
+      nav=document.createElement('div');nav.className='jc-centre-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label',label+' navigation');
+      cards.forEach(function(c,i){
+        var button=document.createElement('button');button.type='button';
+        var title=c.querySelector('h3,.jia-name');
+        button.setAttribute('aria-label','Show '+(title?title.textContent.trim():label+' '+(i+1)));
+        button.addEventListener('click',function(){centre(i,false)});
+        nav.appendChild(button);dots.push(button);
+      });
+      rail.insertAdjacentElement('afterend',nav);
+      measure();highlight(initial);centre(initial,true);
+      rail.addEventListener('scroll',onScroll,{passive:true});rail.addEventListener('keydown',onKey);
+      if('ResizeObserver' in window){observer=new ResizeObserver(onResize);observer.observe(rail)}
+      else window.addEventListener('resize',onResize,{passive:true});
+    }
+    function disable(){
+      if(!enabled)return;
+      enabled=false;
+      rail.removeEventListener('scroll',onScroll);rail.removeEventListener('keydown',onKey);
+      if(observer){observer.disconnect();observer=null}else window.removeEventListener('resize',onResize);
+      if(frame){cancelAnimationFrame(frame);frame=0}
+      cards.forEach(function(c){c.classList.remove('jc-centre-active')});
+      rail.classList.remove('jc-centre-rail');
+      if(oldTabindex===null)rail.removeAttribute('tabindex');else rail.setAttribute('tabindex',oldTabindex);
+      if(oldLabel===null)rail.removeAttribute('aria-label');else rail.setAttribute('aria-label',oldLabel);
+      if(nav)nav.remove();nav=null;dots=[];active=-1;positions=[];
+    }
+    function sync(){if(mobile.matches)enable();else disable()}
+    sync();
+    if(mobile.addEventListener)mobile.addEventListener('change',sync);else if(mobile.addListener)mobile.addListener(sync);
+  }
+  setup('#jamia-special-programme .jsp-cards','.jsp-card','Special programme cards',1);
+  setup('#institutions .jia-arcade','.jia-arch','Our institutions',0);
+})();
+</script>
+<!-- END REVERSIBLE MOBILE CENTRE CARD CAROUSELS -->
 </body></html>
