@@ -2391,4 +2391,104 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 }
 </style>
 <!-- END REVERSIBLE MOBILE SPECIAL PROGRAMME CARD FINISH -->
+
+<!-- BEGIN REVERSIBLE MOBILE CARD AUTO-SCROLL -->
+<script id="jamia-mobile-card-autoscroll">
+(function(){
+  'use strict';
+  var mobile=matchMedia('(max-width:600px)');
+  var reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  if(!('IntersectionObserver' in window))return;
+  function setup(selector,cardSelector,delay){
+    var rail=document.querySelector(selector);
+    if(!rail)return;
+    var cards=Array.from(rail.children).filter(function(c){return c.matches(cardSelector)});
+    if(cards.length<2)return;
+    var cleanup=null;
+    function start(){
+      if(cleanup||!mobile.matches||reduced.matches)return;
+      var nav=rail.nextElementSibling;
+      if(!rail.classList.contains('jc-centre-rail')||!nav||!nav.classList.contains('jc-centre-nav'))return;
+      var timer=0,visible=false,live=true,direction=1,held=new Set();
+      var listeners=[];
+      function listen(el,type,fn,options){
+        el.addEventListener(type,fn,options);
+        listeners.push(function(){el.removeEventListener(type,fn,options)});
+      }
+      function stop(){if(timer){clearTimeout(timer);timer=0}}
+      function keyboardFocus(){
+        var focused=document.activeElement;
+        return focused&&(rail.contains(focused)||nav.contains(focused))&&focused.matches(':focus-visible');
+      }
+      function eligible(){
+        return live&&mobile.matches&&!reduced.matches&&visible&&!document.hidden&&!held.size&&!keyboardFocus();
+      }
+      // A single idle timer per visible rail. Scroll events reset the dwell time,
+      // including the momentum from a manual swipe and native smooth scrolling.
+      function schedule(){
+        stop();
+        if(eligible())timer=setTimeout(advance,delay);
+      }
+      function advance(){
+        timer=0;
+        if(!eligible())return;
+        var i=cards.findIndex(function(card){return card.classList.contains('jc-centre-active')});
+        if(i<0){schedule();return}
+        if(i===0)direction=1;
+        else if(i===cards.length-1)direction=-1;
+        var next=cards[i+direction];
+        var x=next.offsetLeft+next.offsetWidth/2-rail.clientWidth/2;
+        x=Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,x));
+        rail.scrollTo({left:x,behavior:'smooth'});
+        schedule();
+      }
+      function down(e){held.add(e.pointerId);stop()}
+      function up(e){if(held.delete(e.pointerId))schedule()}
+      function release(){held.clear();schedule()}
+      function focusChanged(){schedule()}
+      function visibilityChanged(){
+        // A pointer can be cancelled when the app switches away.
+        if(document.hidden)held.clear();
+        schedule();
+      }
+      var observer=new IntersectionObserver(function(entries){
+        if(!live)return;
+        var entry=entries[entries.length-1];
+        visible=entry.isIntersecting&&entry.intersectionRatio>=.5;
+        schedule();
+      },{threshold:[0,.5]});
+      observer.observe(rail);
+      listen(rail,'scroll',schedule,{passive:true});
+      [rail,nav].forEach(function(el){
+        listen(el,'pointerdown',down,{passive:true});
+        listen(el,'focusin',focusChanged);
+        listen(el,'focusout',focusChanged);
+        listen(el,'keydown',schedule);
+      });
+      listen(nav,'click',schedule);
+      listen(window,'pointerup',up,{passive:true});
+      listen(window,'pointercancel',up,{passive:true});
+      listen(window,'blur',release);
+      listen(document,'visibilitychange',visibilityChanged);
+      cleanup=function(){
+        live=false;stop();observer.disconnect();
+        listeners.forEach(function(remove){remove()});
+        held.clear();cleanup=null;
+      };
+    }
+    function sync(){
+      if(mobile.matches&&!reduced.matches)start();
+      else if(cleanup)cleanup();
+    }
+    sync();
+    [mobile,reduced].forEach(function(query){
+      if(query.addEventListener)query.addEventListener('change',sync);
+      else if(query.addListener)query.addListener(sync);
+    });
+  }
+  setup('#jamia-special-programme .jsp-cards','.jsp-card',2000);
+  setup('#institutions .jia-arcade','.jia-arch',3000);
+})();
+</script>
+<!-- END REVERSIBLE MOBILE CARD AUTO-SCROLL -->
 </body></html>
