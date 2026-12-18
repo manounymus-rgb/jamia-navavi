@@ -2349,4 +2349,46 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 })();
 </script>
 <!-- END REVERSIBLE MOBILE CENTRE CARD CAROUSELS -->
+
+<!-- BEGIN REVERSIBLE MOBILE SPECIAL PROGRAMME CARD FINISH -->
+<style id="jamia-mobile-programme-card-finish" media="(max-width:600px)">
+@media(max-width:600px){
+  /* Match the desktop card proportions without changing the mobile carousel width or behaviour. */
+  #jamia-special-programme .jsp-cards.jc-centre-rail{align-items:center}
+  #jamia-special-programme .jsp-card{
+    --jsp-mobile-top:clamp(78px,22vw,108px);
+    --jsp-mobile-bottom:clamp(90px,23.5vw,115px);
+    display:flex;flex-direction:column;
+  }
+  #jamia-special-programme .jsp-card.jsp-featured{
+    --jsp-mobile-top:calc(clamp(78px,22vw,108px) + 8px);
+    --jsp-mobile-bottom:calc(clamp(90px,23.5vw,115px) + 12px);
+  }
+  #jamia-special-programme .jsp-card .jsp-card-top,
+  #jamia-special-programme .jsp-featured .jsp-card-top{
+    flex:none;height:var(--jsp-mobile-top);padding:10px;gap:0;
+  }
+  #jamia-special-programme .jsp-card-top::before{
+    width:clamp(58px,15vw,70px);height:clamp(58px,15vw,70px);
+  }
+  #jamia-special-programme .jsp-card-top svg{
+    width:clamp(34px,9.3vw,42px);height:clamp(34px,9.3vw,42px);
+  }
+  #jamia-special-programme .jsp-card .jsp-wave{
+    flex:none;height:clamp(27px,7.7vw,36px);margin-bottom:-3px;
+    position:relative;z-index:1;
+    background:linear-gradient(to bottom,transparent calc(100% - 4px),var(--jsp-tone) calc(100% - 4px));
+  }
+  #jamia-special-programme .jsp-card .jsp-card-bottom,
+  #jamia-special-programme .jsp-featured .jsp-card-bottom{
+    flex:1 0 auto;min-height:var(--jsp-mobile-bottom);
+    padding:12px 12px 15px;display:grid;place-items:center;
+  }
+  #jamia-special-programme .jsp-card h3{
+    width:100%;max-width:20ch;margin:0 auto;text-align:center;
+    font-size:clamp(16px,4.2vw,19px);line-height:1.3;text-wrap:balance;
+  }
+}
+</style>
+<!-- END REVERSIBLE MOBILE SPECIAL PROGRAMME CARD FINISH -->
 </body></html>
