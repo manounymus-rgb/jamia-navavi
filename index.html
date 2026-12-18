@@ -2031,4 +2031,98 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-</script></body></html>
+</script>
+<!-- BEGIN REVERSIBLE MOBILE FACULTY IDENTIFICATION -->
+<style id="jamia-mobile-faculty-identification">
+@media (max-width:600px){
+  #faculty.jf-mobile-identification .jf-mobile-guide{margin:3px 0 0;padding:0 4px;color:#526561;font-size:11px;font-weight:500;line-height:1.5;text-align:center}
+  #faculty.jf-mobile-identification .jf-person{position:relative;grid-template-columns:50px minmax(0,1fr);column-gap:11px;align-content:center;min-height:80px;padding:12px 4px}
+  #faculty.jf-mobile-identification .jf-person-rule{display:none}
+  #faculty.jf-mobile-identification .jf-person h3{grid-row:1}
+  #faculty.jf-mobile-identification .jf-person p:not(.jf-country){grid-row:2}
+  #faculty.jf-mobile-identification .jf-person .jf-country{grid-row:3}
+  #faculty.jf-mobile-identification .jf-mobile-pick{position:absolute;z-index:1;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #faculty.jf-mobile-identification .jf-mobile-pick:focus-visible{outline:2px solid #b18a43;outline-offset:-2px}
+  #faculty.jf-mobile-identification .jf-mobile-thumb{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:block;width:48px;height:48px;overflow:hidden;border:1px solid #d2c3a3;border-radius:50%;background:#eef0e9;box-shadow:0 2px 5px #17333318;box-sizing:border-box}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img{position:absolute;display:block;width:76px;height:auto;max-width:none;top:-1px;left:50%;transform:translateX(-50%);pointer-events:none}
+  #faculty.jf-mobile-identification .jf-person.jf-mobile-selected{background:#f5f7f2;border-radius:8px}
+  #faculty.jf-mobile-identification .jf-mobile-selected .jf-mobile-thumb{border:2px solid #b18a43;box-shadow:0 0 0 2px #e7dcc4}
+  #faculty.jf-mobile-identification .jf-stage.jf-mobile-has-selection .jf-portrait:not(.jf-mobile-selected){opacity:.27}
+  #faculty.jf-mobile-identification .jf-stage.jf-mobile-has-selection .jf-portrait.jf-mobile-selected{opacity:1;z-index:8}
+  @media(prefers-reduced-motion:no-preference){#faculty.jf-mobile-identification .jf-stage .jf-portrait{transition:opacity .25s ease}}
+}
+@media(max-width:359px){
+  #faculty.jf-mobile-identification .jf-person{grid-template-columns:46px minmax(0,1fr);column-gap:9px}
+  #faculty.jf-mobile-identification .jf-mobile-thumb{width:44px;height:44px}
+  #faculty.jf-mobile-identification .jf-mobile-thumb img{width:70px}
+}
+</style>
+<script id="jamia-mobile-faculty-identification-script">
+(function(){
+  'use strict';
+  var root=document.getElementById('faculty');
+  if(!root||!window.matchMedia)return;
+  var stage=root.querySelector('.jf-stage'), list=root.querySelector('.jf-people');
+  if(!stage||!list)return;
+  var rows=Array.from(list.querySelectorAll(':scope > .jf-person'));
+  var portraits=Array.from(stage.querySelectorAll(':scope > .jf-portrait'));
+  if(!rows.length||rows.length!==portraits.length)return;
+  var mobile=window.matchMedia('(max-width:600px)'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var enabled=false,selected=-1,buttons=[],guide=null;
+  function select(index, reveal){
+    selected=index===selected?-1:index;
+    stage.classList.toggle('jf-mobile-has-selection',selected>=0);
+    rows.forEach(function(row,i){
+      row.classList.toggle('jf-mobile-selected',selected===i);
+      portraits[i].classList.toggle('jf-mobile-selected',selected===i);
+      if(buttons[i])buttons[i].setAttribute('aria-pressed',String(selected===i));
+    });
+    if(selected>=0&&reveal){
+      var rect=stage.getBoundingClientRect();
+      if(rect.bottom<=0||rect.top < -rect.height*.55)
+        stage.scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
+    }
+  }
+  function enable(){
+    if(enabled)return;
+    enabled=true;
+    root.classList.add('jf-mobile-identification');
+    guide=document.createElement('p');
+    guide.className='jf-mobile-guide';
+    guide.textContent='Tap a scholar to highlight them.';
+    stage.insertAdjacentElement('afterend',guide);
+    rows.forEach(function(row,i){
+      var name=row.querySelector('h3').textContent.trim();
+      var button=document.createElement('button');
+      button.type='button';
+      button.className='jf-mobile-pick';
+      button.setAttribute('aria-label','Highlight '+name+' on the faculty wall');
+      button.setAttribute('aria-pressed','false');
+      var thumb=document.createElement('span');
+      thumb.className='jf-mobile-thumb';
+      thumb.setAttribute('aria-hidden','true');
+      var img=document.createElement('img');
+      img.src=portraits[i].getAttribute('src');img.alt='';img.loading='lazy';img.decoding='async';
+      thumb.appendChild(img);button.appendChild(thumb);row.appendChild(button);
+      buttons.push(button);
+      button.addEventListener('click',function(e){if(mobile.matches)select(i,e.detail>0);});
+    });
+  }
+  function disable(){
+    if(!enabled)return;
+    selected=-1;
+    stage.classList.remove('jf-mobile-has-selection');
+    rows.forEach(function(row,i){row.classList.remove('jf-mobile-selected');portraits[i].classList.remove('jf-mobile-selected');});
+    buttons.forEach(function(button){button.remove();});buttons=[];
+    if(guide){guide.remove();guide=null;}
+    root.classList.remove('jf-mobile-identification');
+    enabled=false;
+  }
+  function sync(){if(mobile.matches)enable();else disable();}
+  sync();
+  if(mobile.addEventListener)mobile.addEventListener('change',sync);
+  else if(mobile.addListener)mobile.addListener(sync);
+})();
+</script>
+<!-- END REVERSIBLE MOBILE FACULTY IDENTIFICATION -->
+</body></html>
