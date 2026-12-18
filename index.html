@@ -2542,4 +2542,13 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 }
 </style>
 <!-- END REVERSIBLE MOBILE SCROLLED NAVBAR GLASS -->
+
+<!-- BEGIN REVERSIBLE DESKTOP NAVBAR DROPDOWN LAYER FIX -->
+<style id="jamia-desktop-navbar-dropdown-layer-fix" media="(min-width:1200px)">
+@media(min-width:1200px){
+  /* Keep the header divider in place, but paint each open dropdown above it. */
+  #home.hero>header.jn-architectural-header .nav details[open]>div{z-index:1}
+}
+</style>
+<!-- END REVERSIBLE DESKTOP NAVBAR DROPDOWN LAYER FIX -->
 </body></html>
