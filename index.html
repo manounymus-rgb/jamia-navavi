@@ -2515,4 +2515,31 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 }
 </style>
 <!-- END REVERSIBLE MOBILE FACILITY SCROLLBAR INSET -->
+
+<!-- BEGIN REVERSIBLE MOBILE SCROLLED NAVBAR GLASS -->
+<style id="jamia-mobile-scrolled-navbar-glass" media="(max-width:600px)">
+@media(max-width:600px){
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    /* Match the approved desktop frosted glass palette, with a lighter mobile blur.
+       The hero header, open menu, header geometry and interaction rules remain unchanged. */
+    #home.hero>header.jn-architectural-header.jn-scrolled{
+      background:rgba(250,249,245,.73);
+      -webkit-backdrop-filter:blur(14px) saturate(135%);
+      backdrop-filter:blur(14px) saturate(135%);
+      color:#173d35;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 5px 20px rgba(20,43,37,.12);
+    }
+    #home.hero>header.jn-architectural-header.jn-scrolled::before{background:linear-gradient(180deg,rgba(255,255,255,.17),transparent 75%)}
+    #home.hero>header.jn-architectural-header.jn-scrolled::after{background:rgba(35,65,56,.16)}
+    #home.hero>header.jn-architectural-header.jn-scrolled .bilingual-brand .brand-arabic{color:#173d35}
+    #home.hero>header.jn-architectural-header.jn-scrolled .jn-header-arabic-crop img{filter:brightness(0) saturate(100%) invert(18%) sepia(20%) saturate(1046%) hue-rotate(114deg) brightness(91%) contrast(95%)}
+    #home.hero>header.jn-architectural-header.jn-scrolled .jn-header-emblem img{filter:brightness(0) saturate(100%) invert(38%) sepia(40%) saturate(938%) hue-rotate(359deg) brightness(86%) contrast(93%)}
+    #home.hero>header.jn-architectural-header.jn-scrolled .bilingual-brand .brand-wordmark strong{color:#543a16}
+    #home.hero>header.jn-architectural-header.jn-scrolled .head-actions button{color:#173d35}
+    #home.hero>header.jn-architectural-header.jn-scrolled .head-actions button:hover{color:#543a16}
+    #home.hero>header.jn-architectural-header.jn-scrolled :is(.bilingual-brand,.head-actions button):focus-visible{outline-color:#76551f}
+  }
+}
+</style>
+<!-- END REVERSIBLE MOBILE SCROLLED NAVBAR GLASS -->
 </body></html>
