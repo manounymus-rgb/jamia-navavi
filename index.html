@@ -1896,7 +1896,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #departments.jal-section { padding:42px 22px 30px; }
   #departments .jal-intro p { text-align:left;font-size:14px;line-height:1.65;max-width:100%; }
   #departments .jal-shelf-area { margin-top:18px; }
-  #departments .jal-shelf-scroll { scrollbar-width:thin;scrollbar-color:#b18a43 #e9e7dc;overscroll-behavior-inline:contain; }
+  #departments .jal-shelf-scroll { scrollbar-width:thin;scrollbar-color:#b18a43 #e9e7dc;overscroll-behavior-inline:contain;scroll-snap-type:none; }
   #departments .jal-hint { margin-top:14px; }
   #departments .jal-hint::after { content:"Swipe to view all 11 departments";font-size:11px;font-weight:500;line-height:1.4; }
   #departments.jal-section .jal-spine[aria-expanded="true"] { outline:2px solid #e2c67e;outline-offset:-3px; }
@@ -1935,8 +1935,8 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #academics.jamia-courses { padding-inline:22px; }
   #academics .jcs-wrap { display:flex;flex-direction:column;gap:12px;padding:10px; }
   #academics .jcs-wrap::before { content:"Swipe to explore courses";font-size:11px;line-height:1.5;color:#526561;font-weight:600;text-align:left;padding:0 3px; }
-  #academics .jcs-tabs { display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;gap:7px;padding:3px 3px 9px;scrollbar-width:thin;scrollbar-color:#b18a43 #eeeae0;overscroll-behavior-inline:contain; }
-  #academics .jcs-tab { flex:0 0 clamp(88px,23vw,105px);min-height:80px;scroll-snap-align:start;padding:7px 3px; }
+  #academics .jcs-tabs { display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:none;gap:7px;padding:3px 3px 9px;scrollbar-width:thin;scrollbar-color:#b18a43 #eeeae0;overscroll-behavior-inline:contain; }
+  #academics .jcs-tab { flex:0 0 clamp(88px,calc((100% - 21px) / 3.4),105px);min-height:80px;scroll-snap-align:start;padding:7px 3px; }
   #academics .jcs-tab strong { font-size:12px; }
   #academics .jcs-tab small { font-size:10px;line-height:1.4; }
   #academics .jcs-photo { min-height:0;aspect-ratio:4/3; }
@@ -2009,8 +2009,53 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
       window.jamiaMediaChange && window.jamiaMediaChange(mobile,sync);
       sync();
     }
-    watch(library,'.jal-spine[aria-expanded="true"]','aria-expanded');
-    watch(course,'.jcs-tab[aria-selected="true"]','aria-selected');
+    // Keep a selected item fully visible plus at least 40% of its next neighbour.
+    // No scroll listeners or JS animation loops: native swipe and native smooth scroll remain independent.
+    function watchPeek(rail,itemSelector,attribute) {
+      if (!rail || !window.MutationObserver) return;
+      var selector=itemSelector+'['+attribute+'="true"]', last=null, frame=0, target=null;
+      function reveal() {
+        frame=0;
+        var item=target;
+        if(!mobile.matches||!item||!rail.contains(item))return;
+        var max=rail.scrollWidth-rail.clientWidth;
+        if(max<=0)return;
+        var bounds=rail.getBoundingClientRect(), left=bounds.left+rail.clientLeft+3,
+            right=bounds.left+rail.clientLeft+rail.clientWidth-3,
+            box=item.getBoundingClientRect(), next=item.nextElementSibling,
+            requiredRight=box.right;
+        if(next&&next.matches(itemSelector)){
+          var n=next.getBoundingClientRect();
+          requiredRight=Math.max(requiredRight,n.left+n.width*.4);
+        }
+        var delta=0;
+        if(box.left<left)delta=box.left-left;
+        if(requiredRight>right+delta)delta=requiredRight-right;
+        var x=Math.max(0,Math.min(max,rail.scrollLeft+delta));
+        if(Math.abs(x-rail.scrollLeft)<2)return;
+        if(rail.scrollTo)rail.scrollTo({left:x,behavior:reduce.matches?'instant':'smooth'});
+        else rail.scrollLeft=x;
+      }
+      function queue(item){target=item;if(!frame)frame=requestAnimationFrame(reveal);}
+      function sync(){
+        if(!mobile.matches){last=null;target=null;return;}
+        var item=rail.querySelector(selector);
+        if(item===last)return;
+        last=item;
+        if(item)queue(item);else target=null;
+      }
+      new MutationObserver(sync).observe(rail,{subtree:true,attributes:true,attributeFilter:[attribute]});
+      // Re-tapping an already selected course is handled even when its ARIA state stays the same.
+      rail.addEventListener('click',function(e){
+        if(!mobile.matches)return;
+        var item=e.target.closest(itemSelector);
+        if(item&&item.matches(selector))queue(item);
+      });
+      window.jamiaMediaChange && window.jamiaMediaChange(mobile,sync);
+      sync();
+    }
+    watchPeek(library,'.jal-spine','aria-expanded');
+    watchPeek(course,'.jcs-tab','aria-selected');
     watch(dots,'.jf-dot[aria-current="true"]','aria-current');
     var visual=document.querySelector('#campus .jf-visual');
     if (!visual) return;
