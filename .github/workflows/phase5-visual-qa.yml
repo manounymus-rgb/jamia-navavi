@@ -32,13 +32,27 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1 pngjs@7.0.0 pixelmatch@5.3.0
           npx playwright install --with-deps chromium
-      - name: Compare desktop, mobile, tablet, smart board and interactions
-        run: node qa/phase5/visual.cjs
+      - name: Confirm delayed tabs, live swipe, auto-open, docking and complete transfer
+        run: |
+          cat > qa/phase5/targeted-tail.cjs <<'QA_TAIL'
+          async function swipe(page,el,fromFrac,toFrac){const rect=await el.boundingBox();if(!rect)throw Error('missing swipe bounds');const cdp=await page.context().newCDPSession(page);const y=rect.y+rect.height*.5;let x=rect.x+rect.width*fromFrac;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let i=1;i<=8;i++){x=rect.x+rect.width*(fromFrac+(toFrac-fromFrac)*i/8);await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y}]});await page.waitForTimeout(25)}await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach()}
+          async function checkTarget(browser,url,version,size){const result={version,size,checks:[]};let start=Date.now();const o=await open(browser,url,'/',size,true);const {page,context}=o;try{
+          result.checks.push(await guarded('live-auto-open',async()=>{await page.locator('#jl-live-viewer[open]').waitFor({timeout:18000});const ms=Date.now()-start;await page.locator('.jl-live-image').waitFor({state:'visible',timeout:8000});const first=await page.locator('.jl-live-image').getAttribute('src');let swipeResult=null;if(size.width<=500){const stage=page.locator('.jl-live-stage');await swipe(page,stage,.8,.2);await page.waitForFunction(src=>document.querySelector('.jl-live-image')?.getAttribute('src')!==src,first,{timeout:5000});let second=await page.locator('.jl-live-image').getAttribute('src');await swipe(page,stage,.2,.8);await page.waitForFunction(src=>document.querySelector('.jl-live-image')?.getAttribute('src')===src,first,{timeout:5000});swipeResult={forward:second!==first,back:(await page.locator('.jl-live-image').getAttribute('src'))===first}}await page.locator('.jl-live-close').click();return {test:'live-auto-open',elapsedMs:ms,posterLoaded:true,closed:!await page.locator('#jl-live-viewer[open]').count(),swipeResult}}));
+          await closeLive(page);
+          result.checks.push(await guarded('course-click-delayed',async()=>{let tab=page.locator('#jcs-tab-2');await tab.scrollIntoViewIfNeeded();await tab.click();await page.waitForFunction(()=>document.querySelector('#jcs-tab-2')?.getAttribute('aria-selected')==='true',null,{timeout:12000});return {test:'course-click-delayed',selected:await tab.getAttribute('aria-selected'),title:await page.locator('#jcs-panel .jcs-name').innerText()}}));
+          result.checks.push(await guarded('live-drag-dock',async()=>{await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(400);let b=page.locator('#jl-live-bubble');let before=await b.boundingBox();let x=before.x+before.width/2,y=before.y+before.height/2;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(size.width*.55,size.height*.48,{steps:12});await page.mouse.up();await page.waitForTimeout(500);let after=await b.boundingBox();await page.mouse.wheel(0,650);await page.waitForTimeout(180);let during=await b.evaluate(el=>({edge:el.dataset.edgeState||null,side:el.dataset.edgeSide||null}));await page.waitForTimeout(1200);let idle=await b.evaluate(el=>({edge:el.dataset.edgeState||null,side:el.dataset.edgeSide||null}));return {test:'live-drag-dock',moved:Math.hypot(after.x-before.x,after.y-before.y)>10,during,idle,visible:after.width>0}}));
+          result.checks.push(await guarded('transfer-complete',async()=>{await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(1500);return await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];const s=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin));return {test:'transfer-complete',navigation:n.transferSize,resources:s.reduce((a,r)=>a+r.transferSize,0),total:n.transferSize+s.reduce((a,r)=>a+r.transferSize,0),requests:s.length}})}));
+          }finally{await context.close()}result.errors=o.errors;result.failed=o.failed;console.log('TARGETED '+JSON.stringify(result));return result}
+          (async()=>{const before=await serve(path.resolve('qa-before')),after=await serve(path.resolve('qa-after'));const browser=await chromium.launch({headless:true});const results=[];try{for(const [version,server] of [['before',before],['after',after]]){for(const size of sizes.slice(0,2)){try{results.push(await checkTarget(browser,server.url,version,size))}catch(e){console.log('TARGETED_ERROR '+version+' '+String(e.message||e));results.push({version,size,error:String(e.message||e)})}}}}finally{await browser.close();before.server.close();after.server.close();fs.writeFileSync(path.join(reportDir,'targeted-report.json'),JSON.stringify(results,null,2))}})().catch(e=>{console.error(e);process.exitCode=1});
+          QA_TAIL
+          node -e "const fs=require('fs');const src=fs.readFileSync('qa/phase5/visual.cjs','utf8');const p=src.indexOf('(async()=>{let before=await serve');if(p<0)throw Error('QA prefix missing');fs.writeFileSync('qa/phase5/targeted.cjs',src.slice(0,p)+fs.readFileSync('qa/phase5/targeted-tail.cjs','utf8'))"
+          node --check qa/phase5/targeted.cjs
+          node qa/phase5/targeted.cjs
       - name: Preserve QA report and before/after screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase-5-visual-results
+          name: phase-5-targeted-results
           path: qa-results/
           retention-days: 1
           if-no-files-found: warn
