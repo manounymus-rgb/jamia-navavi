@@ -4,7 +4,7 @@ var head=document.querySelector('.jn-subpage .jn-top>header.jn-architectural-hea
 if(!head||!nav||!menu)return;
 var mobile=window.matchMedia('(max-width:1199px)'),pending=false;
 var wrap=head.parentElement,hero=document.querySelector('main .jn-pagehero, main .jsp-archive-hero')||wrap;
-function reserve(){if(!head.classList.contains('jn-scrolled'))wrap.style.minHeight=head.offsetHeight+'px';}
+function reserve(){if(!head.classList.contains('jn-scrolled')){var height=head.offsetHeight+'px';if(wrap.style.minHeight!==height)wrap.style.minHeight=height;}}
 
 function sync(){pending=false;reserve();var past=hero.getBoundingClientRect().bottom<=0;head.classList.toggle('jn-scrolled',past);if(!past)head.classList.remove('jn-cursor-reveal');}
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');nav.querySelectorAll('details').forEach(function(d){d.open=false;});}

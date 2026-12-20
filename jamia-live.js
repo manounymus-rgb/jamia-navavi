@@ -5,6 +5,10 @@ const CONFIG="/jamia-live.json",KEY="jamia-live:v1",DELAY=12000,POLL=60000,MAX=1
 const mobilePositionMedia=matchMedia("(max-width: 600px)");
 function positionKey(){return mobilePositionMedia.matches?"jamia-live:mobile:v1":KEY;}
 const now=()=>Date.now();
+// Avoid redundant attribute mutations and style writes during scroll, drag and resize.
+const setData=(el,key,value)=>{if(el.dataset[key]!==value)el.dataset[key]=value};
+const setStyle=(el,key,value)=>{if(el.style[key]!==value)el.style[key]=value};
+const setCustom=(el,key,value)=>{if(el.style.getPropertyValue(key)!==value)el.style.setProperty(key,value)};
 const started=now();
 const read=()=>{try{return JSON.parse(localStorage.getItem(positionKey())||"{}")||{}}catch{return {}}};
 // Unread and auto-open state belong to this page visit, not persistent storage.
@@ -34,7 +38,7 @@ let active=[],raw={announcements:[]},index=0,autoTimer=0,autoDue=0,batchKey="",d
 const isOpen=()=>viewer.open;
 const unread=()=>active.filter(p=>!seen.has(p.id));
 const eligible=()=>unread().filter(p=>!handled.has(p.id));
-function ring(){const n=unread().length;bubble.dataset.unread=String(n>0);bubble.setAttribute("aria-label",n?"Jamia Live — "+n+" unread announcement"+(n===1?"":"s"):"Jamia Live announcements")}
+function ring(){const n=unread().length,label=n?"Jamia Live — "+n+" unread announcement"+(n===1?"":"s"):"Jamia Live announcements";setData(bubble,"unread",String(n>0));if(bubble.getAttribute("aria-label")!==label)bubble.setAttribute("aria-label",label)}
 function cancelAuto(){clearTimeout(autoTimer);autoTimer=0;autoDue=0;batchKey=""}
 function suppressBatch(){for(const p of active)handled.add(p.id);cancelAuto()}
 let storyTimer=0,storyElapsed=0,storyStarted=0,storyReady=false,storyBar=null,hold=false,userPaused=false,gesture=null;
@@ -91,7 +95,7 @@ function render(){
  delete status.dataset.error;
  show();
 }
-function otherOverlay(){return [...document.querySelectorAll("dialog[open]")].some(d=>d!==viewer)||!!document.querySelector("#nav.open")}
+function otherOverlay(){return !!document.querySelector("dialog[open]:not(#jl-live-viewer),#nav.open")}
 function openViewer(manual){
  if(isOpen())return;
  if(!manual&&(!eligible().length||otherOverlay()||document.hidden||drag))return;
@@ -123,11 +127,11 @@ function refresh(initial=false){
 async function fetchData(){if(fetching)return;fetching=true;try{const res=await fetch(CONFIG,{cache:"no-store",credentials:"same-origin"});if(!res.ok)throw Error("config unavailable");const data=await res.json();if(!Array.isArray(data?.announcements))throw Error("invalid config");const initial=!loaded;raw=data;loaded=true;refresh(initial);if(isOpen()&&!active.length)render()}catch{if(!loaded){loaded=true;if(isOpen())render()}}finally{fetching=false}}
 function bounds(){const v=window.visualViewport,w=v?.width||document.documentElement.clientWidth,h=v?.height||window.innerHeight;return {left:(v?.offsetLeft||0)+8,top:(v?.offsetTop||0)+8,right:Math.max((v?.offsetLeft||0)+8,(v?.offsetLeft||0)+w-bubble.offsetWidth-8),bottom:Math.max((v?.offsetTop||0)+8,(v?.offsetTop||0)+h-bubble.offsetHeight-8)}}
 const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
-function place(x,y){const b=bounds();bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.left=clamp(x,b.left,b.right)+"px";bubble.style.top=clamp(y,b.top,b.bottom)+"px"}
-function restore(){if(drag)return;const b=bounds();if(position&&Number.isFinite(position.x)&&Number.isFinite(position.y))place(b.left+clamp(position.x,0,1)*(b.right-b.left),b.top+clamp(position.y,0,1)*(b.bottom-b.top));else{bubble.style.left="";bubble.style.top="";bubble.style.right="";bubble.style.bottom=""}}
+function place(x,y,b=bounds()){setStyle(bubble,"right","auto");setStyle(bubble,"bottom","auto");setStyle(bubble,"left",clamp(x,b.left,b.right)+"px");setStyle(bubble,"top",clamp(y,b.top,b.bottom)+"px")}
+function restore(){if(drag)return;if(position&&Number.isFinite(position.x)&&Number.isFinite(position.y)){const b=bounds();place(b.left+clamp(position.x,0,1)*(b.right-b.left),b.top+clamp(position.y,0,1)*(b.bottom-b.top),b)}else{setStyle(bubble,"left","");setStyle(bubble,"top","");setStyle(bubble,"right","");setStyle(bubble,"bottom","")}}
 function storePosition(side=""){const b=bounds(),r=bubble.getBoundingClientRect();position={x:clamp((r.left-b.left)/Math.max(1,b.right-b.left),0,1),y:clamp((r.top-b.top)/Math.max(1,b.bottom-b.top),0,1)};if(side)position.dock=side;save()}
 bubble.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0)return;const r=bubble.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false};try{bubble.setPointerCapture(e.pointerId)}catch{}});
-bubble.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7)drag.moved=true;if(drag.moved){bubble.dataset.dragging="true";drag.rawLeft=drag.left+dx;place(drag.rawLeft,drag.top+dy)}});
+bubble.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7)drag.moved=true;if(drag.moved){setData(bubble,"dragging","true");drag.rawLeft=drag.left+dx;place(drag.rawLeft,drag.top+dy)}});
 function finishDrag(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved,rawLeft=drag.rawLeft;drag=null;delete bubble.dataset.dragging;if(moved){const side=e.type==="pointerup"?manualEdgeFor(rawLeft):"";storePosition(side);blockClickUntil=now()+350;syncManualDock()}}
 bubble.addEventListener("pointerup",finishDrag);bubble.addEventListener("pointercancel",finishDrag);bubble.addEventListener("lostpointercapture",finishDrag);
 bubble.addEventListener("click",e=>{if(now()<blockClickUntil&&e.detail!==0){e.preventDefault();return}openViewer(true)});
@@ -152,15 +156,15 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
   else if(right-r.right>=w+gap){side="right";x=r.right+gap;y=r.top+(r.height-h)/2}
   else if(r.top-t>=h+gap){side="above";x=r.left+(r.width-w)/2;y=r.top-h-gap}
   else{side="below";x=r.left+(r.width-w)/2;y=r.bottom+gap}
-  tip.dataset.side=side;
-  tip.style.left=clamp(x,l,Math.max(l,right-w))+"px";
-  tip.style.top=clamp(y,t,Math.max(t,bottom-h))+"px";
-  tip.style.setProperty("--jl-tip-arrow",side==="left"||side==="right"?clamp(r.top+r.height/2-parseFloat(tip.style.top),8,Math.max(8,h-8))+"px":clamp(r.left+r.width/2-parseFloat(tip.style.left),8,Math.max(8,w-8))+"px");
+  setData(tip,"side",side);
+  setStyle(tip,"left",clamp(x,l,Math.max(l,right-w))+"px");
+  setStyle(tip,"top",clamp(y,t,Math.max(t,bottom-h))+"px");
+  setCustom(tip,"--jl-tip-arrow",side==="left"||side==="right"?clamp(r.top+r.height/2-parseFloat(tip.style.top),8,Math.max(8,h-8))+"px":clamp(r.left+r.width/2-parseFloat(tip.style.left),8,Math.max(8,w-8))+"px");
  }
  function syncTip(){
   const show=(intro||hover||keyboard)&&!pressed&&!drag&&!dismissed&&!document.hidden&&!isOpen()&&!otherOverlay()&&(!bubble.dataset.edgeState||bubble.dataset.edgeState==="manual");
   if(show)positionTip();
-  tip.dataset.visible=String(show);
+  setData(tip,"visible",String(show));
  }
  function stopIntro(){clearTimeout(introStart);clearTimeout(introEnd);intro=false}
  introStart=setTimeout(()=>{
@@ -204,10 +208,10 @@ restore();fetchData();setInterval(()=>{refresh();fetchData()},POLL);
    const w=hint.offsetWidth,h=hint.offsetHeight,gap=4;
    // Prefer directly below; use above only if the bubble has been dragged to the bottom edge.
    const y=r.bottom+gap+h<=bottom?r.bottom+gap:r.top-gap-h;
-   hint.style.left=clamp(r.left+(r.width-w)/2,left,Math.max(left,right-w))+"px";
-   hint.style.top=clamp(y,top,Math.max(top,bottom-h))+"px";
+   setStyle(hint,"left",clamp(r.left+(r.width-w)/2,left,Math.max(left,right-w))+"px");
+   setStyle(hint,"top",clamp(y,top,Math.max(top,bottom-h))+"px");
   }
-  hint.dataset.visible=String(show);
+  setData(hint,"visible",String(show));
  }
  bubble.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"||e.pointerType==="pen"){hovering=true;syncHint()}});
  bubble.addEventListener("pointerleave",()=>{hovering=false;syncHint()});
@@ -258,21 +262,22 @@ function syncManualDock(instant=false){
  if(!side){
   if(!bubble.dataset.edgeState)return;
   if(instant){instantEdgeOffset(0);finishEdgeReturn();return}
-  bubble.dataset.edgeState="returning";
-  bubble.style.setProperty("--jl-edge-x","0px");
+  setData(bubble,"edgeState","returning");
+  setCustom(bubble,"--jl-edge-x","0px");
   edgeSettleTimer=setTimeout(finishEdgeReturn,EDGE_TRANSITION+40);
   return;
  }
- bubble.dataset.edgeState="manual";
+ setData(bubble,"edgeState","manual");
  const offset=edgeOffset(side);
- if(instant)instantEdgeOffset(offset);else bubble.style.setProperty("--jl-edge-x",offset+"px");
+ if(instant)instantEdgeOffset(offset);else setCustom(bubble,"--jl-edge-x",offset+"px");
 }
 function dockForScroll(){
  const {left,right}=edgeViewport(),width=bubble.offsetWidth,center=bubble.offsetLeft+width/2;
  if(!width||right<=left)return;
  const side=manualSide()||(center-left<=right-center?"left":"right");
- bubble.dataset.edgeState="docked";
- bubble.style.setProperty("--jl-edge-x",edgeOffset(side)+"px");
+ // Edge-state CSS changes only the transform and hint visibility, not the bubble geometry.
+ setData(bubble,"edgeState","docked");
+ setCustom(bubble,"--jl-edge-x",((side==="left"?left:right)-center)+"px");
 }
 function onEdgeScroll(){
  if(drag||edgeHolding||document.hidden||isOpen()||otherOverlay()){if(!drag&&!edgeHolding)syncManualDock(true);return}

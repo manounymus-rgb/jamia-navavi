@@ -1682,7 +1682,7 @@ function pauseWhenHidden(){document.documentElement.classList.toggle("jamia-page
 document.addEventListener("visibilitychange",pauseWhenHidden);pauseWhenHidden();
 if("IntersectionObserver" in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){e.target.classList.toggle("jamia-motion-visible",e.isIntersecting);});},{threshold:0});var targets=document.querySelectorAll("#global .jamia-global-map,#academics .course");for(var t=0;t<targets.length;t++)observer.observe(targets[t]);document.documentElement.classList.add("jamia-pause-offscreen");}
 var visual=document.querySelector(".hero>.visual"),story=document.querySelector(".hero-story"),stats=document.querySelector(".hero-stats"),head=document.querySelector(".hero>header");var pending=0;
-function fit(){pending=0;if(!visual||!story||!stats||!head)return;var sr=getComputedStyle(stats),bottom=parseFloat(sr.bottom)||0;var gap=window.innerWidth<=580?20:28;var clearance=Math.ceil(stats.offsetHeight+bottom+gap);visual.style.setProperty("--hero-story-clearance",clearance+"px");var required=Math.ceil(head.offsetHeight+story.offsetHeight+clearance+32);var value=required+"px";if(visual.style.getPropertyValue("--jamia-hero-fit")!==value)visual.style.setProperty("--jamia-hero-fit",value);}
+function fit(){pending=0;if(!visual||!story||!stats||!head)return;var sr=getComputedStyle(stats),bottom=parseFloat(sr.bottom)||0;var gap=window.innerWidth<=580?20:28;var clearance=Math.ceil(stats.offsetHeight+bottom+gap);var clearanceValue=clearance+"px";if(visual.style.getPropertyValue("--hero-story-clearance")!==clearanceValue)visual.style.setProperty("--hero-story-clearance",clearanceValue);var required=Math.ceil(head.offsetHeight+story.offsetHeight+clearance+32);var value=required+"px";if(visual.style.getPropertyValue("--jamia-hero-fit")!==value)visual.style.setProperty("--jamia-hero-fit",value);}
 function scheduleFit(){if(!pending)pending=requestAnimationFrame(fit);}
 fit();window.addEventListener("resize",scheduleFit);window.addEventListener("orientationchange",scheduleFit);window.jamiaFontsReady(scheduleFit);
 if("ResizeObserver" in window){var resize=new ResizeObserver(scheduleFit);[story,stats,head].forEach(function(e){if(e)resize.observe(e);});}
@@ -1711,7 +1711,7 @@ function setupJamiaCounters(panel,reduce,Observer,requestFrame,cancelFrame){
 function setupHeroClearance(panel){
   if(!panel)return;
   const visual=panel.parentElement;
-  const measure=()=>{const bottom=parseFloat(getComputedStyle(panel).bottom)||0;const gap=matchMedia('(max-width:580px)').matches?20:28;visual.style.setProperty('--hero-story-clearance',Math.ceil(panel.offsetHeight+bottom+gap)+'px')};
+  const measure=()=>{const bottom=parseFloat(getComputedStyle(panel).bottom)||0;const gap=matchMedia('(max-width:580px)').matches?20:28;const value=Math.ceil(panel.offsetHeight+bottom+gap)+'px';if(visual.style.getPropertyValue('--hero-story-clearance')!==value)visual.style.setProperty('--hero-story-clearance',value)};
   measure();
   if('ResizeObserver' in window)new ResizeObserver(measure).observe(panel);
   window.addEventListener('resize',measure,{passive:true});
