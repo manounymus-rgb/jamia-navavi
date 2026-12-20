@@ -27,7 +27,7 @@
 #campus .jf-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:300px;gap:2px}
 #campus .jf-dot{width:17px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
 #campus .jf-dot:before{content:"";width:6px;height:6px;background:#b1bcb6;border-radius:50%}
-#campus .jf-dot[aria-current="true"]:before{width:14px;border-radius:5px;background:#0c5c60}
+#campus .jf-dot[aria-current="true"]:before{width:14px;border-radius:5px}
 #campus .jf-count{font:700 11px/1.5 Manrope,sans-serif;color:#65716d;white-space:nowrap;letter-spacing:.08em}
 #campus .jf-showcase button:focus-visible,#campus .jf-showcase a:focus-visible{outline:2px solid #0c5c60;outline-offset:4px}
 @media(max-width:800px){#campus.jf-home{padding:54px 6% 78px}#campus .jf-showcase{grid-template-columns:1fr;gap:32px}#campus .jf-figure{border-radius:34px 20px 34px 20px}#campus .jf-visual:before{border-radius:38px}#campus .jf-outline{border-radius:25px}}

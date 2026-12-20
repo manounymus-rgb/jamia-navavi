@@ -157,8 +157,8 @@
 #news.jnh-section .jnh-head h2{margin:0;max-width:650px;color:#083a3c;font:750 clamp(32px,3.52vw,48px)/1.09 Manrope,"Plus Jakarta Sans",sans-serif;letter-spacing:-.043em}
 #news.jnh-section .jnh-rule{display:block;width:80px;height:2px;background:#b18a43;margin:18px 0 0}
 #news.jnh-section .jnh-head p{margin:12px 0 0;max-width:520px;color:#526561;font-size:clamp(14px,1.25vw,17px);line-height:1.65}
-#news.jnh-section .jnh-events{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:15px}
-#news.jnh-section .jnh-event{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:clamp(240px,20.35vw,290px);overflow:hidden;border-radius:13px;color:#fff;text-decoration:none;background:#083a3c;box-shadow:5px 7px 16px #153d3926,-3px -3px 9px #ffffff;outline:1px solid #ffffff8c;outline-offset:-1px;border:0;padding:0;text-align:left;font:inherit}
+#news.jnh-section .jnh-events{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#news.jnh-section .jnh-event{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:clamp(240px,20.35vw,290px);border-radius:13px;color:#fff;text-decoration:none;box-shadow:5px 7px 16px #153d3926,-3px -3px 9px #ffffff;outline:1px solid #ffffff8c;outline-offset:-1px;padding:0;text-align:left;font:inherit}
 #news.jnh-section button.jnh-event,#news.jnh-section a.jnh-event{cursor:pointer}
 #news.jnh-section .jnh-wide{grid-column:span 5}
 #news.jnh-section .jnh-narrow{grid-column:span 3}

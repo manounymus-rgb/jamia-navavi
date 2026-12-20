@@ -9,12 +9,11 @@ html:has(body.jn-subpage){scroll-padding-top:80px}
 /* Homepage header brand only. Original source pixels; clip transparent margins and isolate Arabic line. */
 .jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{position:relative;display:block;flex:none;width:58px;aspect-ratio:770/596;overflow:visible;isolation:isolate}
 .jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem::before{content:"";position:absolute;inset:-34% -29%;z-index:0;pointer-events:none;background:radial-gradient(ellipse closest-side at center,rgba(255,249,234,.98) 0%,rgba(255,249,234,.94) 42%,rgba(255,249,234,.76) 60%,rgba(255,249,234,.34) 79%,rgba(255,249,234,.08) 92%,transparent 100%)}
-.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem img{position:absolute;display:block;left:-31.30%;top:-7.89%;width:162.857143%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/652;object-fit:contain;filter:none;background:transparent;border:0;border-radius:0;mix-blend-mode:normal;opacity:1;z-index:1;clip-path:inset(7.212% 19.38% 1.377% 19.219%)}
+.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem img{position:absolute;display:block;left:-31.30%;top:-7.89%;width:162.857143%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/652;object-fit:contain;filter:none;background:transparent;border:0;border-radius:0;z-index:1;clip-path:inset(7.212% 19.38% 1.377% 19.219%)}
 .jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-art{position:relative;display:block}
 .jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-measure{visibility:hidden}
 .jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-crop{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:768/65;overflow:hidden;direction:ltr}
 .jn-subpage .jn-top>header.jn-architectural-header .jn-header-arabic-crop img{position:absolute;display:block;left:-31.51%;top:-10.77%;width:163.28125%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/222;object-fit:contain;background:transparent;border:0;border-radius:0;filter:brightness(0) invert(1);mix-blend-mode:normal;opacity:1}
-@media(max-width:580px){.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:43px}}
 @media(max-width:360px){.jn-subpage .jn-top>header.jn-architectural-header .jn-header-emblem{width:34px}}
 
 
@@ -23,7 +22,7 @@ html:has(body.jn-subpage){scroll-padding-top:80px}
 .jn-subpage .jn-top>header.jn-architectural-header{position:absolute;inset:0 0 auto;z-index:100;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.5vw,24px);width:100%;max-width:none;min-height:86px;padding:12px max(var(--hero-edge),calc((100% - 1320px)/2));background:transparent;color:#fff;border:0;box-shadow:none}
 .jn-subpage .jn-top>header.jn-architectural-header::before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,35,37,.99),rgba(5,37,39,.91) 42%,rgba(5,38,40,.54) 68%,rgba(5,38,40,0) 100%)}
 .jn-subpage .jn-top>header.jn-architectural-header::after{content:"";position:absolute;bottom:0;left:var(--hero-edge);right:var(--hero-edge);height:1px;background:rgba(234,221,185,.36);pointer-events:none}
-.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{position:fixed;min-height:68px;padding-block:7px;background:linear-gradient(135deg,#205451 0%,#103d3e 52%,#09292e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.16),0 8px 24px rgba(3,22,24,.22)}
+.jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled{min-height:68px;padding-block:7px;background:linear-gradient(135deg,#205451 0%,#103d3e 52%,#09292e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.16),0 8px 24px rgba(3,22,24,.22)}
 .jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled::before{display:block;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 18%,transparent 42%)}
 .jn-subpage .jn-top>header.jn-architectural-header.jn-scrolled::after{left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(232,199,126,.55) 18%,rgba(232,199,126,.42) 50%,rgba(232,199,126,.55) 82%,transparent 100%)}
 .jn-subpage .jn-top>header.jn-architectural-header .bilingual-brand{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:11px;padding-right:clamp(10px,1.2vw,20px);border-right:1px solid #e8c77e45;text-decoration:none;text-shadow:none}
