@@ -2827,4 +2827,63 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 })();
 </script>
 <!-- END REVERSIBLE HOMEPAGE LOGO REFRESH -->
+
+<style id="jamia-special-programme-content-reveal">
+@media (prefers-reduced-motion: no-preference){
+  #jamia-special-programme .jsp-reveal-unit:not(.jsp-cards),
+  #jamia-special-programme .jsp-cards.jsp-reveal-unit .jsp-card-top svg,
+  #jamia-special-programme .jsp-cards.jsp-reveal-unit .jsp-card-bottom h3{
+    opacity:1;translate:0 0;
+    transition:opacity .68s cubic-bezier(.2,.65,.25,1),translate .68s cubic-bezier(.2,.65,.25,1);
+  }
+  #jamia-special-programme .jsp-reveal-unit:not(.jsp-cards):not(.jsp-reveal-visible),
+  #jamia-special-programme .jsp-cards.jsp-reveal-unit:not(.jsp-reveal-visible) .jsp-card-top svg,
+  #jamia-special-programme .jsp-cards.jsp-reveal-unit:not(.jsp-reveal-visible) .jsp-card-bottom h3{
+    opacity:0;translate:0 18px;transition:none;
+  }
+  #jamia-special-programme #jsp-title.jsp-reveal-visible{transition-delay:.06s}
+  #jamia-special-programme .jsp-date.jsp-reveal-visible{transition-delay:.12s}
+  #jamia-special-programme .jsp-cards.jsp-reveal-visible .jsp-card:nth-child(2) .jsp-card-top svg,
+  #jamia-special-programme .jsp-cards.jsp-reveal-visible .jsp-card:nth-child(2) .jsp-card-bottom h3{transition-delay:.07s}
+  #jamia-special-programme .jsp-cards.jsp-reveal-visible .jsp-card:nth-child(3) .jsp-card-top svg,
+  #jamia-special-programme .jsp-cards.jsp-reveal-visible .jsp-card:nth-child(3) .jsp-card-bottom h3{transition-delay:.14s}
+  #jamia-special-programme .jsp-action.jsp-reveal-unit:focus-within{opacity:1;translate:0 0;transition:none}
+}
+</style>
+<script id="jamia-special-programme-content-reveal-script">
+(function(){
+  'use strict';
+  var section=document.getElementById('jamia-special-programme');
+  if(!section||!('IntersectionObserver' in window)||!window.matchMedia)return;
+  var motion=matchMedia('(prefers-reduced-motion: reduce)');
+  var units=Array.from(section.querySelectorAll('.jsp-kicker,#jsp-title,.jsp-date,.jsp-cards,.jsp-action'));
+  var observer=null;
+  function sync(){
+    if(observer){observer.disconnect();observer=null}
+    units.forEach(function(unit){unit.classList.remove('jsp-reveal-unit','jsp-reveal-visible')});
+    if(motion.matches)return;
+    observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var rect=entry.boundingClientRect;
+        var bounds=entry.rootBounds;
+        var top=bounds?bounds.top:0,bottom=bounds?bounds.bottom:window.innerHeight;
+        if(entry.isIntersecting&&entry.intersectionRatio>=.12){
+          entry.target.classList.add('jsp-reveal-visible');
+        }else if(rect.bottom<=top||rect.top>=bottom){
+          entry.target.classList.remove('jsp-reveal-visible');
+        }
+      });
+    },{threshold:[0,.12]});
+    units.forEach(function(unit){
+      var rect=unit.getBoundingClientRect();
+      if(rect.bottom>0&&rect.top<window.innerHeight)unit.classList.add('jsp-reveal-visible');
+      unit.classList.add('jsp-reveal-unit');
+      observer.observe(unit);
+    });
+  }
+  sync();
+  if(motion.addEventListener)motion.addEventListener('change',sync);
+  else if(motion.addListener)motion.addListener(sync);
+})();
+</script>
 </body></html>
