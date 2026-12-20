@@ -98,7 +98,9 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   function tick(){
     if(incoming>=0||!visible||document.hidden||reduce.matches||hovered||focused)return;
     var next=(current+1)%slides.length;
-    if(!slides[next].complete||!slides[next].naturalWidth)return;
+    // Skip permanently failed images, but preserve the order of images still loading.
+    while(next!==current&&slides[next].complete&&!slides[next].naturalWidth)next=(next+1)%slides.length;
+    if(next===current||!slides[next].complete||!slides[next].naturalWidth)return;
     incoming=next;
     slides[next].classList.add('is-entering');
     finishTimer=setTimeout(finish,850);
@@ -165,7 +167,9 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   function tick(){
     if(incoming>=0||!visible||document.hidden||reduce.matches||hovered||focused)return;
     var next=(current+1)%slides.length;
-    if(!slides[next].complete||!slides[next].naturalWidth)return;
+    // Skip permanently failed images, but preserve the order of images still loading.
+    while(next!==current&&slides[next].complete&&!slides[next].naturalWidth)next=(next+1)%slides.length;
+    if(next===current||!slides[next].complete||!slides[next].naturalWidth)return;
     incoming=next;
     slides[next].classList.add('is-entering');
     finishTimer=setTimeout(finish,850);
@@ -232,7 +236,9 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   function tick(){
     if(incoming>=0||!visible||document.hidden||reduce.matches||hovered||focused)return;
     var next=(current+1)%slides.length;
-    if(!slides[next].complete||!slides[next].naturalWidth)return;
+    // Skip permanently failed images, but preserve the order of images still loading.
+    while(next!==current&&slides[next].complete&&!slides[next].naturalWidth)next=(next+1)%slides.length;
+    if(next===current||!slides[next].complete||!slides[next].naturalWidth)return;
     incoming=next;
     slides[next].classList.add('is-entering');
     finishTimer=setTimeout(finish,850);
