@@ -1,0 +1,44 @@
+name: Phase 5 visual QA
+on:
+  push:
+    branches:
+      - qa/phase-5-visual-20261220
+    paths:
+      - '.github/workflows/phase5-visual-qa.yml'
+      - 'qa/phase5/**'
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check out exact website revisions
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/jamia-before" 205816320f18779086ee0066e4c6ce6f379ffe9a
+          git worktree add --detach "$RUNNER_TEMP/jamia-after" 757a7aef099021e26a1acb0430b8378206e7d3d7
+          ln -s "$RUNNER_TEMP/jamia-before" qa-before
+          ln -s "$RUNNER_TEMP/jamia-after" qa-after
+          git -C qa-before rev-parse HEAD
+          git -C qa-after rev-parse HEAD
+      - name: Install browser QA dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1 pngjs@7.0.0 pixelmatch@5.3.0
+          npx playwright install --with-deps chromium
+      - name: Compare desktop, mobile, tablet, smart board and interactions
+        run: node qa/phase5/visual.cjs
+      - name: Preserve QA report and before/after screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-5-visual-results
+          path: qa-results/
+          retention-days: 1
+          if-no-files-found: warn
