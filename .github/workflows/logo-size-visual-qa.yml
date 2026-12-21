@@ -1,0 +1,82 @@
+name: Membership logo size regression QA
+on:
+  push:
+    branches: [qa/membership-logo-size-20261221]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cb7a9011591a85028a332e772a74ab6ad0fb8a39
+          path: baseline
+          persist-credentials: false
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run membership geometry and regression tests
+        run: |
+          python3 -m http.server 8765 --directory baseline > /tmp/baseline-server.log 2>&1 &
+          python3 -m http.server 8766 --directory candidate > /tmp/candidate-server.log 2>&1 &
+          mkdir -p screenshots
+          cat > qa.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const [width,height] of [[320,780],[390,844],[414,896],[600,900],[601,900],[768,1024],[1024,768],[1330,900],[1440,900]]){
+                const get=async(port)=>{
+                  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+                  const errors=[];page.on('pageerror',e=>errors.push(e.message)); const failed=[];
+                  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://localhost:'+port))failed.push(r.url().replace('http://localhost:'+port,''));});
+                  await page.goto('http://localhost:'+port+'/',{waitUntil:'domcontentloaded'});
+                  await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,6000))]);});
+                  await page.waitForTimeout(500);
+                  const geo=await page.evaluate(()=>{
+                    const rect=(sel)=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,w:r.width,h:r.height,bottom:r.bottom+scrollY,right:r.right+scrollX}};
+                    const logo=document.querySelector('.jn-membership-emblem img');
+                    return {hero:rect('#home'),bridge:rect('.jn-portrait-bridge'),about:rect('#about'),header:rect('.jl-header'),grid:rect('.jl-grid'),member:rect('.jn-membership'),lockup:rect('.jn-membership-lockup'),copy:rect('.jn-membership-copy'),emblem:rect('.jn-membership-emblem'),name:rect('.jn-membership-name'),arabic:rect('.jn-membership-arabic'),logo:logo?{loaded:logo.complete&&logo.naturalWidth===450&&logo.naturalHeight===163,src:logo.getAttribute('src')}:null,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,adjacent:document.querySelector('.jn-portrait-bridge').nextElementSibling.id==='about',count:document.querySelectorAll('.jn-membership').length};
+                  });
+                  return {page,geo,errors,failed};
+                };
+                const b=await get(8765),c=await get(8766),o=b.geo,n=c.geo;
+                const near=(a,b,message)=>assert.ok(Math.abs(a-b)<2,message+' '+a+' vs '+b);
+                assert.equal(n.count,1);assert.equal(n.adjacent,true);assert.equal(n.logo.loaded,true);
+                assert.ok(n.member.y>=n.bridge.bottom+12,'membership overlaps photo bridge');
+                assert.ok(n.member.bottom<=n.header.y-12,'membership overlaps heading');
+                assert.ok(n.name.right<=width+0.5&&n.name.x>=0,'name outside viewport');
+                assert.equal(n.arabic,null,'old plain Arabic element was not removed');
+                assert.ok(n.emblem.x>=0&&n.emblem.right<=width+0.5,'wordmark outside viewport');
+                assert.ok(n.emblem.w>o.emblem.w,'wordmark did not grow');
+                assert.ok(width<=600 ? n.emblem.bottom<=n.copy.y+1 : n.emblem.right<=n.copy.x+1,'wordmark overlaps copy');
+                assert.ok(n.scrollWidth<=o.scrollWidth,'new horizontal page overflow');
+                for(const k of ['hero','bridge'])for(const p of ['x','y','w','h'])near(n[k][p],o[k][p],k+' '+p);
+                for(const k of ['header','grid'])for(const p of ['x','w','h'])near(n[k][p],o[k][p],k+' '+p);
+                assert.deepEqual(c.errors.filter(x=>!b.errors.includes(x)),[]);
+                assert.deepEqual(c.failed.filter(x=>!b.failed.includes(x)),[]);
+                await c.page.evaluate(y=>window.scrollTo(0,Math.max(0,y-90)),n.bridge.y);
+                await c.page.waitForTimeout(350);
+                await c.page.screenshot({path:'screenshots/membership-'+width+'.png'});
+                console.log(JSON.stringify({viewport:width+'x'+height,member:n.member,headline:n.header,addedHeight:Math.round(n.header.y-o.header.y),bridgeUnchanged:true,noNewOverflow:true,logoLoaded:true,newErrors:0}));
+                await b.page.close();await c.page.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+          node qa.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: membership-screenshots
+          path: screenshots/
+          retention-days: 2
