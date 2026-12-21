@@ -1063,24 +1063,23 @@ html{scroll-padding-top:80px}
 <link rel="stylesheet" href="/jamia-bookshelf-heritage.css" id="jamia-bookshelf-heritage-trial">
 <link rel="stylesheet" href="/jamia-navbar-glass-trial.css" id="jamia-navbar-glass-trial">
 <style id="jamia-institutional-membership">
-/* Homepage membership lockup: keep the existing portrait bridge and Leadership adjacency intact. */
+/* Homepage membership lockup: retain the original portrait bridge and Leadership adjacency. */
 #about[aria-labelledby="jl-title"] .jn-membership{
   position:relative;z-index:1;max-width:920px;margin:0 auto clamp(24px,3vw,42px);
   padding:0;box-sizing:border-box;
 }
 #about[aria-labelledby="jl-title"] .jn-membership-lockup{
-  display:flex;align-items:center;justify-content:center;gap:clamp(15px,2.4vw,36px);
+  display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.4vw,36px);
   max-width:100%;margin:0 auto;background:var(--paper,#f7f5ee);
 }
 #about[aria-labelledby="jl-title"] .jn-membership-emblem{
-  --jn-emblem-size:clamp(112px,10.1vw,150px);
-  display:block;position:relative;flex:0 0 calc(var(--jn-emblem-size) * .53);
-  width:calc(var(--jn-emblem-size) * .53);height:var(--jn-emblem-size);
-  overflow:hidden;mix-blend-mode:multiply;
+  display:block;flex:0 0 clamp(210px,22vw,316px);width:clamp(210px,22vw,316px);
+  aspect-ratio:450/163;mix-blend-mode:multiply;
 }
 #about[aria-labelledby="jl-title"] .jn-membership-emblem img{
-  display:block;position:absolute;left:50%;top:0;width:var(--jn-emblem-size);height:var(--jn-emblem-size);
-  max-width:none;transform:translateX(-50%);object-fit:contain;border:0;box-shadow:none;
+  display:block;width:100%;height:100%;object-fit:contain;border:0;box-shadow:none;
+  /* The original wordmark has a #f8f8f8 backing; lift only its displayed brightness so the cream substrate blends cleanly. */
+  filter:brightness(1.029);
 }
 #about[aria-labelledby="jl-title"] .jn-membership-copy{
   min-width:0;text-align:left;border-left:1px solid #b18a43;
@@ -1094,23 +1093,17 @@ html{scroll-padding-top:80px}
   display:block;margin:0;color:var(--deep,#083a3c);font-size:clamp(21px,2.34vw,34px);
   font-weight:800;letter-spacing:-.025em;line-height:1.22;overflow-wrap:break-word;
 }
-#about[aria-labelledby="jl-title"] .jn-membership-arabic{
-  display:block;margin:5px 0 0;color:var(--muted,#526561);
-  font-family:"Amiri",Tahoma,Arial,sans-serif;font-size:clamp(17px,1.65vw,23px);
-  font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;
-}
 #about[aria-labelledby="jl-title"] .jn-membership::after{
   content:"";display:block;width:min(220px,48%);height:1px;background:#b18a4399;
-  margin:clamp(9px,1.1vw,16px) auto 0;
+  margin:clamp(12px,1.4vw,20px) auto 0;
 }
 @media(max-width:600px){
   #about[aria-labelledby="jl-title"] .jn-membership{margin:0 auto 26px}
-  #about[aria-labelledby="jl-title"] .jn-membership-lockup{gap:12px}
-  #about[aria-labelledby="jl-title"] .jn-membership-emblem{--jn-emblem-size:clamp(88px,25vw,116px)}
-  #about[aria-labelledby="jl-title"] .jn-membership-copy{padding:4px 0 4px 12px}
+  #about[aria-labelledby="jl-title"] .jn-membership-lockup{flex-direction:column;gap:12px}
+  #about[aria-labelledby="jl-title"] .jn-membership-emblem{flex:0 0 auto;width:min(232px,80%)}
+  #about[aria-labelledby="jl-title"] .jn-membership-copy{padding:0;border:0;text-align:center}
   #about[aria-labelledby="jl-title"] .jn-membership-status{font-size:10px;letter-spacing:.13em;margin-bottom:4px}
   #about[aria-labelledby="jl-title"] .jn-membership-name{font-size:clamp(17px,4.7vw,23px)}
-  #about[aria-labelledby="jl-title"] .jn-membership-arabic{font-size:clamp(14px,3.85vw,18px);margin-top:4px}
 }
 </style>
 </head><body><a href="#main" class="skip">Skip to content</a><div class="page"><div class="frame"><main id="main"><section class="hero" id="home"><header class="jn-architectural-header"><a class="brand institutional-brand bilingual-brand" href="/" aria-label="Jamia Imam Navavi (RA) — Home"><span class="jn-header-emblem"><img src="/jamia-navbar-emblem.webp" alt="" width="1254" height="652" decoding="async"></span><span class="brand-wordmark"><span class="brand-arabic jn-header-arabic-art" lang="ar" dir="rtl"><span class="jn-header-arabic-measure">جامعة الإمام النووي رضي الله عنه</span><span class="jn-header-arabic-crop" aria-hidden="true"><img src="/jamia-navbar-arabic.webp" alt="" width="1254" height="222" decoding="async"></span></span><strong>Jamia Imam Navavi (RA)</strong></span></a><nav class="nav" id="nav" aria-label="Main navigation"><a class="active" aria-current="page" href="/">Home</a><details><summary>About</summary><div><a href="/about.html">About Jamia</a><a href="/institutions.html">Our Institutions</a></div></details><details><summary>Academics</summary><div><a href="/courses.html">Courses</a><a href="/projects.html">Projects</a></div></details><a href="/admissions.html">Admissions</a><a href="/campus.html">Campus</a><details><summary>Discover</summary><div><a href="/global.html">Global Engagement</a><a href="/news.html">News &amp; Events</a><a href="/gallery.html">Gallery</a><a href="/convocation.html">Convocation</a><a href="/alumni.html">Alumni</a><a href="/support.html">Support Jamia</a></div></details><a href="/contact.html">Contact</a></nav><div class="head-actions"><button class="search" id="search" type="button" aria-label="Search Jamia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button><button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="#admissions" class="btn">Explore Jamia</a></div></header><div class="visual"><img src="hero-campus.webp" alt="Jamia Imam Navavi campus entrance with geometric facade and wooden gate" fetchpriority="high"><div class="hero-story"><div class="hero-story-heading"><span class="kicker" hidden>Tradition · Learning · Character</span><div class="hero-campus-name" aria-hidden="true">Jamia Imam Navavi <span class="hero-title-ra">(RA)</span></div><h1><span class="hero-tagline-lead">Where</span> <span class="hero-tagline-knowledge">knowledge</span> <span class="hero-tagline-second">transcends <em>boundaries.</em></span></h1></div><div class="hero-story-detail"><div class="hero-intro"><p>An institution dedicated to Qur’anic education, classical Islamic scholarship, character development and the pursuit of knowledge in a changing world.</p><div class="hero-actions"><a href="#academics" class="btn">Explore academics</a><a href="#about" class="btn outline">Discover Jamia</a></div></div></div></div><div class="hero-stats" aria-label="Jamia in numbers"><div class="hero-stat" aria-label="100 plus students"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong aria-hidden="true"><span data-count="100">100</span><span class="stat-plus">+</span></strong><span class="stat-label">Students</span></div><div class="hero-stat" aria-label="40 plus graduates"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 5l10 5-10 5L2 10Zm4 2v5c3 3 9 3 12 0v-5M22 10v6"/></svg><strong aria-hidden="true"><span data-count="40">40</span><span class="stat-plus">+</span></strong><span class="stat-label">Graduates</span></div><div class="hero-stat" aria-label="10 plus years of legacy"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><strong aria-hidden="true"><span data-count="10">10</span><span class="stat-plus">+</span></strong><span class="stat-label">Years of legacy</span></div><div class="hero-stat" aria-label="10 plus institutes"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 3l9 6H3Zm1 12h16M2 23h20M6 12v6m6-6v6m6-6v6"/></svg><strong aria-hidden="true"><span data-count="10">10</span><span class="stat-plus">+</span></strong><span class="stat-label">Institutes</span></div></div></div></section><div class="jn-portrait-bridge" aria-label="Photographs from Jamia academic events">
@@ -1128,11 +1121,10 @@ html{scroll-padding-top:80px}
   <svg class="jl-ornament jl-ornament--right" viewBox="0 0 160 180" aria-hidden="true" focusable="false"><path d="M12 178V74Q12 44 59 14Q106 44 106 74V178M106 178V124Q106 103 132 83Q158 103 158 124V178" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
   <div class="jn-membership" aria-label="Institutional membership">
     <div class="jn-membership-lockup">
-      <span class="jn-membership-emblem"><img src="/league-islamic-universities-emblem.webp" alt="" width="1667" height="1667" decoding="async"></span>
+      <span class="jn-membership-emblem"><img src="/league-islamic-universities-wordmark.webp" alt="رابطة الجامعات الإسلامية" lang="ar" width="450" height="163" decoding="async"></span>
       <div class="jn-membership-copy">
         <span class="jn-membership-status">Full Member of</span>
         <strong class="jn-membership-name">League of Islamic Universities</strong>
-        <span class="jn-membership-arabic" lang="ar" dir="rtl">رابطة الجامعات الإسلامية</span>
       </div>
     </div>
   </div>
