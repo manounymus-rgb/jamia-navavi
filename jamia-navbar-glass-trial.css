@@ -1,7 +1,7 @@
-/* Reversible scrolled desktop navbar glass trial.
-   Remove the stylesheet link to restore the original navbar exactly.
-   No geometry, navigation, dropdowns, or cursor-reveal behavior is changed. */
-@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+/* Scrolled navbar glass, shared by tablet and desktop widths.
+   Mobile (600px and below) retains its existing inline 14px treatment.
+   Layout, dark compact dropdown, hero header and cursor reveal are unchanged. */
+@media (width > 600px){
  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   #home.hero>header.jn-architectural-header.jn-scrolled{
    background:rgba(250,249,245,.73);
@@ -17,11 +17,15 @@
   #home.hero>header.jn-architectural-header.jn-scrolled .jn-header-arabic-crop img{filter:brightness(0) saturate(100%) invert(18%) sepia(20%) saturate(1046%) hue-rotate(114deg) brightness(91%) contrast(95%)}
   #home.hero>header.jn-architectural-header.jn-scrolled .jn-header-emblem img{filter:brightness(0) saturate(100%) invert(38%) sepia(40%) saturate(938%) hue-rotate(359deg) brightness(86%) contrast(93%)}
   #home.hero>header.jn-architectural-header.jn-scrolled .bilingual-brand .brand-wordmark strong{color:#543a16}
-  #home.hero>header.jn-architectural-header.jn-scrolled .nav,#home.hero>header.jn-architectural-header.jn-scrolled .nav>a,#home.hero>header.jn-architectural-header.jn-scrolled .nav summary{color:#173d35}
-  #home.hero>header.jn-architectural-header.jn-scrolled .nav>a.active,#home.hero>header.jn-architectural-header.jn-scrolled .nav>a:hover,#home.hero>header.jn-architectural-header.jn-scrolled .nav summary:hover,#home.hero>header.jn-architectural-header.jn-scrolled .nav details[open]>summary{color:#543a16}
-  #home.hero>header.jn-architectural-header.jn-scrolled .nav>a.active::after{background:#947038}
   #home.hero>header.jn-architectural-header.jn-scrolled .head-actions button{color:#173d35}
   #home.hero>header.jn-architectural-header.jn-scrolled .head-actions button:hover{color:#543a16}
-  #home.hero>header.jn-architectural-header.jn-scrolled :is(a,button,summary):focus-visible{outline-color:#76551f}
+  #home.hero>header.jn-architectural-header.jn-scrolled :is(.bilingual-brand,.head-actions button):focus-visible{outline-color:#76551f}
+  /* Full navigation links use the light-header palette only where the full menu is shown. */
+  @media (width > 1199px){
+    #home.hero>header.jn-architectural-header.jn-scrolled .nav,#home.hero>header.jn-architectural-header.jn-scrolled .nav>a,#home.hero>header.jn-architectural-header.jn-scrolled .nav summary{color:#173d35}
+    #home.hero>header.jn-architectural-header.jn-scrolled .nav>a.active,#home.hero>header.jn-architectural-header.jn-scrolled .nav>a:hover,#home.hero>header.jn-architectural-header.jn-scrolled .nav summary:hover,#home.hero>header.jn-architectural-header.jn-scrolled .nav details[open]>summary{color:#543a16}
+    #home.hero>header.jn-architectural-header.jn-scrolled .nav>a.active::after{background:#947038}
+    #home.hero>header.jn-architectural-header.jn-scrolled :is(a,button,summary):focus-visible{outline-color:#76551f}
+  }
  }
 }
