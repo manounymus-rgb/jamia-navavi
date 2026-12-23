@@ -281,3 +281,8 @@
   #contact.footer.jn-premium-footer.dark{padding:54px 5% 24px}
   @media(max-width:600px){#contact.footer.jn-premium-footer.dark{padding:25px 22px 16px}}
 }
+
+/* Policy links: consistently displayed below institutional management. */
+#contact.footer.jn-premium-footer .jn-pf-policy-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;flex-basis:100%;width:100%}
+#contact.footer.jn-premium-footer .jn-pf-policy-links a{font-size:12px;line-height:1.6;font-weight:600;color:var(--pf-muted);text-decoration:underline;text-underline-offset:3px}
+#contact.footer.jn-premium-footer .jn-pf-policy-links a:hover,#contact.footer.jn-premium-footer .jn-pf-policy-links a:focus-visible{color:var(--pf-ink)}
