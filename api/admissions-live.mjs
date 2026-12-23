@@ -1,16 +1,15 @@
 import { randomBytes, createHash, createCipheriv, createDecipheriv, timingSafeEqual } from 'node:crypto';
 import { getVercelOidcToken } from '@vercel/oidc';
-import sharp from 'sharp';
 
-// Official-administrator-issued guardian links only. No public student-data intake.
+// Public first-stage registration for adult guardians, activated only by the official adult administrator. No document uploads.
 const ORIGIN='https://jamia-navavi-preview.vercel.app';
 const CALLBACK=ORIGIN+'/api/admissions-drive-callback';
 const STAFF='jamiaadmissions27@gmail.com';
 const SCOPE='https://www.googleapis.com/auth/drive.file';
 const COURSES=new Set(['NAVAVI','NAVAVIYYA','JAZARI','HIFZ','DARS']);
 const SESSION='__Host-jamia-office-session', LOGIN='__Host-jamia-office-login';
-const INVITE_TTL=48*60*60*1000, SESSION_TTL=15*60*1000;
-const MAX_FILE=1300000, MAX_BODY=4000000;
+const FORM_TTL=2*60*60*1000, SESSION_TTL=15*60*1000;
+const MAX_BODY=10000;
 const HEAD=['Application No.','Submitted At','Course','Applicant Name','Date of Birth','Gender','Parent / Guardian Name','Parent / Guardian Contact','WhatsApp Number','Address','District','State / Region','Last Studied Institution','Last Completed Class','Madrasa / Islamic Education','Additional Qualifications','Guardian Consent','Aadhaar Verification','Birth Certificate Verification','Photograph Status','Application Status','Staff Notes'];
 const HEADERS={'Cache-Control':'no-store','Pragma':'no-cache','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'};
 const json=(v,status=200)=>Response.json(v,{status,headers:HEADERS});
@@ -61,12 +60,28 @@ async function sheetsContext(){
  if(JSON.stringify(header.values?.[0])!==JSON.stringify(HEAD))throw {stage:'sheets-header'};
  return {auth,base};
 }
-function readInvite(token,key){
- const p=unseal(token,key,'jamia:guardian-invite:2026-27:v1');
- return age(p,INVITE_TTL)&&safeId(p.folder)&&safeId(p.id)&&COURSES.has(p.course)&&normalizePhone(p.phone)===p.phone&&['institution-record','direct-staff-verification'].includes(p.method)&&p.guardianVerified===true?p:null;
+
+const BASIC_CONTROL='jamiaInitialRegistration';
+const BASIC_SEASON='2026-27';
+async function getControl(ctx){
+ const q=new URLSearchParams({q:"'"+ctx.folderId+"' in parents and trashed = false and appProperties has { key='"+BASIC_CONTROL+"' and value='"+BASIC_SEASON+"' }",spaces:'drive',fields:'files(id,appProperties),nextPageToken',pageSize:'10'});
+ const list=await remote('registration-control','https://www.googleapis.com/drive/v3/files?'+q,{headers:ctx.auth});
+ if(list.nextPageToken||!Array.isArray(list.files)||list.files.length>1)throw {stage:'registration-control'};
+ const marker=list.files[0];
+ if(marker&&(!safeId(marker.id)||!['open','paused'].includes(marker.appProperties?.status)))throw {stage:'registration-control'};
+ return marker||null;
+}
+async function setControl(ctx,status){
+ const marker=await getControl(ctx);
+ const metadata={appProperties:{[BASIC_CONTROL]:BASIC_SEASON,status}};
+ if(marker){
+  await remote('registration-control','https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(marker.id),{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify(metadata)});
+ }else{
+  await remote('registration-control','https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({...metadata,name:'Jamia - Initial Registration Control 2026-27',mimeType:'text/plain',parents:[ctx.folderId]})});
+ }
 }
 function applicationNo(id){return 'JAMIA-27-'+createHash('sha256').update(id).digest('hex').slice(0,16).toUpperCase();}
-function officeForm(){return '<p>For the designated <strong>adult admissions administrator only</strong>. Verify the named parent or legal guardian’s authority through reliable institutional records or direct verification before issuing a private link. Do not send a link to an unverified contact.</p><form method="post"><input type="hidden" name="action" value="issue"><label>Verified guardian phone<input name="phone" type="tel" required maxlength="24" placeholder="+91…"></label><label>Programme<select name="course" required><option value="">Select</option>'+[...COURSES].map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>How did you verify guardian authority?<select name="method" required><option value="">Select</option><option value="institution-record">Existing reliable institutional record</option><option value="direct-staff-verification">Direct identity and guardian-authority verification by staff</option></select></label><label><input name="verified" type="checkbox" value="yes" required> I am the authorized adult administrator and have confirmed this guardian’s identity, authority, informed authorization and verified contact. The institution approves the document requirements, access restrictions, and 90-day retention process.</label><p><button type="submit">Create single-use registration link</button></p></form><form method="post"><input type="hidden" name="action" value="logout"><button type="submit">Sign out</button></form><p><small>Links expire after 48 hours and may only be used for one application. Share them privately with the verified guardian.</small></p>';}
+function officeForm(){return '<p>Official adult admissions administrator only. Initial registration accepts basic student and guardian details and the guardian’s own correspondence address. There are no document uploads or applicant sign-ins.</p><form method="post"><input type="hidden" name="action" value="open"><label><input name="approved" type="checkbox" value="yes" required> I am the responsible adult admissions administrator. The institution approves this limited initial registration, restricted Sheet access, guardian consent, follow-up and its records retention process. I will verify guardian authority before requesting additional student information or documents.</label><p><button type="submit">Open registration</button></p></form><form method="post"><input type="hidden" name="action" value="pause"><button type="submit">Pause registration</button></form><form method="post"><input type="hidden" name="action" value="logout"><button type="submit">Sign out</button></form><p><small>Registration can be opened once for all parents. There are no individualized links. No applicant records are displayed in this dashboard.</small></p>';}
 function loginPage(message=''){return html('Jamia Admissions Office',(message?'<p>'+escape(message)+'</p>':'')+'<p>Official adult admissions administrator sign-in. Applicant Google sign-in is not required.</p><form method="post"><input type="hidden" name="action" value="staff-login"><button type="submit">Sign in as admissions administrator</button></form>',{'Referrer-Policy':'same-origin'});}
 export async function staffHandler(request){
  const key=config();if(!key)return html('Admissions office unavailable','<p>Admissions configuration is incomplete. Contact the institution.</p>');
@@ -84,7 +99,7 @@ export async function staffHandler(request){
  }
  const session=unseal(getCookie(request,SESSION),key,'jamia:office-session:v1');
  const authenticated=age(session,SESSION_TTL)&&session.account===STAFF;
- if(request.method==='GET')return authenticated?html('Guardian verification & registration links',officeForm(),{'Referrer-Policy':'same-origin'}):loginPage(url.searchParams.has('login')?'Sign-in failed. Use the designated official admissions account.':'');
+ if(request.method==='GET')return authenticated?html('Initial registration controls',officeForm(),{'Referrer-Policy':'same-origin'}):loginPage(url.searchParams.has('login')?'Sign-in failed. Use the designated official admissions account.':'');
  if(request.method!=='POST'||request.headers.get('origin')!==ORIGIN||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))return error('Request rejected.',403);
  const raw=await request.text();if(raw.length>500)return error('Request rejected.',413);
  const form=new URLSearchParams(raw),action=form.get('action');
@@ -96,85 +111,89 @@ export async function staffHandler(request){
  }
  if(!authenticated)return error('Official administrator sign-in required.',403);
  if(action==='logout')return redirect(CALLBACK,[cookie(SESSION,'',0)]);
- if(action!=='issue'||form.get('verified')!=='yes'||form.size!==5)return error('Guardian verification confirmation required.',422);
- const phone=normalizePhone(form.get('phone')),course=form.get('course'),method=form.get('method');
- if(!phone||!COURSES.has(course)||!['institution-record','direct-staff-verification'].includes(method))return html('Check guardian information',officeForm());
+ if(action!=='open'&&action!=='pause')return error('Invalid administrator action.',422);
+ if(action==='open'&&(form.get('approved')!=='yes'||form.size!==2))return error('Adult administrator approval is required.',422);
+ if(action==='pause'&&form.size!==1)return error('Invalid administrator action.',422);
  try{
-  const drive=await driveContext(key);
-  await sheetsContext(); // Verify headers and authorization only, never applicant rows.
-  const sample=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKUlEQVR4nO3NMQEAAAjDMMC/52ECvlRA00nqs3m9AwAAAAAAAAAAgMMWx/EDPS4YA2MAAAAASUVORK5CYII=','base64');
-  const imageCheck=await sanitizedImage(new File([sample],'fictional-check.png',{type:'image/png'}));if(imageCheck.length<32)throw {stage:'image-check'};
-  const ids=await remote('invite-reservation','https://www.googleapis.com/drive/v3/files/generateIds?count=1&space=drive&type=files',{headers:drive.auth});
-  if(!safeId(ids.ids?.[0]))throw {stage:'invite-reservation'};
-  const p={folder:ids.ids[0],id:randomBytes(18).toString('base64url'),issued:Date.now(),phone,course,method,guardianVerified:true};
-  const link=ORIGIN+'/registration.html#guardian='+seal(p,key,'jamia:guardian-invite:2026-27:v1');
-  return html('Private registration link created','<p>Send this link only to the verified guardian. It expires in 48 hours and accepts one application. The recipient must confirm consent and enter the verified phone number.</p><label>Registration link<textarea readonly>'+escape(link)+'</textarea></label><p><a class="action" href="'+escape(CALLBACK)+'">Create another link</a></p>',{'Referrer-Policy':'no-referrer'});
- }catch(e){const message=e?.stage==='sheets-privacy'?'The admissions spreadsheet is not restricted to the official owner and website service account. An adult administrator must review Share settings before issuing links.':e?.stage==='sheets-header'?'The Applications sheet columns do not match the approved application format.':e?.stage==='folder-privacy'?'The document folder is not private. Review sharing before issuing links.':typeof e==='string'||e?.stage==='image-check'?'Image processing readiness check did not pass.':'Private storage or admissions sheet verification did not pass.';return html('Could not issue link','<p>'+escape(message)+' No student information was accepted.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
+  const ctx=await driveContext(key);
+  if(action==='open')await sheetsContext(); // permissions and header only; never applicant rows.
+  await setControl(ctx,action==='open'?'open':'paused');
+  return html(action==='open'?'Initial registration opened':'Initial registration paused',action==='open'?'<p>Guardians can now open the public registration page directly, enter basic details and consent, and submit. No upload or individually issued link is required.</p><p><a class="action" href="'+escape(ORIGIN+'/registration.html')+'">Open registration page</a></p>':'<p>New submissions are paused. Existing records are unchanged.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');
+ }catch(e){const message=e?.stage==='sheets-privacy'?'The admissions spreadsheet is not restricted to the official owner and website service account. An adult administrator must review Share settings before opening registration.':e?.stage==='sheets-header'?'The Applications sheet columns do not match the approved application format.':e?.stage==='folder-privacy'?'The system control folder is not private. Review sharing before opening registration.':'Private storage or admissions sheet verification did not pass.';return html('Registration not changed','<p>'+escape(message)+' No applicant records were accessed.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
 }
-async function formBounded(request){
- const ct=request.headers.get('content-type')||'';
- if(!/^multipart\/form-data;\s*boundary=/i.test(ct))throw 'Use the registration form.';
- const n=Number(request.headers.get('content-length'));if(n>MAX_BODY)throw 'Uploads are too large. Use smaller images.';
- const reader=request.body?.getReader();if(!reader)throw 'Missing data.';
- let size=0;const chunks=[];try{while(true){const d=await reader.read();if(d.done)break;size+=d.value.byteLength;if(size>MAX_BODY){await reader.cancel();throw 'Uploads are too large. Use smaller images.';}chunks.push(d.value);}}finally{reader.releaseLock();}
- try{return await new Response(Buffer.concat(chunks),{headers:{'Content-Type':ct}}).formData();}catch{throw 'Invalid upload.';}
+
+const FIELDS={name:100,gender:25,guardian:100,contact:24,wa:24,address:500,district:100,state:100,course:20,institution:150,level:100,madrasa:150,qualifications:500,consent:8,website:100};
+const OPTIONAL=new Set(['wa','madrasa','qualifications','website']);
+const bucket=new Map();
+function rateOK(request,key,kind){
+ // Per-runtime best-effort anti-abuse. No raw IPs saved in the application records.
+ const raw=request.headers.get('x-vercel-forwarded-for')||request.headers.get('x-forwarded-for')||'unknown';
+ const ip=createHash('sha256').update(key).update(raw.slice(0,150)).digest('hex');
+ const tag=kind+':'+ip,now=Date.now(),limit=kind==='init'?24:12;
+ if(bucket.size>1000)for(const [k,v] of bucket)if(v.exp<now)bucket.delete(k);
+ if(bucket.size>1500)bucket.clear();
+ const value=bucket.get(tag);
+ if(!value||value.exp<now){bucket.set(tag,{count:1,exp:now+600000});return true;}
+ if(value.count>=limit)return false;
+ value.count++;return true;
 }
-const fields={name:100,dob:10,gender:25,guardian:100,contact:24,wa:24,address:500,district:100,state:100,course:20,institution:150,level:100,madrasa:150,qualifications:500,consent:8};
-const docKinds=['identity','birth','photo'];
-async function sanitizedImage(file){
- if(!file||typeof file==='string'||!['image/jpeg','image/png'].includes(file.type)||file.size<32||file.size>MAX_FILE)throw 'Choose a clear JPG or PNG image under 1.3 MB.';
- const buf=Buffer.from(await file.arrayBuffer());
- const jpeg=buf[0]===255&&buf[1]===216&&buf[2]===255;
- const png=buf.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
- if(!(file.type==='image/jpeg'&&jpeg)&&!(file.type==='image/png'&&png))throw 'Invalid image format.';
- try{
-  const image=sharp(buf,{limitInputPixels:20000000,failOn:'error',animated:false});
-  const metadata=await image.metadata();if(!['jpeg','png'].includes(metadata.format)||!metadata.width||!metadata.height||metadata.pages>1)throw Error();
-  const out=await image.rotate().resize({width:2400,height:2400,fit:'inside',withoutEnlargement:true}).flatten({background:'#ffffff'}).jpeg({quality:88,mozjpeg:true}).toBuffer();
-  if(out.length>MAX_FILE)throw Error();return out;
- }catch{throw 'An image could not be safely processed. Please choose a smaller JPG or PNG.';}
+function readToken(s,key){const p=unseal(s,key,'jamia:initial-registration:2026-27:v1');return age(p,FORM_TTL)&&safeId(p.receipt)&&safeId(p.id)?p:null;}
+async function readBounded(request){
+ const ct=request.headers.get('content-type')||'';if(!/^application\/json(?:;|$)/i.test(ct))throw 'Use the registration form.';
+ const n=Number(request.headers.get('content-length'));if(n>MAX_BODY)throw 'Request too large.';
+ const reader=request.body?.getReader();if(!reader)throw 'Missing registration information.';
+ let size=0;const chunks=[];try{while(true){const d=await reader.read();if(d.done)break;size+=d.value.byteLength;if(size>MAX_BODY){await reader.cancel();throw 'Request too large.';}chunks.push(d.value);}}finally{reader.releaseLock();}
+ try{return JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw 'Invalid form submission.';}
 }
-export async function validateApplication(form,invite){
- const seen=new Set();for(const [k] of form){if(seen.has(k)||(!Object.hasOwn(fields,k)&&!docKinds.includes(k)))throw 'Invalid or duplicate field.';seen.add(k);}
- const v={};for(const [k,max] of Object.entries(fields)){
-  const s=form.get(k);if(typeof s!=='string'||s.length>max||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(s))throw 'Check the application details.';
-  v[k]=s.trim();if(!['wa','madrasa','qualifications'].includes(k)&&!v[k])throw 'Complete all required fields.';
+export function validateRegistration(data){
+ if(!data||typeof data!=='object'||Array.isArray(data)||Object.keys(data).length!==Object.keys(FIELDS).length||Object.keys(data).some(k=>!Object.hasOwn(FIELDS,k)))throw 'Invalid form submission.';
+ const v={};for(const [k,max] of Object.entries(FIELDS)){
+  const s=data[k];if(typeof s!=='string'||s.length>max||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(s))throw 'Check the registration details.';
+  v[k]=s.trim();if(!OPTIONAL.has(k)&&!v[k])throw 'Complete all required fields.';
  }
- if(v.consent!=='true'||v.course!==invite.course||normalizePhone(v.contact)!==invite.phone)throw 'Guardian contact or programme does not match the verified registration link.';
- if(v.wa&&!normalizePhone(v.wa))throw 'Enter a valid WhatsApp number.';
- if(!['Male','Female','Prefer not to say'].includes(v.gender))throw 'Select a valid gender option.';
- if(!/^\d{4}-\d{2}-\d{2}$/.test(v.dob)||!Number.isFinite(Date.parse(v.dob))||new Date(v.dob).toISOString().slice(0,10)!==v.dob||v.dob>new Date().toISOString().slice(0,10)||v.dob<'1900-01-01')throw 'Check the date of birth.';
- const files={};for(const kind of docKinds){const f=form.get(kind);if(!f){if(kind!=='photo'||v.course!=='NAVAVIYYA')throw 'Attach all required documents.';continue;}files[kind]=await sanitizedImage(f);}
- return {v,files};
+ if(v.website!==''||v.consent!=='true')throw 'Adult guardian consent is required.';
+ if(!COURSES.has(v.course)||!['Male','Female','Prefer not to say'].includes(v.gender))throw 'Select a valid course and gender option.';
+ if(!normalizePhone(v.contact)||v.wa&&!normalizePhone(v.wa))throw 'Enter a valid guardian contact number.';
+ // This is a limited initial registration. No date of birth, government identifiers, documents or photos.
+ for(const k of ['name','guardian','address','district','state','institution','level','madrasa','qualifications']){
+  if(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(v[k]))throw 'Do not enter Aadhaar or other identification numbers.';
+ }
+ return v;
 }
-async function uploadImage(ctx,folder,kind,bytes){
- const boundary='jamia_'+randomBytes(16).toString('hex');
- const metadata={name:kind+'.jpg',mimeType:'image/jpeg',parents:[folder],appProperties:{jamiaAdmissions:'2026-27',documentType:kind}};
- const raw=Buffer.concat([Buffer.from('--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: image/jpeg\r\n\r\n'),bytes,Buffer.from('\r\n--'+boundary+'--\r\n')]);
- const f=await remote('document-upload','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{...ctx.auth,'Content-Type':'multipart/related; boundary='+boundary},body:raw});
- if(!safeId(f.id))throw {stage:'document-upload'};return f.id;
-}
-async function persist(data,invite,key){
- const ctx=await driveContext(key),sheets=await sheetsContext(),id=applicationNo(invite.id),enc=encodeURIComponent(invite.folder),folderUrl='https://www.googleapis.com/drive/v3/files/'+enc;
- // A pre-generated Drive ID is the single-use reservation: a concurrent retry gets 409.
- try{const f=await remote('reserve-application','https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({id:invite.folder,name:id,mimeType:'application/vnd.google-apps.folder',parents:[ctx.folderId],appProperties:{jamiaAdmissions:'2026-27',application:id,status:'pending'}})});if(f.id!==invite.folder)throw {stage:'reserve-application'};}
- catch(e){if(e.status===409){const f=await remote('existing-submission',folderUrl+'?fields=appProperties,parents,trashed',{headers:ctx.auth});if(!f.trashed&&f.parents?.includes(ctx.folderId)&&f.appProperties?.application===id&&f.appProperties.status==='complete')return {ok:true,applicationId:id,duplicate:true};throw {stage:'reserved'};}throw e;}
+async function persist(v,p,key){
+ const ctx=await driveContext(key);
+ const control=await getControl(ctx);if(control?.appProperties?.status!=='open')throw {stage:'paused'};
+ const sheets=await sheetsContext(),id=applicationNo(p.id),receiptUrl='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(p.receipt);
+ // Receipt stores only the reference and state; no student or guardian data in Drive.
+ try{const f=await remote('reserve-registration','https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({id:p.receipt,name:'Initial Registration Receipt '+id,mimeType:'text/plain',parents:[ctx.folderId],appProperties:{jamiaInitialReceipt:BASIC_SEASON,application:id,status:'pending'}})});if(f.id!==p.receipt)throw {stage:'reserve-registration'};}
+ catch(e){if(e.status===409){const f=await remote('existing-registration',receiptUrl+'?fields=appProperties,parents,trashed',{headers:ctx.auth});if(!f.trashed&&f.parents?.includes(ctx.folderId)&&f.appProperties?.application===id&&f.appProperties.status==='complete')return {ok:true,applicationId:id,duplicate:true};throw {stage:'reserved'};}throw e;}
  try{
-  const permissions=await remote('application-folder-privacy',folderUrl+'/permissions?fields=permissions(type,role,emailAddress),nextPageToken',{headers:ctx.auth});
-  if(permissions.nextPageToken||permissions.permissions?.length!==1||!permissions.permissions.every(x=>x.type==='user'&&x.role==='owner'&&x.emailAddress?.toLowerCase()===STAFF))throw {stage:'application-folder-privacy'};
-  const d={};for(const kind of docKinds)if(data.files[kind])d[kind]=await uploadImage(ctx,invite.folder,kind,data.files[kind]);
-  const v=data.v,time=new Date().toISOString();
-  const row=[id,time,v.course,v.name,v.dob,v.gender,v.guardian,v.contact,v.wa,v.address,v.district,v.state,v.institution,v.level,v.madrasa,v.qualifications,'Authorization verified by admissions administrator; explicit consent '+time,'Received — staff verification pending; file '+d.identity,'Received — staff verification pending; file '+d.birth,d.photo?'Received — file '+d.photo:'Optional — not supplied','Received','Guardian verified: '+invite.method+'; private folder '+invite.folder+'; retention per approved institutional policy'];
-  await remote('application-sheet-write',sheets.base+encodeURIComponent("'Applications'!A1:V1")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...sheets.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});
-  await remote('application-complete',folderUrl,{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({appProperties:{jamiaAdmissions:'2026-27',application:id,status:'complete'}})});
+  const time=new Date().toISOString();
+  const row=[id,time,v.course,v.name,'',v.gender,v.guardian,v.contact,v.wa,v.address,v.district,v.state,v.institution,v.level,v.madrasa,v.qualifications,'Adult guardian self-declared consent '+time,'Not requested at initial registration','Not requested at initial registration','Not requested at initial registration','Initial registration received','Guardian correspondence address; initial enquiry only. Adult admissions team verifies guardian before collecting additional private information. No documents or photos received.'];
+  const result=await remote('registration-sheet-write',sheets.base+encodeURIComponent("'Applications'!A1:V1")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...sheets.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});
+  if(result.updates?.updatedRows!==1)throw {stage:'sheet-result'};
+  await remote('registration-complete',receiptUrl,{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({appProperties:{jamiaInitialReceipt:BASIC_SEASON,application:id,status:'complete'}})});
   return {ok:true,applicationId:id,duplicate:false};
- }catch(e){try{await remote('application-review',folderUrl,{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({appProperties:{jamiaAdmissions:'2026-27',application:id,status:'needs-review'}})});}catch{}throw {stage:'review',id};}
+ }catch(e){try{await remote('registration-review',receiptUrl,{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({appProperties:{jamiaInitialReceipt:BASIC_SEASON,application:id,status:'needs-review'}})});}catch{}throw {stage:'review',id};}
 }
 export default {async fetch(request){
- const key=config();if(!key||request.method!=='POST'||request.headers.get('origin')!==ORIGIN)return error('Registration link required.',403);
- const p=readInvite(request.headers.get('x-jamia-invite'),key);if(!p)return error('This guardian registration link is invalid or expired. Please contact admissions.',403);
- if(request.headers.get('x-jamia-action')==='check')return json({ok:true,course:p.course});
- if(request.headers.get('x-jamia-action')!=='submit')return error('Invalid action.',400);
- try{const form=await formBounded(request),data=await validateApplication(form,p);return json(await persist(data,p,key));}
- catch(e){if(typeof e==='string')return error(e,422);if(e?.stage==='reserved'||e?.stage==='review')return error('The application could not be confirmed. Please contact admissions with reference '+applicationNo(p.id)+'. Do not resend the files.',409);return error('Secure submission could not be completed. Please try again or contact admissions.',503);}
+ const key=config();
+ if(!key||request.method!=='POST'||request.headers.get('origin')!==ORIGIN)return error('Registration request rejected.',403);
+ const action=request.headers.get('x-jamia-action');
+ if(action!=='init'&&action!=='submit')return error('Invalid action.',400);
+ if(!rateOK(request,key,action))return error('Too many requests. Please wait a few minutes.',429);
+ if(action==='init'){
+  try{
+   const ctx=await driveContext(key),control=await getControl(ctx);
+   if(control?.appProperties?.status!=='open')return error('Registration is not yet open. Please contact the admissions office.',503);
+   await sheetsContext();
+   const ids=await remote('receipt-reservation','https://www.googleapis.com/drive/v3/files/generateIds?count=1&space=drive&type=files',{headers:ctx.auth});
+   if(!safeId(ids.ids?.[0]))throw {stage:'reservation'};
+   return json({ok:true,token:seal({id:randomBytes(18).toString('base64url'),receipt:ids.ids[0],issued:Date.now()},key,'jamia:initial-registration:2026-27:v1')});
+  }catch{return error('Registration service is temporarily unavailable. Please contact admissions.',503);}
+ }
+ const p=readToken(request.headers.get('x-jamia-registration'),key);
+ if(!p||Date.now()-p.issued<1200)return error('Registration session expired or invalid. Reload the form.',403);
+ try{const data=validateRegistration(await readBounded(request));return json(await persist(data,p,key));}
+ catch(e){if(typeof e==='string')return error(e,422);if(e?.stage==='reserved'||e?.stage==='review')return error('Registration could not be confirmed. Contact admissions with reference '+applicationNo(p.id)+'. Do not submit a duplicate.',409);if(e?.stage==='paused')return error('Registration is currently paused. Contact admissions.',503);return error('Registration could not be completed. Please contact admissions or try again later.',503);}
 }};
