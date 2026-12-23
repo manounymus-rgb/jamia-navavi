@@ -4,7 +4,7 @@ const headers = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow',
   'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'no-referrer',
+  'Referrer-Policy': 'same-origin',
 };
 const expectedHeader = ['Test ID','Status','Mode'];
 const syntheticRow = ['TEST-20261223','CONNECTED','Synthetic only'];
@@ -72,7 +72,11 @@ export default {
     if (process.env.VERCEL_ENV!=='production') return json({ok:false,message:'Production test only.'},404);
     if(request.method==='GET') return new Response(html,{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
     if(request.method!=='POST') return json({ok:false},405);
-    if(request.headers.get('origin')!==new URL(request.url).origin) return json({ok:false,message:'Origin rejected.'},403);
+    const origins=new Set(['https://jamia-navavi-preview.vercel.app']);
+    for(const host of [process.env.VERCEL_URL,process.env.VERCEL_PROJECT_PRODUCTION_URL]){
+      if(host&&/^[a-z0-9.-]+$/i.test(host)) origins.add('https://'+host);
+    }
+    if(!origins.has(request.headers.get('origin'))) return json({ok:false,message:'Origin rejected.'},403);
     const len=Number(request.headers.get('content-length'));
     if(!Number.isInteger(len)||len<1||len>80||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) return json({ok:false,message:'Only the fixed test action is accepted.'},400);
     if(await request.text()!=='mode=synthetic-check') return json({ok:false,message:'Only the fixed test action is accepted.'},400);
