@@ -324,18 +324,7 @@ main>.section::after,main>.section.dark::after,.frame>.footer::after,.frame>.foo
   #home.hero .hero-stats{background:linear-gradient(180deg,rgba(42,85,80,.94),rgba(15,45,47,.94) 52%,rgba(34,81,80,.94))}
 }
 </style><link id="jamia-header-arabic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&display=swap">
-<style id="jamia-header-original-artwork">
-/* Homepage header brand only. Original source pixels; clip transparent margins and isolate Arabic line. */
-#home.hero>header .jn-header-emblem{position:relative;display:block;flex:none;width:58px;aspect-ratio:770/596;overflow:visible;isolation:isolate}
-#home.hero>header .jn-header-emblem::before{content:"";position:absolute;inset:-34% -29%;z-index:0;pointer-events:none;background:radial-gradient(ellipse closest-side at center,rgba(255,249,234,.98) 0%,rgba(255,249,234,.94) 42%,rgba(255,249,234,.76) 60%,rgba(255,249,234,.34) 79%,rgba(255,249,234,.08) 92%,transparent 100%)}
-#home.hero>header .jn-header-emblem img{position:absolute;display:block;left:-31.30%;top:-7.89%;width:162.857143%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/652;object-fit:contain;filter:none;background:transparent;border:0;border-radius:0;mix-blend-mode:normal;opacity:1;z-index:1;clip-path:inset(7.212% 19.38% 1.377% 19.219%)}
-#home.hero>header .jn-header-arabic-art{position:relative;display:block}
-#home.hero>header .jn-header-arabic-measure{visibility:hidden}
-#home.hero>header .jn-header-arabic-crop{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:768/65;overflow:hidden;direction:ltr}
-#home.hero>header .jn-header-arabic-crop img{position:absolute;display:block;left:-31.51%;top:-10.77%;width:163.28125%;height:auto;max-width:none;max-height:none;aspect-ratio:1254/222;object-fit:contain;background:transparent;border:0;border-radius:0;filter:brightness(0) invert(1);mix-blend-mode:normal;opacity:1}
-@media(max-width:580px){#home.hero>header .jn-header-emblem{width:43px}}
-@media(max-width:360px){#home.hero>header .jn-header-emblem{width:34px}}
-</style>
+
 <style id="jamia-header-arabic-only">
 /* Arabic-only visual wordmark in the hero header. Preserve original text, emblem, links and footer. */
 #home.hero>header .bilingual-brand .brand-wordmark strong{display:none}
@@ -880,82 +869,6 @@ main>#institutions.jia-section+#campus.jf-home{background:linear-gradient(180deg
 @media(max-width:760px){#admissions.jn-admission-gateway{padding-top:46px;padding-bottom:66px}#admissions.jn-admission-gateway .jn-ag-hero{grid-template-columns:minmax(0,1fr);gap:24px}#admissions.jn-admission-gateway .jn-ag-photo{max-width:600px;width:100%;margin:auto;aspect-ratio:1.7}#admissions.jn-admission-gateway .jn-ag-enquiries{margin-top:20px}}
 @media(max-width:480px){#admissions.jn-admission-gateway{padding-inline:23px}#admissions.jn-admission-gateway .jn-ag-contacts{grid-template-columns:1fr;gap:12px}#admissions.jn-admission-gateway .jn-ag-card{min-height:84px;padding:16px 19px;gap:16px}#admissions.jn-admission-gateway .jn-ag-card svg{width:30px;height:30px;flex-basis:30px}#admissions.jn-admission-gateway .jn-ag-card small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#admissions.jn-admission-gateway .jn-ag-card,#admissions.jn-admission-gateway .jn-ag-apply{transition:none;transform:none}}
-</style><style id="jamia-architectural-navbar">
-/* Approved immersive hero navbar: preserve campus, supplied brand artwork and all navigation destinations. */
-html{scroll-padding-top:80px}
-#home.hero>header.jn-architectural-header{position:absolute;inset:0 0 auto;z-index:100;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.5vw,24px);width:100%;max-width:none;min-height:86px;padding:12px max(var(--hero-edge),calc((100% - 1320px)/2));background:transparent;color:#fff;border:0;box-shadow:none}
-#home.hero>header.jn-architectural-header::before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,35,37,.99),rgba(5,37,39,.91) 42%,rgba(5,38,40,.54) 68%,rgba(5,38,40,0) 100%)}
-#home.hero>header.jn-architectural-header::after{content:"";position:absolute;bottom:0;left:var(--hero-edge);right:var(--hero-edge);height:1px;background:rgba(234,221,185,.36);pointer-events:none}
-#home.hero>header.jn-architectural-header.jn-scrolled{position:fixed;min-height:68px;padding-block:7px;background:linear-gradient(135deg,#205451 0%,#103d3e 52%,#09292e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.16),0 8px 24px rgba(3,22,24,.22)}
-#home.hero>header.jn-architectural-header.jn-scrolled::before{display:block;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 18%,transparent 42%)}
-#home.hero>header.jn-architectural-header.jn-scrolled::after{left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(232,199,126,.55) 18%,rgba(232,199,126,.42) 50%,rgba(232,199,126,.55) 82%,transparent 100%)}
-#home.hero>header.jn-architectural-header .bilingual-brand{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:11px;padding-right:clamp(10px,1.2vw,20px);border-right:1px solid #e8c77e45;text-decoration:none;text-shadow:none}
-#home.hero>header.jn-architectural-header .jn-header-emblem{width:clamp(49px,4.2vw,65px)}
-#home.hero>header.jn-architectural-header .jn-header-emblem::before{display:none}
-#home.hero>header.jn-architectural-header .jn-header-emblem img{filter:brightness(0) saturate(100%) invert(83%) sepia(35%) saturate(574%) hue-rotate(348deg) brightness(100%) contrast(91%);mix-blend-mode:normal;opacity:1}
-#home.hero>header.jn-architectural-header .bilingual-brand .brand-wordmark{display:flex;justify-content:center;align-items:flex-start;gap:4px;min-width:0}
-#home.hero>header.jn-architectural-header .bilingual-brand .brand-arabic{width:clamp(175px,16vw,246px);font-size:clamp(12px,1.05vw,16px);line-height:1.45;white-space:nowrap;color:white;text-shadow:none}
-#home.hero>header.jn-architectural-header .bilingual-brand .brand-wordmark strong{display:block;color:#e8c77e;font:600 clamp(9px,.85vw,12px)/1.3 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;text-shadow:none}
-#home.hero>header.jn-architectural-header .nav{display:flex;position:static;flex:1 1 auto;justify-content:center;align-items:center;gap:clamp(12px,1.25vw,20px);min-width:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:white;font:600 clamp(12px,.96vw,14px)/1.45 "Plus Jakarta Sans",Arial,sans-serif;overflow:visible}
-#home.hero>header.jn-architectural-header .nav>a,#home.hero>header.jn-architectural-header .nav summary{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 0;color:#fff;background:none;border:0;border-radius:0;white-space:nowrap;list-style:none;text-decoration:none}
-#home.hero>header.jn-architectural-header .nav summary::-webkit-details-marker{display:none}
-#home.hero>header.jn-architectural-header .nav>a.active,#home.hero>header.jn-architectural-header .nav>a:hover,#home.hero>header.jn-architectural-header .nav summary:hover,#home.hero>header.jn-architectural-header .nav details[open]>summary{color:#e8c77e;background:none}
-#home.hero>header.jn-architectural-header .nav>a.active::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#e8c77e;border-radius:1px}
-#home.hero>header.jn-architectural-header .nav details{position:relative}
-#home.hero>header.jn-architectural-header .nav details>div{position:absolute;top:calc(100% + 10px);left:0;min-width:208px;width:max-content;max-width:280px;padding:8px;background:#0c383b;color:#fff;border:1px solid #e8c77e40;border-radius:8px;box-shadow:0 16px 32px #00181b50}
-#home.hero>header.jn-architectural-header .nav details:last-of-type>div{left:auto;right:0}
-#home.hero>header.jn-architectural-header .nav details a{display:block;padding:10px 12px;line-height:1.5;font-size:13px;color:#e8f0ec;border-radius:4px;white-space:normal}
-#home.hero>header.jn-architectural-header .nav details a:hover,#home.hero>header.jn-architectural-header .nav details a:focus-visible{background:#1d5051;color:#f2d393}
-#home.hero>header.jn-architectural-header .head-actions{display:flex;align-items:center;flex:none;gap:clamp(8px,1vw,16px)}
-#home.hero>header.jn-architectural-header .head-actions button{align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff;text-shadow:none}
-#home.hero>header.jn-architectural-header .head-actions .search{display:inline-flex}
-#home.hero>header.jn-architectural-header .head-actions .menu{display:none}
-#home.hero>header.jn-architectural-header .head-actions svg{display:block;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#home.hero>header.jn-architectural-header .head-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 15px;background:#e8c77e;color:#092f32;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid #e8c77e;border-radius:24px;box-shadow:none;text-shadow:none}
-#home.hero>header.jn-architectural-header .head-actions .btn svg{width:15px;height:15px}
-#home.hero>header.jn-architectural-header .head-actions .btn:hover{background:#f2d99b;border-color:#f2d99b;color:#092f32;box-shadow:none}
-#home.hero>header.jn-architectural-header .head-actions button:hover{color:#e8c77e}
-#home.hero>header.jn-architectural-header :is(a,button,summary):focus-visible{outline:2px solid #e8c77e;outline-offset:4px}
-@media(min-width:1200px) and (max-width:1350px){#home.hero>header.jn-architectural-header{gap:12px}#home.hero>header.jn-architectural-header .nav{gap:12px}#home.hero>header.jn-architectural-header .bilingual-brand{gap:9px;padding-right:11px}#home.hero>header.jn-architectural-header .head-actions{gap:5px}#home.hero>header.jn-architectural-header .head-actions .btn{padding-inline:12px}}
-@media(max-width:1199px){
- #home.hero>header.jn-architectural-header{min-height:76px;padding-block:10px}
- #home.hero>header.jn-architectural-header .bilingual-brand{border:0;padding-right:0}
- #home.hero>header.jn-architectural-header .head-actions .menu{display:inline-flex}
- #home.hero>header.jn-architectural-header .head-actions .btn{display:none}
- #home.hero>header.jn-architectural-header .nav{display:none;position:absolute;top:100%;left:var(--hero-edge);right:var(--hero-edge);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:10px 16px;background:#092f32;border:1px solid #e8c77e45;border-radius:0 0 10px 10px;box-shadow:0 16px 32px #00191c55}
- #home.hero>header.jn-architectural-header .nav.open{display:flex}
- #home.hero>header.jn-architectural-header .nav>a,#home.hero>header.jn-architectural-header .nav summary{justify-content:space-between;min-height:44px;padding:12px 4px;font-size:14px;border-bottom:1px solid #ffffff16}
- #home.hero>header.jn-architectural-header .nav>a.active::after{right:auto;width:34px}
- #home.hero>header.jn-architectural-header .nav details>div{position:static;width:auto;max-width:none;min-width:0;margin:4px 0 8px;padding:2px 10px;background:#103d3e;border:0;box-shadow:none}
- #home.hero>header.jn-architectural-header .nav details a{padding:12px}
-}
-@media(max-width:580px){
- #home.hero>header.jn-architectural-header{gap:4px;min-height:72px;padding:10px var(--hero-edge)}
- #home.hero>header.jn-architectural-header .bilingual-brand{gap:7px;flex:1 1 auto}
- #home.hero>header.jn-architectural-header .jn-header-emblem{width:43px}
- #home.hero>header.jn-architectural-header .bilingual-brand .brand-arabic{width:clamp(133px,43vw,208px);font-size:12px}
- #home.hero>header.jn-architectural-header .bilingual-brand .brand-wordmark strong{font-size:clamp(8px,2.15vw,10px);letter-spacing:.015em}
- #home.hero>header.jn-architectural-header .head-actions{gap:0}
- #home.hero>header.jn-architectural-header .head-actions button{width:40px;height:44px}
- #home.hero>header.jn-architectural-header .head-actions svg{width:20px;height:20px}
- #home.hero>header.jn-architectural-header.jn-scrolled{min-height:64px}
-}
-@media(max-width:360px){#home.hero>header.jn-architectural-header .jn-header-emblem{width:35px}#home.hero>header.jn-architectural-header .bilingual-brand .brand-arabic{width:130px}#home.hero>header.jn-architectural-header .head-actions button{width:34px}#home.hero>header.jn-architectural-header .bilingual-brand .brand-wordmark strong{font-size:7.5px}}
-@media(prefers-reduced-motion:no-preference){#home.hero>header.jn-architectural-header{transition:background-color .22s,box-shadow .22s,min-height .22s,padding .22s}#home.hero>header.jn-architectural-header .nav>a,#home.hero>header.jn-architectural-header .nav summary{transition:color .18s}}
-@media(prefers-reduced-motion:reduce){#home.hero>header.jn-architectural-header,#home.hero>header.jn-architectural-header *{transition:none!important}}
-
-/* After the hero, reveal the desktop navbar only at the top cursor edge.
-   Touch devices retain their existing sticky navigation. Keyboard focus remains accessible. */
-@media(hover:hover) and (pointer:fine){
- #home.hero>header.jn-architectural-header.jn-scrolled{transform:translateY(calc(-100% - 28px));pointer-events:none}
- #home.hero>header.jn-architectural-header.jn-scrolled.jn-cursor-reveal,#home.hero>header.jn-architectural-header.jn-scrolled:focus-within:has(:focus-visible){transform:translateY(0);pointer-events:auto}
-}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- #home.hero>header.jn-architectural-header.jn-scrolled{transition:transform .24s ease,background-color .22s,box-shadow .22s,min-height .22s,padding .22s}
-}
-
-#home.hero>header.jn-architectural-header.jn-scrolled .head-actions .btn{background:linear-gradient(180deg,#f0d698 0%,#e8c77e 55%,#dcb665 100%);border-color:rgba(232,199,126,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(4,24,24,.18)}
-#home.hero>header.jn-architectural-header.jn-scrolled .head-actions .btn:hover{background:linear-gradient(180deg,#f4dda6 0%,#edd08a 58%,#e2be70 100%);border-color:#f2d99b;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 16px rgba(4,24,24,.22)}
 </style><style id="jamia-hero-portrait-bridge">
 /* Homepage hero-to-About junction only. Original photos remain unmodified. */
 #main>#home.hero+.jn-portrait-bridge{position:relative;display:block;width:100%;height:clamp(265px,22.5vw,450px);margin:0;padding:0;isolation:isolate}
@@ -1012,7 +925,7 @@ html{scroll-padding-top:80px}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
 <link rel="stylesheet" href="/jamia-live.css">
 <link rel="stylesheet" href="/jamia-bookshelf-heritage.css" id="jamia-bookshelf-heritage-trial">
-<link rel="stylesheet" href="/jamia-navbar-glass-trial.css" id="jamia-navbar-glass-trial">
+
 <style id="jamia-institutional-membership">
 /* Homepage membership lockup: retain the original portrait bridge and Leadership adjacency. */
 #about[aria-labelledby="jl-title"] .jn-membership{
@@ -1053,7 +966,7 @@ html{scroll-padding-top:80px}
   #about[aria-labelledby="jl-title"] .jn-membership-name{font-size:clamp(19px,5.35vw,26px)}
 }
 </style>
-<link rel="stylesheet" href="/jamia-footer.css"></head><body><a href="#main" class="skip">Skip to content</a><div class="page"><div class="frame"><main id="main"><section class="hero" id="home"><header class="jn-architectural-header"><a class="brand institutional-brand bilingual-brand" href="/" aria-label="Jamia Imam Navavi (RA) — Home"><span class="jn-header-emblem"><img src="/jamia-navbar-emblem.webp" alt="" width="1254" height="652" decoding="async"></span><span class="brand-wordmark"><span class="brand-arabic jn-header-arabic-art" lang="ar" dir="rtl"><span class="jn-header-arabic-measure">جامعة الإمام النووي رضي الله عنه</span><span class="jn-header-arabic-crop" aria-hidden="true"><img src="/jamia-navbar-arabic.webp" alt="" width="1254" height="222" decoding="async"></span></span><strong>Jamia Imam Navavi (RA)</strong></span></a><nav class="nav" id="nav" aria-label="Main navigation"><a class="active" aria-current="page" href="/">Home</a><details><summary>About</summary><div><a href="/about.html">About Jamia</a><a href="/institutions.html">Our Institutions</a></div></details><details><summary>Academics</summary><div><a href="/courses.html">Courses</a><a href="/projects.html">Projects</a></div></details><a href="/admissions.html">Admissions</a><a href="/campus.html">Campus</a><details><summary>Discover</summary><div><a href="/global.html">Global Engagement</a><a href="/news.html">News &amp; Events</a><a href="/gallery.html">Gallery</a><a href="/convocation.html">Convocation</a><a href="/alumni.html">Alumni</a><a href="/support.html">Support Jamia</a></div></details><a href="/contact.html">Contact</a></nav><div class="head-actions"><button class="search" id="search" type="button" aria-label="Search Jamia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button><button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="#admissions" class="btn">Explore Jamia</a></div></header><div class="visual"><img src="hero-campus.webp" alt="Jamia Imam Navavi campus entrance with geometric facade and wooden gate" fetchpriority="high"><div class="hero-story"><div class="hero-story-heading"><span class="kicker" hidden>Tradition · Learning · Character</span><div class="hero-campus-name" aria-hidden="true">Jamia Imam Navavi <span class="hero-title-ra">(RA)</span></div><h1><span class="hero-tagline-lead">Where</span> <span class="hero-tagline-knowledge">knowledge</span> <span class="hero-tagline-second">transcends <em>boundaries.</em></span></h1></div><div class="hero-story-detail"><div class="hero-intro"><p>An institution dedicated to Qur’anic education, classical Islamic scholarship, character development and the pursuit of knowledge in a changing world.</p><div class="hero-actions"><a href="#academics" class="btn">Explore academics</a><a href="#about" class="btn outline">Discover Jamia</a></div></div></div></div><div class="hero-stats" aria-label="Jamia in numbers"><div class="hero-stat" aria-label="100 plus students"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong aria-hidden="true"><span data-count="100">100</span><span class="stat-plus">+</span></strong><span class="stat-label">Students</span></div><div class="hero-stat" aria-label="40 plus graduates"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 5l10 5-10 5L2 10Zm4 2v5c3 3 9 3 12 0v-5M22 10v6"/></svg><strong aria-hidden="true"><span data-count="40">40</span><span class="stat-plus">+</span></strong><span class="stat-label">Graduates</span></div><div class="hero-stat" aria-label="10 plus years of legacy"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><strong aria-hidden="true"><span data-count="10">10</span><span class="stat-plus">+</span></strong><span class="stat-label">Years of legacy</span></div><div class="hero-stat" aria-label="10 plus institutes"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 3l9 6H3Zm1 12h16M2 23h20M6 12v6m6-6v6m6-6v6"/></svg><strong aria-hidden="true"><span data-count="10">10</span><span class="stat-plus">+</span></strong><span class="stat-label">Institutes</span></div></div></div></section><div class="jn-portrait-bridge" aria-label="Photographs from Jamia academic events">
+<link rel="stylesheet" href="/jamia-footer.css"><link rel="stylesheet" href="/jamia-navbar.css"></head><body><a href="#main" class="skip">Skip to content</a><div class="page"><div class="frame"><main id="main"><section class="hero" id="home"><header class="jn-architectural-header"><a class="brand institutional-brand bilingual-brand" href="/" aria-label="Jamia Imam Navavi (RA) — Home"><span class="jn-header-emblem"><img src="/jamia-navbar-emblem.webp" alt="" width="1254" height="652" decoding="async"></span><span class="brand-wordmark"><span class="brand-arabic jn-header-arabic-art" lang="ar" dir="rtl"><span class="jn-header-arabic-measure">جامعة الإمام النووي رضي الله عنه</span><span class="jn-header-arabic-crop" aria-hidden="true"><img src="/jamia-navbar-arabic.webp" alt="" width="1254" height="222" decoding="async"></span></span><strong>Jamia Imam Navavi (RA)</strong></span></a><nav class="nav" id="nav" aria-label="Main navigation"><a class="active" aria-current="page" href="/">Home</a><details><summary>About</summary><div><a href="/about.html">About Jamia</a><a href="/institutions.html">Our Institutions</a></div></details><details><summary>Academics</summary><div><a href="/courses.html">Courses</a><a href="/projects.html">Projects</a></div></details><a href="/admissions.html">Admissions</a><a href="/campus.html">Campus</a><details><summary>Discover</summary><div><a href="/global.html">Global Engagement</a><a href="/news.html">News &amp; Events</a><a href="/gallery.html">Gallery</a><a href="/convocation.html">Convocation</a><a href="/alumni.html">Alumni</a><a href="/support.html">Support Jamia</a></div></details><a href="/contact.html">Contact</a></nav><div class="head-actions"><button class="search" id="search" type="button" aria-label="Search Jamia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button><button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="#admissions" class="btn">Explore Jamia</a></div></header><div class="visual"><img src="hero-campus.webp" alt="Jamia Imam Navavi campus entrance with geometric facade and wooden gate" fetchpriority="high"><div class="hero-story"><div class="hero-story-heading"><span class="kicker" hidden>Tradition · Learning · Character</span><div class="hero-campus-name" aria-hidden="true">Jamia Imam Navavi <span class="hero-title-ra">(RA)</span></div><h1><span class="hero-tagline-lead">Where</span> <span class="hero-tagline-knowledge">knowledge</span> <span class="hero-tagline-second">transcends <em>boundaries.</em></span></h1></div><div class="hero-story-detail"><div class="hero-intro"><p>An institution dedicated to Qur’anic education, classical Islamic scholarship, character development and the pursuit of knowledge in a changing world.</p><div class="hero-actions"><a href="#academics" class="btn">Explore academics</a><a href="#about" class="btn outline">Discover Jamia</a></div></div></div></div><div class="hero-stats" aria-label="Jamia in numbers"><div class="hero-stat" aria-label="100 plus students"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong aria-hidden="true"><span data-count="100">100</span><span class="stat-plus">+</span></strong><span class="stat-label">Students</span></div><div class="hero-stat" aria-label="40 plus graduates"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 5l10 5-10 5L2 10Zm4 2v5c3 3 9 3 12 0v-5M22 10v6"/></svg><strong aria-hidden="true"><span data-count="40">40</span><span class="stat-plus">+</span></strong><span class="stat-label">Graduates</span></div><div class="hero-stat" aria-label="10 plus years of legacy"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><strong aria-hidden="true"><span data-count="10">10</span><span class="stat-plus">+</span></strong><span class="stat-label">Years of legacy</span></div><div class="hero-stat" aria-label="10 plus institutes"><svg class="stat-side-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 3l9 6H3Zm1 12h16M2 23h20M6 12v6m6-6v6m6-6v6"/></svg><strong aria-hidden="true"><span data-count="10">10</span><span class="stat-plus">+</span></strong><span class="stat-label">Institutes</span></div></div></div></section><div class="jn-portrait-bridge" aria-label="Photographs from Jamia academic events">
  <div class="jn-bridge-stage">
   <div class="jn-bridge-panel"><img src="/hero-bridge-speaker-2685.webp" alt="Speaker addressing a Jamia event" width="2048" height="1832" decoding="async"></div>
   <div class="jn-bridge-panel"><img src="/highlight-hadith-01.webp" alt="Scholar speaking at an academic seminar" width="2048" height="1365" decoding="async"></div>
@@ -1687,7 +1600,7 @@ function scheduleFit(){if(!pending)pending=requestAnimationFrame(fit);}
 fit();window.addEventListener("resize",scheduleFit);window.addEventListener("orientationchange",scheduleFit);window.jamiaFontsReady(scheduleFit);
 if("ResizeObserver" in window){var resize=new ResizeObserver(scheduleFit);[story,stats,head].forEach(function(e){if(e)resize.observe(e);});}
 })();</script><script>
-const q=s=>document.querySelector(s),modal=q('#modal'),body=q('#modalbody'),menu=q('#menu'),nav=q('#nav');menu.onclick=()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)};nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');nav.querySelectorAll('details').forEach(d=>d.open=false)}));q('.close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};const data={about:['About Jamia','Preserving classical Islamic scholarship while fostering intellectual growth, ethical leadership and contemporary skills. Institutional history, leadership and recognition records await editorial approval.'],hifz:['Hifzul Qur’an','Guided Qur’an memorisation, Tajweed, recitation and systematic revision. Duration, eligibility and syllabus await approval.'],doura:['Doura','Intensive Qur’anic revision, fluency development and recitation practice. Duration and eligibility await approval.'],jazari:['Jazari','Specialised study of Tajweed, pronunciation and Qur’anic recitation sciences. Duration and eligibility await approval.'],navavi:['Navavi','Advanced Islamic studies covering Qur’an, Hadith, Fiqh, Aqeedah, Arabic and classical scholarship. Approved curriculum and award status will be added.'],campus:['Campus facilities','Classrooms, library, student accommodation and other facilities will be described after verification and receipt of approved photography.'],global:['Global engagement','Academic dialogue, research cooperation and international programmes. Active partnerships will be listed only after institutional approval.'],nexus:['NEXUS IGNITE','A student innovation initiative. Verified project entries and images will be added.'],website:['Jamia website challenge','A student-led institutional website design and development challenge.'],projects:['Student projects','Approved project descriptions, screenshots and demonstrations will appear here.'],convocation:['Convocation archive','The 2025 anniversary and convocation archive is in preparation. Dates, graduate records and photographs await approval.'],tibyan:['TIBYAN International Hifz Competition','Archive entry in preparation; verified dates and photographs will be added.'],seminar:['Nukhbat al-Fikar seminar','Archive entry in preparation; verified details will be added.'],alumni:['Alumni','Approved graduate profiles and stories will be added with appropriate consent.']};function show(title,description){body.replaceChildren();const h=document.createElement('h2'),p=document.createElement('p');h.textContent=title;p.textContent=description;body.append(h,p);modal.showModal()}document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>show(...data[b.dataset.info]));const cards=q('#cards');const slide=d=>{const dx=d*(cards.firstElementChild.offsetWidth+14);if('scrollBehavior' in document.documentElement.style&&typeof cards.scrollBy==='function')cards.scrollBy({left:dx,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});else cards.scrollLeft+=dx};if(q('#gallery-open'))q('#gallery-open').onclick=()=>{body.innerHTML='<h2>Jamia campus entrance</h2><img src="campus.webp" alt="Jamia campus entrance">';modal.showModal()};q('#search').onclick=()=>{body.innerHTML='<h2>Search Jamia</h2><input class="query" id="query" type="search" placeholder="Search sections" aria-label="Search sections"><div class="results"></div>';const links=[...nav.querySelectorAll('a')];function update(){const val=q('#query').value.toLowerCase(),results=q('.results');results.replaceChildren();links.filter(a=>a.textContent.toLowerCase().includes(val)).forEach(a=>{let x=a.cloneNode(true);x.onclick=()=>modal.close();results.append(x)});if(!results.children.length)results.textContent='No matching sections.'}q('#query').oninput=update;update();modal.showModal();q('#query').focus()};if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');const io=new IntersectionObserver(entries=>entries.forEach(e=>{const cls=e.target.classList;const name=cls.contains('visual')?'in-view':'show';if(!e.isIntersecting){cls.remove(name)}else if(e.intersectionRatio>=.06){cls.add(name)}}),{threshold:[0,.06]});document.querySelectorAll('.reveal,.visual').forEach(el=>io.observe(el))}
+const q=s=>document.querySelector(s),modal=q('#modal'),body=q('#modalbody'),menu=q('#menu'),nav=q('#nav');q('.close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};const data={about:['About Jamia','Preserving classical Islamic scholarship while fostering intellectual growth, ethical leadership and contemporary skills. Institutional history, leadership and recognition records await editorial approval.'],hifz:['Hifzul Qur’an','Guided Qur’an memorisation, Tajweed, recitation and systematic revision. Duration, eligibility and syllabus await approval.'],doura:['Doura','Intensive Qur’anic revision, fluency development and recitation practice. Duration and eligibility await approval.'],jazari:['Jazari','Specialised study of Tajweed, pronunciation and Qur’anic recitation sciences. Duration and eligibility await approval.'],navavi:['Navavi','Advanced Islamic studies covering Qur’an, Hadith, Fiqh, Aqeedah, Arabic and classical scholarship. Approved curriculum and award status will be added.'],campus:['Campus facilities','Classrooms, library, student accommodation and other facilities will be described after verification and receipt of approved photography.'],global:['Global engagement','Academic dialogue, research cooperation and international programmes. Active partnerships will be listed only after institutional approval.'],nexus:['NEXUS IGNITE','A student innovation initiative. Verified project entries and images will be added.'],website:['Jamia website challenge','A student-led institutional website design and development challenge.'],projects:['Student projects','Approved project descriptions, screenshots and demonstrations will appear here.'],convocation:['Convocation archive','The 2025 anniversary and convocation archive is in preparation. Dates, graduate records and photographs await approval.'],tibyan:['TIBYAN International Hifz Competition','Archive entry in preparation; verified dates and photographs will be added.'],seminar:['Nukhbat al-Fikar seminar','Archive entry in preparation; verified details will be added.'],alumni:['Alumni','Approved graduate profiles and stories will be added with appropriate consent.']};function show(title,description){body.replaceChildren();const h=document.createElement('h2'),p=document.createElement('p');h.textContent=title;p.textContent=description;body.append(h,p);modal.showModal()}document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>show(...data[b.dataset.info]));const cards=q('#cards');const slide=d=>{const dx=d*(cards.firstElementChild.offsetWidth+14);if('scrollBehavior' in document.documentElement.style&&typeof cards.scrollBy==='function')cards.scrollBy({left:dx,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});else cards.scrollLeft+=dx};if(q('#gallery-open'))q('#gallery-open').onclick=()=>{body.innerHTML='<h2>Jamia campus entrance</h2><img src="campus.webp" alt="Jamia campus entrance">';modal.showModal()};q('#search').onclick=()=>{body.innerHTML='<h2>Search Jamia</h2><input class="query" id="query" type="search" placeholder="Search sections" aria-label="Search sections"><div class="results"></div>';const links=[...nav.querySelectorAll('a')];function update(){const val=q('#query').value.toLowerCase(),results=q('.results');results.replaceChildren();links.filter(a=>a.textContent.toLowerCase().includes(val)).forEach(a=>{let x=a.cloneNode(true);x.onclick=()=>modal.close();results.append(x)});if(!results.children.length)results.textContent='No matching sections.'}q('#query').oninput=update;update();modal.showModal();q('#query').focus()};if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');const io=new IntersectionObserver(entries=>entries.forEach(e=>{const cls=e.target.classList;const name=cls.contains('visual')?'in-view':'show';if(!e.isIntersecting){cls.remove(name)}else if(e.intersectionRatio>=.06){cls.add(name)}}),{threshold:[0,.06]});document.querySelectorAll('.reveal,.visual').forEach(el=>io.observe(el))}
 
 /* Hero stats: viewport re-entry and cursor/touch replay; adaptive story clearance. */
 function setupJamiaCounters(panel,reduce,Observer,requestFrame,cancelFrame){
@@ -1812,32 +1725,7 @@ document.addEventListener('visibilitychange',sync);window.jamiaMediaChange(reduc
  if(document.fonts){document.fonts.ready.then(schedule);if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",schedule);}
  if("ResizeObserver" in window){var observer=new ResizeObserver(function(){if(heading.clientWidth!==lastWidth)schedule();});observer.observe(heading);}
 })();
-</script><script src="/jamia-pages.js" defer></script><script id="jamia-architectural-navbar-script">
-(function(){
-var head=document.querySelector('#home.hero>header.jn-architectural-header'),nav=document.getElementById('nav'),menu=document.getElementById('menu'),search=document.getElementById('search');
-if(!head||!nav||!menu)return;
-var mobile=window.matchMedia('(max-width:1199px)'),pending=false;
-function sync(){pending=false;var past=head.parentElement.getBoundingClientRect().bottom<=0;head.classList.toggle('jn-scrolled',past);if(!past)head.classList.remove('jn-cursor-reveal');}
-function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');nav.querySelectorAll('details').forEach(function(d){d.open=false;});}
-window.addEventListener('scroll',function(){if(!pending){pending=true;requestAnimationFrame(sync);}},{passive:true});window.addEventListener('resize',sync);sync();
-function onResize(){if(!mobile.matches)closeMenu();sync();}
-if(mobile.addEventListener)mobile.addEventListener('change',onResize);else mobile.addListener(onResize);
-document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!head.contains(e.target))closeMenu();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')&&!nav.querySelector('details[open]')){closeMenu();menu.focus();}});
-if(search)search.addEventListener('click',closeMenu);
-var fine=window.matchMedia('(hover:hover) and (pointer:fine)'),hideTimer=0;
-function hideCursorNav(){clearTimeout(hideTimer);hideTimer=0;head.classList.remove('jn-cursor-reveal');if(!head.querySelector(':focus-visible'))closeMenu();}
-function showCursorNav(){clearTimeout(hideTimer);hideTimer=0;head.classList.add('jn-cursor-reveal');}
-function scheduleHide(){if(!hideTimer)hideTimer=setTimeout(hideCursorNav,220);}
-document.addEventListener('mousemove',function(e){
- if(!fine.matches||!head.classList.contains('jn-scrolled'))return;
- if(e.clientY<=12||head.contains(e.target)){showCursorNav();}else{scheduleHide();}
-},{passive:true});
-document.documentElement.addEventListener('mouseleave',function(){if(head.classList.contains('jn-scrolled'))scheduleHide();});
-window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolled'))hideCursorNav();});
-
-})();
-</script><script src="/jamia-live.js" defer></script><style id="jamia-mobile-refinement" media="(max-width: 600px)">
+</script><script src="/jamia-pages.js" defer></script><script src="/jamia-live.js" defer></script><style id="jamia-mobile-refinement" media="(max-width: 600px)">
 /* Mobile-only refinement. Homepage desktop rules are not replaced. */
 @media (max-width: 600px) {
   /* Hero: leave original image, identity, gradients, counter animation and arch intact. */
@@ -1851,9 +1739,6 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   #home.hero .hero-story-heading::before { inset:-55px -30px -50px -30px; background:radial-gradient(ellipse at center,rgba(5,23,26,.53),rgba(5,23,26,.33) 46%,transparent 76%); }
   #home.hero .hero-story-detail::before { inset:-15px -12px; background:radial-gradient(ellipse at center,rgba(5,23,26,.34),rgba(5,23,26,.16) 55%,transparent 83%); }
   #home.hero .hero-story .hero-intro p { font-size:14px;line-height:1.58;margin-bottom:13px; }
-  #home.hero>header.jn-architectural-header .head-actions button { width:44px;height:44px;flex:none; }
-  #home.hero>header.jn-architectural-header .head-actions { gap:0; }
-  #home.hero>header.jn-architectural-header .nav details a { min-height:44px;display:flex;align-items:center; }
   #home.hero .hero-story .hero-actions .btn { min-height:44px; }
 
   /* Jamia Live: the mobile default sits near the thumb; existing drag and dock still work. */
@@ -1955,8 +1840,6 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 }
 @media (max-width: 359px) {
   #home.hero { --hero-edge:16px; }
-  #home.hero>header.jn-architectural-header { gap:3px; }
-  #home.hero>header.jn-architectural-header .head-actions button { width:44px; }
   #about .jl-person { grid-template-columns:76px minmax(0,1fr);column-gap:11px; }
   #about .jl-name { font-size:13px; }
   #departments .jal-reader-nav button { padding-inline:6px;font-size:11px; }
@@ -2487,39 +2370,11 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 <!-- END REVERSIBLE MOBILE FACILITY SCROLLBAR INSET -->
 
 <!-- BEGIN REVERSIBLE MOBILE SCROLLED NAVBAR GLASS -->
-<style id="jamia-mobile-scrolled-navbar-glass" media="(max-width:600px)">
-@media(max-width:600px){
-  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    /* Match the approved desktop frosted glass palette, with a lighter mobile blur.
-       The hero header, open menu, header geometry and interaction rules remain unchanged. */
-    #home.hero>header.jn-architectural-header.jn-scrolled{
-      background:rgba(250,249,245,.73);
-      -webkit-backdrop-filter:blur(14px) saturate(135%);
-      backdrop-filter:blur(14px) saturate(135%);
-      color:#173d35;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 5px 20px rgba(20,43,37,.12);
-    }
-    #home.hero>header.jn-architectural-header.jn-scrolled::before{background:linear-gradient(180deg,rgba(255,255,255,.17),transparent 75%)}
-    #home.hero>header.jn-architectural-header.jn-scrolled::after{background:rgba(35,65,56,.16)}
-    #home.hero>header.jn-architectural-header.jn-scrolled .bilingual-brand .brand-arabic{color:#173d35}
-    #home.hero>header.jn-architectural-header.jn-scrolled .jn-header-arabic-crop img{filter:brightness(0) saturate(100%) invert(18%) sepia(20%) saturate(1046%) hue-rotate(114deg) brightness(91%) contrast(95%)}
-    #home.hero>header.jn-architectural-header.jn-scrolled .jn-header-emblem img{filter:brightness(0) saturate(100%) invert(38%) sepia(40%) saturate(938%) hue-rotate(359deg) brightness(86%) contrast(93%)}
-    #home.hero>header.jn-architectural-header.jn-scrolled .bilingual-brand .brand-wordmark strong{color:#543a16}
-    #home.hero>header.jn-architectural-header.jn-scrolled .head-actions button{color:#173d35}
-    #home.hero>header.jn-architectural-header.jn-scrolled .head-actions button:hover{color:#543a16}
-    #home.hero>header.jn-architectural-header.jn-scrolled :is(.bilingual-brand,.head-actions button):focus-visible{outline-color:#76551f}
-  }
-}
-</style>
+
 <!-- END REVERSIBLE MOBILE SCROLLED NAVBAR GLASS -->
 
 <!-- BEGIN REVERSIBLE DESKTOP NAVBAR DROPDOWN LAYER FIX -->
-<style id="jamia-desktop-navbar-dropdown-layer-fix" media="(min-width:1200px)">
-@media(min-width:1200px){
-  /* Keep the header divider in place, but paint each open dropdown above it. */
-  #home.hero>header.jn-architectural-header .nav details[open]>div{z-index:1}
-}
-</style>
+
 <!-- END REVERSIBLE DESKTOP NAVBAR DROPDOWN LAYER FIX -->
 
 <!-- BEGIN REVERSIBLE MOBILE HOMEPAGE FOOTER COMPACT -->
@@ -2615,24 +2470,7 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
 </style>
 <!-- END REVERSIBLE MOBILE HERO ART DIRECTION -->
 <!-- BEGIN REVERSIBLE HOMEPAGE LOGO REFRESH -->
-<script id="jamia-home-logo-refresh">
-(function(){
-  var logo=document.querySelector('#home>header.jn-architectural-header a.brand');
-  if(!logo)return;
-  logo.addEventListener('click',function(event){
-    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    /* Reset the same homepage entry and scroll position before its normal reload. */
-    try{
-      if('scrollRestoration' in history)history.scrollRestoration='manual';
-      history.replaceState(history.state,'',logo.getAttribute('href'));
-      document.documentElement.style.scrollBehavior='auto';
-      window.scrollTo(0,0);
-      window.location.reload();
-    }catch(error){window.location.assign(logo.href);}
-  });
-})();
-</script>
+
 <!-- END REVERSIBLE HOMEPAGE LOGO REFRESH -->
 
 <style id="jamia-special-programme-content-reveal">
@@ -2693,4 +2531,4 @@ window.addEventListener('blur',function(){if(head.classList.contains('jn-scrolle
   else if(motion.addListener)motion.addListener(sync);
 })();
 </script>
-<script src="/jamia-footer.js" defer></script></body></html>
+<script src="/jamia-footer.js" defer></script><script src="/jamia-navbar.js" defer></script></body></html>
