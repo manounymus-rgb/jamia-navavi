@@ -1,3 +1,4 @@
+import { staffHandler } from './admissions-live.mjs';
 // Official account enrollment. No applicant data, document upload or raw
 // OAuth credentials are accepted from or returned to the browser.
 import {randomBytes, createHash, createCipheriv, createDecipheriv, timingSafeEqual} from 'node:crypto';
@@ -76,7 +77,7 @@ export default {
  async fetch(request){
   const {id,secret,key}=getConfig();
   if(process.env.VERCEL_ENV!=='production'||!id||!secret||!/^[0-9a-f]{64}$/i.test(key||''))return new Response('Drive enrollment is not configured.',{status:503,headers});
-  if(process.env.GOOGLE_DRIVE_CREDENTIAL_BUNDLE)return page('Drive enrollment already configured','Only an authorized deployment administrator can change the stored credential configuration.');
+  if(process.env.GOOGLE_DRIVE_CREDENTIAL_BUNDLE)return staffHandler(request);
   const url=new URL(request.url),skey=sessionKey(secret);
   if(request.method==='POST'){
    if(request.headers.get('origin')!==ORIGIN||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||Number(request.headers.get('content-length'))>80||await request.text()!=='action=enroll')return new Response('Invalid enrollment request.',{status:403,headers});
