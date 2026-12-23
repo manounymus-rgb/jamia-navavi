@@ -102,12 +102,14 @@ export async function staffHandler(request){
  try{
   const drive=await driveContext(key);
   await sheetsContext(); // Verify headers and authorization only, never applicant rows.
+  const sample=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKUlEQVR4nO3NMQEAAAjDMMC/52ECvlRA00nqs3m9AwAAAAAAAAAAgMMWx/EDPS4YA2MAAAAASUVORK5CYII=','base64');
+  const imageCheck=await sanitizedImage(new File([sample],'fictional-check.png',{type:'image/png'}));if(imageCheck.length<32)throw {stage:'image-check'};
   const ids=await remote('invite-reservation','https://www.googleapis.com/drive/v3/files/generateIds?count=1&space=drive&type=files',{headers:drive.auth});
   if(!safeId(ids.ids?.[0]))throw {stage:'invite-reservation'};
   const p={folder:ids.ids[0],id:randomBytes(18).toString('base64url'),issued:Date.now(),phone,course,method,guardianVerified:true};
   const link=ORIGIN+'/registration.html#guardian='+seal(p,key,'jamia:guardian-invite:2026-27:v1');
   return html('Private registration link created','<p>Send this link only to the verified guardian. It expires in 48 hours and accepts one application. The recipient must confirm consent and enter the verified phone number.</p><label>Registration link<textarea readonly>'+escape(link)+'</textarea></label><p><a class="action" href="'+escape(CALLBACK)+'">Create another link</a></p>',{'Referrer-Policy':'no-referrer'});
- }catch{return html('Could not issue link','<p>Private storage or admissions sheet verification did not pass. No student information was accepted.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
+ }catch(e){const message=e?.stage==='sheets-privacy'?'The admissions spreadsheet is not restricted to the official owner and website service account. An adult administrator must review Share settings before issuing links.':e?.stage==='sheets-header'?'The Applications sheet columns do not match the approved application format.':e?.stage==='folder-privacy'?'The document folder is not private. Review sharing before issuing links.':typeof e==='string'||e?.stage==='image-check'?'Image processing readiness check did not pass.':'Private storage or admissions sheet verification did not pass.';return html('Could not issue link','<p>'+escape(message)+' No student information was accepted.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
 }
 async function formBounded(request){
  const ct=request.headers.get('content-type')||'';
@@ -169,15 +171,7 @@ async function persist(data,invite,key){
  }catch(e){try{await remote('application-review',folderUrl,{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({appProperties:{jamiaAdmissions:'2026-27',application:id,status:'needs-review'}})});}catch{}throw {stage:'review',id};}
 }
 export default {async fetch(request){
- const key=config();
- if(key&&request.method==='GET'){
-  const check=new URL(request.url).searchParams.get('check');
-  if(check?.length===48&&eq(createHash('sha256').update(check).digest('hex'),'15ba8af71950a3d73f0f496ae7176202944933e96d1e5bbff7ef031e37b9f4a8')){
-   try{await driveContext(key);await sheetsContext();const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKUlEQVR4nO3NMQEAAAjDMMC/52ECvlRA00nqs3m9AwAAAAAAAAAAgMMWx/EDPS4YA2MAAAAASUVORK5CYII=','base64');const processed=await sanitizedImage(new File([png],'synthetic.png',{type:'image/png'}));if(processed.length<32)throw {stage:'image-processing'};return json({ok:true,driveRestricted:true,sheetRestricted:true,headerVerified:true,syntheticImageProcessed:true,applicantRecordsAccessed:false});}
-   catch(e){return json({ok:false,stage:typeof e?.stage==='string'&&/^[a-z-]{1,48}$/.test(e.stage)?e.stage:'image-or-config'},502);}
-  }
- }
- if(!key||request.method!=='POST'||request.headers.get('origin')!==ORIGIN)return error('Registration link required.',403);
+ const key=config();if(!key||request.method!=='POST'||request.headers.get('origin')!==ORIGIN)return error('Registration link required.',403);
  const p=readInvite(request.headers.get('x-jamia-invite'),key);if(!p)return error('This guardian registration link is invalid or expired. Please contact admissions.',403);
  if(request.headers.get('x-jamia-action')==='check')return json({ok:true,course:p.course});
  if(request.headers.get('x-jamia-action')!=='submit')return error('Invalid action.',400);
