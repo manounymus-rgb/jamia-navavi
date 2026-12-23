@@ -139,7 +139,7 @@ export async function staffHandler(request){
 }
 
 const FIELDS={name:100,gender:25,guardian:100,contact:24,wa:24,address:500,district:100,state:100,course:20,institution:150,level:100,madrasa:150,qualifications:500,consent:8,website:100};
-const OPTIONAL=new Set(['wa','madrasa','qualifications','website']);
+const OPTIONAL=new Set(['wa','madrasa','madrasaClass','qualifications','website']);
 const bucket=new Map();
 function rateOK(request,key,kind){
  // Per-runtime best-effort anti-abuse. No raw IPs saved in the application records.
@@ -164,7 +164,7 @@ async function readBounded(request){
 function todayIST(){return new Date(Date.now()+330*60000).toISOString().slice(0,10);}
 function validDob(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'1900-01-01'||s>todayIST())return false;const parsed=new Date(s+'T00:00:00Z');return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===s;}
 export function validateRegistration(data,collectDob=false){
- const fields=collectDob?{...FIELDS,dob:10}:FIELDS;
+ const fields={...FIELDS,...(collectDob?{dob:10}:{}),...(data&&typeof data==='object'&&Object.hasOwn(data,'madrasaClass')?{madrasaClass:100}:{})};
  if(!data||typeof data!=='object'||Array.isArray(data)||Object.keys(data).length!==Object.keys(fields).length||Object.keys(data).some(k=>!Object.hasOwn(fields,k)))throw 'Invalid form submission.';
  const v={};for(const [k,max] of Object.entries(fields)){
   const s=data[k];if(typeof s!=='string'||s.length>max||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(s))throw 'Check the registration details.';
@@ -175,11 +175,12 @@ export function validateRegistration(data,collectDob=false){
  if(!normalizePhone(v.contact)||v.wa&&!normalizePhone(v.wa))throw 'Enter a valid guardian contact number.';
  if(collectDob&&!validDob(v.dob))throw 'Enter a valid student date of birth that is not in the future.';
  // Exact DOB only when expressly enabled; government identifiers, documents and photos are never accepted.
- for(const k of ['name','guardian','address','district','state','institution','level','madrasa','qualifications']){
+ for(const k of ['name','guardian','address','district','state','institution','level','madrasa','madrasaClass','qualifications']){
   if(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(v[k]))throw 'Do not enter Aadhaar or other identification numbers.';
  }
  return v;
 }
+function madrasaDetails(v){return v.madrasaClass?[v.madrasa,'Current / Last Completed Class: '+v.madrasaClass].filter(Boolean).join('\n'):v.madrasa;}
 async function persist(v,p,key){
  const ctx=await driveContext(key);
  const control=await getControl(ctx);if(control?.appProperties?.status!=='open')throw {stage:'paused'};
@@ -191,7 +192,7 @@ async function persist(v,p,key){
  catch(e){if(e.status===409){const f=await remote('existing-registration',receiptUrl+'?fields=appProperties,parents,trashed',{headers:ctx.auth});if(!f.trashed&&f.parents?.includes(ctx.folderId)&&f.appProperties?.application===id&&f.appProperties.status==='complete')return {ok:true,applicationId:id,duplicate:true};throw {stage:'reserved'};}throw e;}
  try{
   const time=new Date().toISOString();
-  const row=[id,time,v.course,v.name,p.collectDob===true?v.dob:'',v.gender,v.guardian,v.contact,v.wa,v.address,v.district,v.state,v.institution,v.level,v.madrasa,v.qualifications,'Adult guardian self-declared consent'+(p.collectDob===true?' (includes date of birth)':'')+' '+time,'Not requested at initial registration','Not requested at initial registration','Not requested at initial registration','Initial registration received','Guardian correspondence address; initial enquiry only. Adult admissions team verifies guardian before collecting additional private information. No documents or photos received.'];
+  const row=[id,time,v.course,v.name,p.collectDob===true?v.dob:'',v.gender,v.guardian,v.contact,v.wa,v.address,v.district,v.state,v.institution,v.level,madrasaDetails(v),v.qualifications,'Adult guardian self-declared consent'+(p.collectDob===true?' (includes date of birth)':'')+' '+time,'Not requested at initial registration','Not requested at initial registration','Not requested at initial registration','Initial registration received','Guardian correspondence address; initial enquiry only. Adult admissions team verifies guardian before collecting additional private information. No documents or photos received.'];
   const result=await remote('registration-sheet-write',sheets.base+encodeURIComponent("'Applications'!A1:V1")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...sheets.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});
   if(result.updates?.updatedRows!==1)throw {stage:'sheet-result'};
   await remote('registration-complete',receiptUrl,{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({appProperties:{jamiaInitialReceipt:BASIC_SEASON,application:id,status:'complete'}})});
