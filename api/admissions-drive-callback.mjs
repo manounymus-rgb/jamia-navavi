@@ -72,48 +72,11 @@ async function prepareFolder(accessToken){
  if(perms.nextPageToken||!Array.isArray(perms.permissions)||perms.permissions.length!==1||perms.permissions.some(p=>p.type!=='user'||p.role!=='owner'||p.emailAddress?.toLowerCase()!==STAFF))throw {stage:'folder-privacy'};
  return id;
 }
-
-const VERIFY_DIGEST='d793e9d93cb340aaf66d0a5ef648580b8640c6f3e71623d0128d7f3951d1e2e6';
-const TEST_BODY='JAMIA ADMISSIONS — SYNTHETIC CONNECTION TEST\nNo student information.\n';
-function validBundle(b){
- return b&&b.account===STAFF&&b.scope===SCOPE&&typeof b.refreshToken==='string'&&b.refreshToken.length>0&&typeof b.folderId==='string'&&/^[A-Za-z0-9_-]{1,200}$/.test(b.folderId);
-}
-async function verifyPersisted(config){
- const encoded=process.env.GOOGLE_DRIVE_CREDENTIAL_BUNDLE||'';
- if(!encoded.startsWith('v1.'))throw {stage:'bundle-format'};
- const b=unseal(encoded.slice(3),Buffer.from(config.key,'hex'),'jamia:drive:credential:v1');
- if(!validBundle(b))throw {stage:'bundle-invalid'};
- const token=await remote('refresh','https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:config.id,client_secret:config.secret,refresh_token:b.refreshToken,grant_type:'refresh_token'})});
- if(typeof token.access_token!=='string'||(token.scope&&token.scope!==SCOPE))throw {stage:'scope'};
- const h={Authorization:'Bearer '+token.access_token};
- const about=await remote('account','https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:h});
- if(about.user?.emailAddress?.toLowerCase()!==STAFF)throw {stage:'account'};
- const base='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(b.folderId);
- const folder=await remote('folder',base+'?fields=mimeType,trashed,appProperties',{headers:h});
- if(folder.mimeType!=='application/vnd.google-apps.folder'||folder.trashed||folder.appProperties?.jamiaAdmissionsFolder!=='2026-27')throw {stage:'folder'};
- const perms=await remote('privacy',base+'/permissions?fields=permissions(type,role,emailAddress),nextPageToken',{headers:h});
- if(perms.nextPageToken||!Array.isArray(perms.permissions)||perms.permissions.length!==1||!perms.permissions.every(p=>p.type==='user'&&p.role==='owner'&&p.emailAddress?.toLowerCase()===STAFF))throw {stage:'privacy'};
- const boundary='jamia_'+randomBytes(18).toString('hex');
- const metadata={name:'Jamia - Persistent Drive Synthetic Test.txt',mimeType:'text/plain',parents:[b.folderId],appProperties:{jamiaSyntheticTest:'persistent-20261223'}};
- const body=['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(metadata),'--'+boundary,'Content-Type: text/plain; charset=UTF-8','',TEST_BODY,'--'+boundary+'--',''].join('\r\n');
- const file=await remote('upload','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{...h,'Content-Type':'multipart/related; boundary='+boundary},body});
- if(typeof file.id!=='string'||!/^[A-Za-z0-9_-]{1,200}$/.test(file.id))throw {stage:'upload'};
- let read;try{read=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media',{headers:h,redirect:'error',signal:AbortSignal.timeout(15000)});}catch{throw {stage:'readback'};}
- if(!read.ok||(await read.text())!==TEST_BODY)throw {stage:'readback'};
-}
-
 export default {
  async fetch(request){
   const {id,secret,key}=getConfig();
   if(process.env.VERCEL_ENV!=='production'||!id||!secret||!/^[0-9a-f]{64}$/i.test(key||''))return new Response('Drive enrollment is not configured.',{status:503,headers});
-  if(process.env.GOOGLE_DRIVE_CREDENTIAL_BUNDLE){
-   const check=new URL(request.url).searchParams.get('verify');
-   if(request.method==='GET'&&check&&check.length===48&&eq(createHash('sha256').update(check).digest('hex'),VERIFY_DIGEST)){
-    try{await verifyPersisted({id,secret,key});return page('Persistent Drive connection verified','Renewed authorization, private folder, synthetic upload and read-back verified.');}
-    catch(e){const stage=['bundle-format','bundle-invalid','refresh','scope','account','folder','privacy','upload','readback'].includes(e?.stage)?e.stage:'unknown';return new Response('Synthetic verification failed: '+stage,{status:502,headers});}
-   }
-   return page('Drive enrollment already configured','Only an authorized deployment administrator can change the stored credential configuration.');
-  }
+  if(process.env.GOOGLE_DRIVE_CREDENTIAL_BUNDLE)return page('Drive enrollment already configured','Only an authorized deployment administrator can change the stored credential configuration.');
   const url=new URL(request.url),skey=sessionKey(secret);
   if(request.method==='POST'){
    if(request.headers.get('origin')!==ORIGIN||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||Number(request.headers.get('content-length'))>80||await request.text()!=='action=enroll')return new Response('Invalid enrollment request.',{status:403,headers});
