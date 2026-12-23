@@ -3,6 +3,13 @@
   'use strict';
   var footer=document.querySelector('#contact.footer.jn-premium-footer');
   if(!footer)return;
+  // Policy links shared across the institutional footer (review branch).
+  var management=footer.querySelector('.footer-management');
+  if(management&&!management.querySelector('.jn-pf-policy-links')){
+    var policyNav=document.createElement('nav');policyNav.className='jn-pf-policy-links';policyNav.setAttribute('aria-label','Website policies');
+    [['/privacy-policy.html','Privacy Policy'],['/terms-of-service.html','Terms of Service']].forEach(function(item){var link=document.createElement('a');link.href=item[0];link.textContent=item[1];policyNav.appendChild(link);});
+    management.appendChild(policyNav);
+  }
   var top=footer.querySelector('.jn-pf-top');
   if(top)top.addEventListener('click',function(e){
     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
