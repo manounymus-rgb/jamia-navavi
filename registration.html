@@ -39,6 +39,7 @@ body.jn-subpage{background-color:#fff}
 <section data-step="0" aria-labelledby="reg-personal"><h2 id="reg-personal" tabindex="-1">Personal Details</h2><p class="reg-sub">Student and adult guardian contact information. Fields marked * are required.</p><div class="reg-grid">
 <div class="reg-field"><label for="reg-name">Student full name <span class="reg-required">*</span></label><input id="reg-name" type="text" required maxlength="100" placeholder="Applicant name" autocomplete="off"></div>
 <div class="reg-field"><label for="reg-gender">Gender <span class="reg-required">*</span></label><select id="reg-gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+<div class="reg-field" id="reg-dob-field" hidden><label for="reg-dob">Date of Birth <span class="reg-required">*</span></label><input id="reg-dob" type="date" min="1900-01-01" disabled autocomplete="off"></div>
 <div class="reg-field"><label for="reg-guardian">Parent / guardian name <span class="reg-required">*</span></label><input id="reg-guardian" type="text" required maxlength="100" placeholder="Parent or guardian name" autocomplete="off"></div>
 <div class="reg-field"><label for="reg-contact">Parent / guardian contact number <span class="reg-required">*</span></label><input id="reg-contact" type="tel" required pattern="[+0-9 ]{7,20}" inputmode="tel" maxlength="20" placeholder="Contact number" autocomplete="off"></div>
 <div class="reg-field"><label for="reg-wa">WhatsApp number</label><input id="reg-wa" type="tel" pattern="[+0-9 ]{7,20}" inputmode="tel" maxlength="20" placeholder="Optional" autocomplete="off"></div>
@@ -53,7 +54,7 @@ body.jn-subpage{background-color:#fff}
 <div class="reg-field reg-full"><label for="reg-madrasa">Previous Madrasa / Islamic education</label><input id="reg-madrasa" maxlength="150" placeholder="Institution / level, if applicable" autocomplete="off"></div>
 <div class="reg-field reg-full"><label for="reg-qualifications">Additional qualifications</label><textarea id="reg-qualifications" maxlength="500" placeholder="Optional" autocomplete="off"></textarea></div>
 </div>
-<label for="reg-consent" class="reg-consent"><input id="reg-consent" type="checkbox" required><span>I am the adult parent or legal guardian. I authorize Jamia to process these initial registration details and contact me about admissions. I have reviewed the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms</a>.</span></label>
+<label for="reg-consent" class="reg-consent"><input id="reg-consent" type="checkbox" required><span>I am the adult parent or legal guardian. I authorize Jamia to process these initial registration details<span id="reg-dob-consent" hidden>, including the student’s date of birth for course eligibility,</span> and contact me about admissions. I have reviewed the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms</a>.</span></label>
 <div class="reg-honeypot" aria-hidden="true"><label for="reg-website">Leave blank</label><input id="reg-website" type="text" name="website" tabindex="-1" autocomplete="off"></div></section>
 <p id="reg-submit-error" role="alert" class="reg-error" hidden></p><div class="reg-actions"><button class="jn-btn jn-secondary" type="button" id="reg-back" hidden>Back</button><button class="jn-btn reg-next" type="button" id="reg-next">Continue</button></div>
 </div>
@@ -62,7 +63,7 @@ body.jn-subpage{background-color:#fff}
 (function(){
 "use strict";
 const q=id=>document.getElementById(id),steps=[...document.querySelectorAll("[data-step]")],progress=[...document.querySelectorAll(".reg-steps li")];
-let current=0,busy=false,token=null;
+let current=0,busy=false,token=null,collectDob=false;
 const next=q("reg-next"),back=q("reg-back"),error=q("reg-submit-error");
 function setFormEnabled(enabled){for(const el of document.querySelectorAll("#reg-workflow input,#reg-workflow select,#reg-workflow textarea,#reg-workflow button"))el.disabled=!enabled;}
 setFormEnabled(false);
@@ -80,7 +81,7 @@ next.addEventListener("click",async()=>{
  if(!q("reg-consent").checked){showError("Adult guardian consent is required.");return;}
  clearError();setBusy(true);
  try{
-  const payload={};for(const [k,id] of Object.entries(fields))payload[k]=q(id).value.trim();payload.consent=String(q("reg-consent").checked);
+  const payload={};for(const [k,id] of Object.entries(fields))payload[k]=q(id).value.trim();if(collectDob)payload.dob=q("reg-dob").value;payload.consent=String(q("reg-consent").checked);
   const response=await fetch("/api/admissions-live",{method:"POST",headers:{"X-Jamia-Registration":token,"X-Jamia-Action":"submit","Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store",credentials:"same-origin"});
   const result=await response.json();
   if(!response.ok||!result.ok||!/^JAMIA-27-[A-F0-9]{16}$/.test(result.applicationId||"")){showError(result.message||"Registration could not be confirmed. Contact admissions before resubmitting.");return;}
@@ -96,7 +97,9 @@ next.addEventListener("click",async()=>{
   const response=await fetch("/api/admissions-live",{method:"POST",headers:{"X-Jamia-Action":"init"},cache:"no-store"});
   const result=await response.json();
   if(!response.ok||!result.ok||typeof result.token!=="string"){q("reg-entry-status").textContent=result.message||"Registration is not currently open.";q("reg-entry-help").hidden=false;return;}
-  token=result.token;setFormEnabled(true);q("reg-entry").hidden=true;q("reg-workflow").hidden=false;render(0,false);
+  collectDob=result.collectDob===true&&/^\d{4}-\d{2}-\d{2}$/.test(result.maxDob||'');
+  token=result.token;setFormEnabled(true);q("reg-dob-field").hidden=!collectDob;q("reg-dob").disabled=!collectDob;q("reg-dob").required=collectDob;q("reg-dob-consent").hidden=!collectDob;if(collectDob)q("reg-dob").max=result.maxDob;
+  q("reg-entry").hidden=true;q("reg-workflow").hidden=false;render(0,false);
  }catch{q("reg-entry-status").textContent="Registration service is temporarily unavailable. Please contact admissions.";q("reg-entry-help").hidden=false;}
 })();
 })();
