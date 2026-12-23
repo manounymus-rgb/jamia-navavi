@@ -41,8 +41,8 @@ body.jn-subpage{background-color:#fff}
 <div class="reg-field"><label for="reg-gender">Gender <span class="reg-required">*</span></label><select id="reg-gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
 <div class="reg-field" id="reg-dob-field" hidden><label for="reg-dob">Date of Birth <span class="reg-required">*</span></label><input id="reg-dob" type="date" min="1900-01-01" disabled autocomplete="off"></div>
 <div class="reg-field"><label for="reg-guardian">Parent / guardian name <span class="reg-required">*</span></label><input id="reg-guardian" type="text" required maxlength="100" placeholder="Parent or guardian name" autocomplete="off"></div>
-<div class="reg-field"><label for="reg-contact">Parent / guardian contact number <span class="reg-required">*</span></label><input id="reg-contact" type="tel" required pattern="[+0-9 ]{7,20}" inputmode="tel" maxlength="20" placeholder="Contact number" autocomplete="off"></div>
-<div class="reg-field"><label for="reg-wa">WhatsApp number</label><input id="reg-wa" type="tel" pattern="[+0-9 ]{7,20}" inputmode="tel" maxlength="20" placeholder="Optional" autocomplete="off"></div>
+<div class="reg-field"><label for="reg-contact">Parent / guardian contact number <span class="reg-required">*</span></label><input id="reg-contact" type="tel" required inputmode="tel" maxlength="40" placeholder="Contact number" autocomplete="off"></div>
+<div class="reg-field"><label for="reg-wa">WhatsApp number</label><input id="reg-wa" type="tel" inputmode="tel" maxlength="40" placeholder="Optional" autocomplete="off"></div>
 <div class="reg-field reg-full"><label for="reg-address">Correspondence address <span class="reg-required">*</span></label><textarea id="reg-address" required maxlength="500" placeholder="Guardian’s correspondence address" autocomplete="off"></textarea></div>
 <div class="reg-field"><label for="reg-district">District <span class="reg-required">*</span></label><input id="reg-district" required maxlength="100" placeholder="District" autocomplete="off"></div>
 <div class="reg-field"><label for="reg-state">State / region <span class="reg-required">*</span></label><input id="reg-state" required maxlength="100" placeholder="State / region" autocomplete="off"></div>
@@ -72,7 +72,20 @@ const fields={name:"reg-name",gender:"reg-gender",guardian:"reg-guardian",contac
 function clearError(){error.textContent="";error.hidden=true}
 function showError(message){error.textContent=message;error.hidden=false}
 function render(step,focus=true){current=step;clearError();steps.forEach((el,i)=>el.hidden=i!==current);progress.forEach((el,i)=>{if(i===current)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");el.dataset.complete=String(i<current);el.querySelector(".reg-step-number").textContent=i<current?"✓":String(i+1);el.querySelector(".reg-step-state").textContent=i<current?"Completed":i===current?"Current step":"Next step"});back.hidden=current===0;next.textContent=current===1?"Submit Registration":"Continue";if(focus){steps[current].querySelector("h2").focus({preventScroll:true});const top=document.querySelector(".reg-progress");if(top.getBoundingClientRect().top<110||innerWidth<701)top.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}}
-function validate(){for(const input of steps[current].querySelectorAll("input,select,textarea")){if(!input.checkValidity()){input.reportValidity();return false}}return true}
+function normalizePhone(s){
+ if(typeof s!=='string'||s.length>40)return null;
+ const normalized=s.normalize('NFKC').replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u0D66-\u0D6F]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=0x0D66?0x0D66:c.charCodeAt(0)>=0x0966?0x0966:c.charCodeAt(0)>=0x06F0?0x06F0:0x0660))).replace(/[\u061C\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g,'').trim();
+ if(!/^[+0-9\s().\-\u2010-\u2015\u2212]+$/.test(normalized))return null;
+ const compact=normalized.replace(/[\s().\-\u2010-\u2015\u2212]/g,'');
+ if(!/^\+?\d+$/.test(compact))return null;
+ const international=compact.startsWith('+')||compact.startsWith('00');
+ const digits=compact.startsWith('+')?compact.slice(1):compact.startsWith('00')?compact.slice(2):compact;
+ if(digits.length<7||digits.length>15||/^0+$/.test(digits)||(international&&digits.startsWith('0')))return null;
+ return compact;
+}
+function validatePhoneInput(id,message){const el=q(id),value=el.value.trim();el.setCustomValidity((el.required||value)&&!normalizePhone(value)?message:"");}
+for(const id of ["reg-contact","reg-wa"])q(id).addEventListener("input",()=>q(id).setCustomValidity(""));
+function validate(){if(current===0){validatePhoneInput("reg-contact","Enter a valid parent / guardian contact number (7–15 digits, country code optional).");validatePhoneInput("reg-wa","Enter a valid WhatsApp number, or leave it blank.");}for(const input of steps[current].querySelectorAll("input,select,textarea")){if(!input.checkValidity()){input.reportValidity();return false}}return true}
 function setBusy(value){busy=value;next.disabled=value;back.disabled=value;next.textContent=value?"Submitting…":current===1?"Submit Registration":"Continue"}
 function clearFields(){for(const input of document.querySelectorAll("#reg-workflow input,#reg-workflow select,#reg-workflow textarea")){if(input.type==="checkbox")input.checked=false;else input.value=""}}
 back.addEventListener("click",()=>{if(!busy)render(current-1)});
@@ -85,7 +98,7 @@ next.addEventListener("click",async()=>{
   const payload={};for(const [k,id] of Object.entries(fields))payload[k]=q(id).value.trim();if(collectDob)payload.dob=q("reg-dob").value;payload.consent=String(q("reg-consent").checked);
   const response=await fetch("/api/admissions-live",{method:"POST",headers:{"X-Jamia-Registration":token,"X-Jamia-Action":"submit","Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store",credentials:"same-origin"});
   const result=await response.json();
-  if(!response.ok||!result.ok||!/^JAMIA-27-[A-F0-9]{16}$/.test(result.applicationId||"")){showError(result.message||"Registration could not be confirmed. Contact admissions before resubmitting.");return;}
+  if(!response.ok||!result.ok||!/^JAMIA-27-[A-F0-9]{16}$/.test(result.applicationId||"")){if(response.status===422&&(result.message==="Enter a valid parent / guardian contact number."||result.message==="Enter a valid WhatsApp number, or leave it blank.")){render(0);const input=q(result.message.startsWith("Enter a valid WhatsApp")?"reg-wa":"reg-contact");input.setCustomValidity(result.message);input.reportValidity();}showError(result.message||"Registration could not be confirmed. Contact admissions before resubmitting.");return;}
   token=null;q("reg-preview-id").textContent=result.applicationId;clearFields();q("reg-workflow").hidden=true;q("reg-success").hidden=false;
   progress.forEach(el=>{el.removeAttribute("aria-current");el.dataset.complete="true";el.querySelector(".reg-step-number").textContent="✓";el.querySelector(".reg-step-state").textContent="Completed"});
   q("reg-result").focus();
