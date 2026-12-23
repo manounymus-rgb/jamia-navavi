@@ -54,11 +54,20 @@ async function sheetsContext(){
  const auth={Authorization:'Bearer '+access.accessToken};
  const permissions=await remote('sheets-privacy','https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(sheet)+'/permissions?fields=permissions(type,role,emailAddress),nextPageToken',{headers:auth});
  const ps=permissions.permissions;
- if(permissions.nextPageToken||!Array.isArray(ps)||ps.length!==2||!ps.some(x=>x.type==='user'&&x.role==='owner'&&x.emailAddress?.toLowerCase()===STAFF)||!ps.some(x=>x.type==='user'&&x.role==='writer'&&x.emailAddress?.toLowerCase()===account.toLowerCase()))throw {stage:'sheets-privacy'};
+ // Permit the official owner, the website service account, and at most one explicitly
+ // approved named staff editor. Public, domain, group and unidentifiable grants fail closed.
+ if(permissions.nextPageToken||!Array.isArray(ps)||ps.length<2||ps.length>3||
+   ps.some(x=>x.type!=='user'||!['owner','writer'].includes(x.role)||typeof x.emailAddress!=='string'||!x.emailAddress.includes('@'))||
+   ps.filter(x=>x.role==='owner').length!==1||
+   !ps.some(x=>x.role==='owner'&&x.emailAddress.toLowerCase()===STAFF)||
+   !ps.some(x=>x.role==='writer'&&x.emailAddress.toLowerCase()===account.toLowerCase()))throw {stage:'sheets-privacy'};
+ const members=ps.map(x=>({email:x.emailAddress.toLowerCase(),role:x.role,service:x.emailAddress.toLowerCase()===account.toLowerCase()})).sort((a,b)=>a.email.localeCompare(b.email));
+ if(new Set(members.map(x=>x.email)).size!==members.length)throw {stage:'sheets-privacy'};
+ const acl=createHash('sha256').update(sheet+':'+JSON.stringify(members)).digest('hex');
  const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(sheet)+'/values/';
  const header=await remote('sheets-header',base+encodeURIComponent("'Applications'!A1:V1"),{headers:auth});
  if(JSON.stringify(header.values?.[0])!==JSON.stringify(HEAD))throw {stage:'sheets-header'};
- return {auth,base};
+ return {auth,base,acl,members};
 }
 
 const BASIC_CONTROL='jamiaInitialRegistration';
@@ -71,9 +80,9 @@ async function getControl(ctx){
  if(marker&&(!safeId(marker.id)||!['open','paused'].includes(marker.appProperties?.status)))throw {stage:'registration-control'};
  return marker||null;
 }
-async function setControl(ctx,status){
+async function setControl(ctx,status,acl){
  const marker=await getControl(ctx);
- const metadata={appProperties:{[BASIC_CONTROL]:BASIC_SEASON,status}};
+ const metadata={appProperties:{[BASIC_CONTROL]:BASIC_SEASON,status,...(status==='open'?{acl}:{} )}};
  if(marker){
   await remote('registration-control','https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(marker.id),{method:'PATCH',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify(metadata)});
  }else{
@@ -81,7 +90,13 @@ async function setControl(ctx,status){
  }
 }
 function applicationNo(id){return 'JAMIA-27-'+createHash('sha256').update(id).digest('hex').slice(0,16).toUpperCase();}
-function officeForm(){return '<p>Official adult admissions administrator only. Initial registration accepts basic student and guardian details and the guardian’s own correspondence address. There are no document uploads or applicant sign-ins.</p><form method="post"><input type="hidden" name="action" value="open"><label><input name="approved" type="checkbox" value="yes" required> I am the responsible adult admissions administrator. The institution approves this limited initial registration, restricted Sheet access, guardian consent, follow-up and its records retention process. I will verify guardian authority before requesting additional student information or documents.</label><p><button type="submit">Open registration</button></p></form><form method="post"><input type="hidden" name="action" value="pause"><button type="submit">Pause registration</button></form><form method="post"><input type="hidden" name="action" value="logout"><button type="submit">Sign out</button></form><p><small>Registration can be opened once for all parents. There are no individualized links. No applicant records are displayed in this dashboard.</small></p>';}
+async function officeForm(){
+ let permissions;
+ try{permissions=await sheetsContext();}
+ catch(e){return '<p>The private Admissions Sheet or its header could not be verified. Public, group, or domain sharing is not allowed.</p><p>Review the sheet sharing settings with the responsible adult owner.</p><form method="post"><input type="hidden" name="action" value="pause"><button type="submit">Pause registration</button></form><form method="post"><input type="hidden" name="action" value="logout"><button type="submit">Sign out</button></form>';}
+ const members=permissions.members.map(x=>'<li>'+escape(x.email)+' — '+escape(x.service?'website service account':x.role==='owner'?'official owner':'additional named editor')+'</li>').join('');
+ return '<p>One-time admission opening by the responsible adult institutional administrator. Applicants do not need to use this page, sign in or request a link.</p><h2>Private sheet access</h2><p>Confirm that the human accounts below belong to authorized adult admissions staff. The fixed website service account may append registrations. No public, domain or group access is permitted.</p><ul>'+members+'</ul><form method="post"><input type="hidden" name="action" value="open"><input type="hidden" name="acl" value="'+escape(permissions.acl)+'"><label><input name="approved" type="checkbox" value="yes" required> I am the responsible adult admissions administrator. I approve the listed institutional staff accounts, limited initial registration details, guardian consent, records access and retention process. The institution will verify guardian authority before collecting further student information or documents.</label><p><button type="submit">Open registration</button></p></form><form method="post"><input type="hidden" name="action" value="pause"><button type="submit">Pause registration</button></form><form method="post"><input type="hidden" name="action" value="logout"><button type="submit">Sign out</button></form><p><small>Opening is required once. If the Sheet’s sharing list changes, submissions pause automatically until the adult administrator approves the updated access list.</small></p>';
+}
 function loginPage(message=''){return html('Jamia Admissions Office',(message?'<p>'+escape(message)+'</p>':'')+'<p>Official adult admissions administrator sign-in. Applicant Google sign-in is not required.</p><form method="post"><input type="hidden" name="action" value="staff-login"><button type="submit">Sign in as admissions administrator</button></form>',{'Referrer-Policy':'same-origin'});}
 export async function staffHandler(request){
  const key=config();if(!key)return html('Admissions office unavailable','<p>Admissions configuration is incomplete. Contact the institution.</p>');
@@ -99,7 +114,7 @@ export async function staffHandler(request){
  }
  const session=unseal(getCookie(request,SESSION),key,'jamia:office-session:v1');
  const authenticated=age(session,SESSION_TTL)&&session.account===STAFF;
- if(request.method==='GET')return authenticated?html('Initial registration controls',officeForm(),{'Referrer-Policy':'same-origin'}):loginPage(url.searchParams.has('login')?'Sign-in failed. Use the designated official admissions account.':'');
+ if(request.method==='GET')return authenticated?html('Open admission registration',await officeForm(),{'Referrer-Policy':'same-origin'}):loginPage(url.searchParams.has('login')?'Sign-in failed. Use the designated official admissions account.':'');
  if(request.method!=='POST'||request.headers.get('origin')!==ORIGIN||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))return error('Request rejected.',403);
  const raw=await request.text();if(raw.length>500)return error('Request rejected.',413);
  const form=new URLSearchParams(raw),action=form.get('action');
@@ -112,14 +127,15 @@ export async function staffHandler(request){
  if(!authenticated)return error('Official administrator sign-in required.',403);
  if(action==='logout')return redirect(CALLBACK,[cookie(SESSION,'',0)]);
  if(action!=='open'&&action!=='pause')return error('Invalid administrator action.',422);
- if(action==='open'&&(form.get('approved')!=='yes'||form.size!==2))return error('Adult administrator approval is required.',422);
+ if(action==='open'&&(form.get('approved')!=='yes'||form.size!==3||!/^[a-f0-9]{64}$/.test(form.get('acl')||'')))return error('Adult administrator approval is required.',422);
  if(action==='pause'&&form.size!==1)return error('Invalid administrator action.',422);
  try{
   const ctx=await driveContext(key);
-  if(action==='open')await sheetsContext(); // permissions and header only; never applicant rows.
-  await setControl(ctx,action==='open'?'open':'paused');
+  let acl;
+  if(action==='open'){const sheets=await sheetsContext();if(!eq(sheets.acl,form.get('acl')))throw {stage:'acl-changed'};acl=sheets.acl;} // permissions and header only; never applicant rows.
+  await setControl(ctx,action==='open'?'open':'paused',acl);
   return html(action==='open'?'Initial registration opened':'Initial registration paused',action==='open'?'<p>Guardians can now open the public registration page directly, enter basic details and consent, and submit. No upload or individually issued link is required.</p><p><a class="action" href="'+escape(ORIGIN+'/registration.html')+'">Open registration page</a></p>':'<p>New submissions are paused. Existing records are unchanged.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');
- }catch(e){const message=e?.stage==='sheets-privacy'?'The admissions spreadsheet is not restricted to the official owner and website service account. An adult administrator must review Share settings before opening registration.':e?.stage==='sheets-header'?'The Applications sheet columns do not match the approved application format.':e?.stage==='folder-privacy'?'The system control folder is not private. Review sharing before opening registration.':'Private storage or admissions sheet verification did not pass.';return html('Registration not changed','<p>'+escape(message)+' No applicant records were accessed.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
+ }catch(e){const message=e?.stage==='sheets-privacy'?'The Sheet must be restricted to the named official staff and website service account. Review Share settings.':e?.stage==='acl-changed'?'The sheet access list changed. Review the accounts and approve again.':e?.stage==='sheets-header'?'The Applications sheet columns do not match the approved application format.':e?.stage==='folder-privacy'?'The system control folder is not private. Review sharing before opening registration.':'Private storage or admissions sheet verification did not pass.';return html('Registration not changed','<p>'+escape(message)+' No applicant records were accessed.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
 }
 
 const FIELDS={name:100,gender:25,guardian:100,contact:24,wa:24,address:500,district:100,state:100,course:20,institution:150,level:100,madrasa:150,qualifications:500,consent:8,website:100};
@@ -163,7 +179,8 @@ export function validateRegistration(data){
 async function persist(v,p,key){
  const ctx=await driveContext(key);
  const control=await getControl(ctx);if(control?.appProperties?.status!=='open')throw {stage:'paused'};
- const sheets=await sheetsContext(),id=applicationNo(p.id),receiptUrl='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(p.receipt);
+ const sheets=await sheetsContext();if(!eq(sheets.acl,control.appProperties.acl))throw {stage:'acl-changed'};
+ const id=applicationNo(p.id),receiptUrl='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(p.receipt);
  // Receipt stores only the reference and state; no student or guardian data in Drive.
  try{const f=await remote('reserve-registration','https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({id:p.receipt,name:'Initial Registration Receipt '+id,mimeType:'text/plain',parents:[ctx.folderId],appProperties:{jamiaInitialReceipt:BASIC_SEASON,application:id,status:'pending'}})});if(f.id!==p.receipt)throw {stage:'reserve-registration'};}
  catch(e){if(e.status===409){const f=await remote('existing-registration',receiptUrl+'?fields=appProperties,parents,trashed',{headers:ctx.auth});if(!f.trashed&&f.parents?.includes(ctx.folderId)&&f.appProperties?.application===id&&f.appProperties.status==='complete')return {ok:true,applicationId:id,duplicate:true};throw {stage:'reserved'};}throw e;}
@@ -186,7 +203,7 @@ export default {async fetch(request){
   try{
    const ctx=await driveContext(key),control=await getControl(ctx);
    if(control?.appProperties?.status!=='open')return error('Registration is not yet open. Please contact the admissions office.',503);
-   await sheetsContext();
+   const sheets=await sheetsContext();if(!eq(sheets.acl,control.appProperties.acl))return error('Registration is temporarily paused for an access review. Contact admissions.',503);
    const ids=await remote('receipt-reservation','https://www.googleapis.com/drive/v3/files/generateIds?count=1&space=drive&type=files',{headers:ctx.auth});
    if(!safeId(ids.ids?.[0]))throw {stage:'reservation'};
    return json({ok:true,token:seal({id:randomBytes(18).toString('base64url'),receipt:ids.ids[0],issued:Date.now()},key,'jamia:initial-registration:2026-27:v1')});
