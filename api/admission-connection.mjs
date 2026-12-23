@@ -69,7 +69,7 @@ async function checkConnection(){
 }
 export default {
   async fetch(request){
-    if (process.env.VERCEL_ENV!=='production') return json({ok:false,message:'Production test only.'},404);
+    if (process.env.VERCEL_ENV!=='production'||process.env.JAMIA_ADMISSION_TEST_ENABLED!=='true') return json({ok:false,message:'Connection check is disabled.'},404);
     if(request.method==='GET') return new Response(html,{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
     if(request.method!=='POST') return json({ok:false},405);
     const origins=new Set(['https://jamia-navavi-preview.vercel.app']);
