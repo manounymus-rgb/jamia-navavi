@@ -23,7 +23,17 @@ function unseal(s,key,aad){try{if(typeof s!=='string'||s.length>3500||!/^[A-Za-z
 function age(p,ttl){return p&&Number.isFinite(p.issued)&&p.issued<=Date.now()&&Date.now()-p.issued<=ttl;}
 function cookie(name,v,age){return name+'='+v+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;}
 function getCookie(req,name){const a=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'='));return a.length===1?a[0].slice(name.length+1):null;}
-function normalizePhone(s){if(typeof s!=='string'||!/^[+\d ()-]{7,24}$/.test(s))return null;const d=s.replace(/\D/g,'');if(d.length===10)return '91'+d;if(d.length>=11&&d.length<=15)return d;return null;}
+function normalizePhone(s){
+ if(typeof s!=='string'||s.length>40)return null;
+ const normalized=s.normalize('NFKC').replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u0D66-\u0D6F]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=0x0D66?0x0D66:c.charCodeAt(0)>=0x0966?0x0966:c.charCodeAt(0)>=0x06F0?0x06F0:0x0660))).replace(/[\u061C\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g,'').trim();
+ if(!/^[+0-9\s().\-\u2010-\u2015\u2212]+$/.test(normalized))return null;
+ const compact=normalized.replace(/[\s().\-\u2010-\u2015\u2212]/g,'');
+ if(!/^\+?\d+$/.test(compact))return null;
+ const international=compact.startsWith('+')||compact.startsWith('00');
+ const digits=compact.startsWith('+')?compact.slice(1):compact.startsWith('00')?compact.slice(2):compact;
+ if(digits.length<7||digits.length>15||/^0+$/.test(digits)||(international&&digits.startsWith('0')))return null;
+ return compact;
+}
 function html(title,body,extra={}){return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+'</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#f6f5ee;color:#133b36;margin:0}main{max-width:680px;margin:45px auto;padding:28px;border:1px solid #d6ded7;border-radius:16px;background:white}h1{font-size:27px}label{display:block;margin:13px 0}input:not([type=checkbox]),select,textarea{display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #aab8b2;border-radius:7px;font:inherit}button,a.action{display:inline-block;background:#15574a;color:white;padding:12px 18px;border:0;border-radius:8px;font:inherit;text-decoration:none;cursor:pointer}small{display:block;color:#505e57}code{overflow-wrap:anywhere}textarea{min-height:90px}@media(max-width:760px){main{margin:12px;padding:20px}}</style></head><body><main><h1>'+escape(title)+'</h1>'+body+'</main></body></html>',{headers:{...HEADERS,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://accounts.google.com; base-uri 'none'; frame-ancestors 'none'",...extra}});}
 function redirect(location,cookies=[]){const h=new Headers({...HEADERS,Location:location});for(const c of cookies)h.append('Set-Cookie',c);return new Response(null,{status:303,headers:h});}
 async function remote(stage,url,opts={}){let r;try{r=await fetch(url,{...opts,redirect:'error',signal:AbortSignal.timeout(18000)});}catch{throw {stage};}if(!r.ok)throw {stage,status:r.status};try{return await r.json();}catch{throw {stage};}}
@@ -138,7 +148,7 @@ export async function staffHandler(request){
  }catch(e){const message=e?.stage==='sheets-privacy'?'The Sheet must be restricted to the named official staff and website service account. Review Share settings.':e?.stage==='acl-changed'?'The sheet access list changed. Review the accounts and approve again.':e?.stage==='sheets-header'?'The Applications sheet columns do not match the approved application format.':e?.stage==='folder-privacy'?'The system control folder is not private. Review sharing before opening registration.':'Private storage or admissions sheet verification did not pass.';return html('Registration not changed','<p>'+escape(message)+' No applicant records were accessed.</p><p><a class="action" href="'+escape(CALLBACK)+'">Return to admissions office</a></p>');}
 }
 
-const FIELDS={name:100,gender:25,guardian:100,contact:24,wa:24,address:500,district:100,state:100,course:20,institution:150,level:100,madrasa:150,qualifications:500,consent:8,website:100};
+const FIELDS={name:100,gender:25,guardian:100,contact:40,wa:40,address:500,district:100,state:100,course:20,institution:150,level:100,madrasa:150,qualifications:500,consent:8,website:100};
 const OPTIONAL=new Set(['wa','madrasa','madrasaClass','qualifications','website']);
 const bucket=new Map();
 function rateOK(request,key,kind){
@@ -172,7 +182,8 @@ export function validateRegistration(data,collectDob=false){
  }
  if(v.website!==''||v.consent!=='true')throw 'Adult guardian consent is required.';
  if(!COURSES.has(v.course)||!['Male','Female','Prefer not to say'].includes(v.gender))throw 'Select a valid course and gender option.';
- if(!normalizePhone(v.contact)||v.wa&&!normalizePhone(v.wa))throw 'Enter a valid guardian contact number.';
+ if(!normalizePhone(v.contact))throw 'Enter a valid parent / guardian contact number.';
+ if(v.wa&&!normalizePhone(v.wa))throw 'Enter a valid WhatsApp number, or leave it blank.';
  if(collectDob&&!validDob(v.dob))throw 'Enter a valid student date of birth that is not in the future.';
  // Exact DOB only when expressly enabled; government identifiers, documents and photos are never accepted.
  for(const k of ['name','guardian','address','district','state','institution','level','madrasa','madrasaClass','qualifications']){
