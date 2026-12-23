@@ -140,13 +140,6 @@ async function syntheticIntegration(){
 }
 export default {
  async fetch(request){
-  if(request.method==='GET'&&process.env.VERCEL_ENV==='production'){
-   const check=new URL(request.url).searchParams.get('check');
-   if(check?.length===48&&same(createHash('sha256').update(check).digest('hex'),'9b7c6df59cf1404299779ea1c65ea3ee85dd495553e8f2d92af3e70533554731')){
-    try{return json(await syntheticIntegration());}
-    catch(e){const s=typeof e?.stage==='string'&&/^[a-z-]{1,40}$/.test(e.stage)?e.stage:'unknown';return json({ok:false,mode:'synthetic-direct-upload',stage:s},502);}
-   }
-  }
   if(request.method!=='POST')return fail('Synthetic direct-upload POST only.',405);
   if(!originAllowed(request))return fail('Origin rejected.',403);
   try{
