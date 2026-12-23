@@ -16,7 +16,7 @@ const TIMEOUT = 300000;
 const headers = {
   'Cache-Control':'no-store', 'Pragma':'no-cache', 'Referrer-Policy':'no-referrer',
   'X-Content-Type-Options':'nosniff', 'X-Robots-Tag':'noindex, nofollow',
-  'Content-Security-Policy':"default-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'Content-Security-Policy':"default-src 'none'; base-uri 'none'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'",
 };
 const credentials = () => ({
   id:process.env.GOOGLE_DRIVE_CLIENT_ID,
