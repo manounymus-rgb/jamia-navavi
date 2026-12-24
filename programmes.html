@@ -16,6 +16,7 @@ body.jp-page{background:#eeeae4}
 .jp-hero p{font-size:14px;color:#e0e5ee;margin:0;line-height:1.65}
 .jp-pills{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
 .jp-pills span{font-size:11px;font-weight:600;color:#eef1f8;border:1px solid #b8c5db42;padding:7px 11px;border-radius:40px;background:#ffffff06}
+.jp-hero #jp-format{font-size:12px;font-weight:700;color:#ffe2a4;border:1px solid #d9b77c88;background:#d9b77c1c;padding:8px 15px}
 .jp-primary{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;min-height:48px;background:linear-gradient(125deg,#f2dfb6,#d9b77c);color:#172943!important;border:1px solid #f2dfb6;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 7px 18px #0002}
 .jp-primary:hover{background:#f5e4c0}
 .jp-hero-awards{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,2.6vw,34px) 0 clamp(20px,2.6vw,34px) clamp(20px,3vw,38px);border-left:1px solid #e1c28555}
@@ -96,6 +97,7 @@ body.jp-page{background:#eeeae4}
  .jp-hero p{font-size:13px}
  .jp-pills{margin:16px 0 20px;gap:6px}
  .jp-pills span{font-size:10px;padding:6px 8px}
+ .jp-hero #jp-format{font-size:11px;padding:7px 12px}
  .jp-primary{min-height:44px;padding:11px 18px}
  .jp-meta{grid-template-columns:1fr 1fr}
  .jp-meta>div:nth-child(3){grid-column:1/-1;border-top:1px solid #d9cdb9;border-left:0}
@@ -111,7 +113,7 @@ body.jp-page{background:#eeeae4}
  <noscript><p>Enable JavaScript to view the programme catalogue and registration form. Contact Jamia through the <a href="/contact.html">contact page</a> for help.</p></noscript>
  <section id="jp-list" class="jp-list-header" hidden aria-labelledby="jp-list-title"><span class="jp-eyebrow">Jamia events</span><h2 id="jp-list-title">All programmes</h2><div id="jp-events" class="jp-events"></div></section>
  <div id="jp-detail" hidden>
- <section class="jp-hero" aria-labelledby="jp-title"><div class="jp-hero-copy"><span class="jp-eyebrow" id="jp-category">Programme registration</span><h1 id="jp-title"></h1><h2 id="jp-subtitle"></h2><p id="jp-eligibility"></p><div class="jp-pills"><span id="jp-format"></span><span id="jp-period-pill"></span></div><a class="jp-primary" href="#register" id="jp-cta">Registration details</a></div><section class="jp-hero-awards" aria-labelledby="jp-prizes-title"><span class="jp-eyebrow">Prize awards</span><h2 id="jp-prizes-title">Celebrating excellence.</h2><div class="jp-awards" id="jp-awards"></div><div class="jp-encouragement" id="jp-encouragement"></div></section></section>
+ <section class="jp-hero" aria-labelledby="jp-title"><div class="jp-hero-copy"><span class="jp-eyebrow" id="jp-category">Programme registration</span><h1 id="jp-title"></h1><h2 id="jp-subtitle"></h2><p id="jp-eligibility" hidden></p><div class="jp-pills"><span id="jp-format"></span><span id="jp-period-pill" hidden></span></div><a class="jp-primary" href="#register" id="jp-cta">Registration details</a></div><section class="jp-hero-awards" aria-labelledby="jp-prizes-title"><span class="jp-eyebrow">Prize awards</span><h2 id="jp-prizes-title">Celebrating excellence.</h2><div class="jp-awards" id="jp-awards"></div><div class="jp-encouragement" id="jp-encouragement"></div></section></section>
  <dl class="jp-meta"><div><dt>Competition period</dt><dd id="jp-period"></dd></div><div><dt>Grand finale</dt><dd id="jp-finale"></dd></div><div><dt>Eligibility</dt><dd id="jp-eligibility-meta"></dd></div></dl>
  <div class="jp-content">
   <section class="jp-card jp-form" id="register" aria-labelledby="jp-register-title"><span class="jp-eyebrow">Participant registration</span><h2 id="jp-register-title">Register for TIBYAN.</h2><p>To be completed by an adult parent or legal guardian.</p><div id="jp-status" class="jp-status" role="status">Checking registration availability…</div>
