@@ -37,11 +37,11 @@ body.jp-page{
 .jp-prize:first-child strong{font-size:clamp(37px,3.65vw,52px);font-weight:800;letter-spacing:.005em}
 .jp-encouragement{color:#f1f3f7;font-size:13px;letter-spacing:.015em;line-height:1.6;display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:10px 13px;border:1px solid #d9b77c42;border-radius:9px;background:#111d3070}
 .jp-encouragement strong{font-size:23px;color:#ffe2a4;font-weight:800;letter-spacing:0}
-.jp-meta{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr 1.45fr;border:1px solid #cec2ac;border-radius:14px;background:linear-gradient(110deg,#f9f5ed,#f0e9dd);overflow:hidden}
-.jp-meta>div{padding:19px clamp(14px,2vw,26px);min-width:0}
-.jp-meta>div+div{border-left:1px solid #d9cdb9}
-.jp-meta dt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#82602e;margin-bottom:7px}
-.jp-meta dd{margin:0;font-size:clamp(13px,1.4vw,17px);line-height:1.45;font-weight:700}
+.jp-meta{position:relative;isolation:isolate;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr 1.45fr;border:1px solid #d9b77c70;border-radius:14px;background:linear-gradient(120deg,#121e33 0%,#1b2e49 62%,#263e5c 100%);color:#fff;overflow:hidden;box-shadow:0 8px 24px #17294316}.jp-meta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--jp-texture);background-size:144px 144px;opacity:.12;mask-image:linear-gradient(90deg,transparent 8%,#000 95%)}
+.jp-meta>div{padding:22px clamp(14px,2vw,26px);min-width:0;display:flex;flex-direction:column;justify-content:center}.jp-meta>div:nth-child(2){background:linear-gradient(110deg,#d9b77c16,#d9b77c09)}
+.jp-meta>div+div{border-left:1px solid #d9b77c44}
+.jp-meta dt{font-size:11px;line-height:1.5;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#f0d39b;margin-bottom:8px}
+.jp-meta dd{margin:0;font-size:clamp(14px,1.55vw,19px);line-height:1.45;font-weight:700;letter-spacing:.005em;color:#f8f5ed}.jp-meta>div:nth-child(2) dd{color:#ffe2a4}
 .jp-content{max-width:850px;margin:clamp(24px,4vw,42px) auto 0}
 .jp-card{padding:clamp(22px,4vw,44px);border:1px solid #d9d0c3;background:#faf7f2;border-radius:18px;min-width:0;box-shadow:0 14px 32px #2831490c}
 .jp-card h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:8px 0 12px;color:var(--jp-ink)}
@@ -106,8 +106,10 @@ body.jp-page{
  .jp-hero #jp-format{font-size:11px;padding:8px 13px}
  .jp-primary{min-height:44px;padding:11px 18px}
  .jp-meta{grid-template-columns:1fr 1fr}
- .jp-meta>div:nth-child(3){grid-column:1/-1;border-top:1px solid #d9cdb9;border-left:0}
- .jp-meta>div{padding:14px}
+ .jp-meta>div:nth-child(3){grid-column:1/-1;border-top:1px solid #d9b77c44;border-left:0}
+ .jp-meta>div{padding:16px 14px}
+ .jp-meta dt{font-size:10px;letter-spacing:.09em}
+ .jp-meta dd{font-size:14px}
  .jp-card{padding:22px 18px}
  .jp-form-grid{grid-template-columns:1fr;gap:14px}
 }
