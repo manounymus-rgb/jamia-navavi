@@ -53,6 +53,61 @@ async function setupStatus(){
  const event=events.find(e=>e.id==='tibyan-madrasa-2027');
  try{await ready(ctx,event);return 'header_verified';}catch{return 'header_pending';}
 }
+// Temporary, narrowly scoped initialization for the explicitly approved programme sheet.
+const setupTicketHash='13e2588a200a5f85ecc571e67d25f0bf6124598f9f7c5f2ceb2b0808664392b0';
+const setupDeadline=1798154098512;
+let setupTask=null;
+function validSetupTicket(t){return typeof t==='string'&&/^[a-f0-9]{64}$/.test(t)&&Date.now()<setupDeadline&&createHash('sha256').update(t).digest('hex')===setupTicketHash;}
+async function initializeApprovedSheet(){
+ const c=config();if(!c||c.approved.length||c.sheet!=='13x1EN4i__gFetI-XgBKlEUrZVAm4byBnLzaswSvgLCE')return 'setup_disabled';
+ const event=events.find(e=>e.id==='tibyan-madrasa-2027');
+ let ctx;try{ctx=await context(c);}catch{return 'permissions_pending';}
+ const write=(url,body)=>remote(url,{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ let headerAction='existing';
+ try{
+  const meta=await remote(ctx.spreadsheet+'?fields='+encodeURIComponent('sheets(properties(sheetId,title,sheetType,gridProperties),merges)'),{headers:ctx.auth});
+  const sheets=meta.sheets;if(!Array.isArray(sheets))return 'metadata_pending';
+  const found=sheets.find(t=>t.properties?.title===event.tab);
+  const values=columns.map(stringValue=>({userEnteredValue:{stringValue}}));
+  const headerRequest=(sheetId)=>({updateCells:{range:{sheetId,startRowIndex:0,endRowIndex:1,startColumnIndex:0,endColumnIndex:columns.length},rows:[{values}],fields:'userEnteredValue'}});
+  if(!found){
+   const used=new Set(sheets.map(t=>t.properties?.sheetId));let sheetId=20270125;while(used.has(sheetId))sheetId++;
+   await write(ctx.spreadsheet+':batchUpdate',{requests:[{addSheet:{properties:{sheetId,title:event.tab,gridProperties:{rowCount:1000,columnCount:26,frozenRowCount:1}}}},headerRequest(sheetId)]});
+   headerAction='new_tab';
+  }else{
+   if(found.properties.sheetType!=='GRID'||found.properties.gridProperties?.columnCount<columns.length||found.properties.gridProperties?.rowCount<2)return 'header_requires_manual_review';
+   const read=await remote(ctx.spreadsheet+'?ranges='+range(event,'A1:M1')+'&fields='+encodeURIComponent('sheets(properties(sheetId),data(rowData(values(userEnteredValue,dataValidation,chipRuns))) )'.replace(/ /g,'')),{headers:ctx.auth});
+   const target=read.sheets?.find(t=>t.properties?.sheetId===found.properties.sheetId);
+   if(!target)return 'header_requires_manual_review';
+   const cells=target.data?.[0]?.rowData?.[0]?.values||[];
+   const actual=columns.map((_,i)=>cells[i]?.userEnteredValue?.stringValue??null);
+   if(JSON.stringify(actual)!==JSON.stringify(columns)){
+    if(cells.some(cell=>cell.userEnteredValue||cell.dataValidation||cell.chipRuns?.length)||found.merges?.some(m=>m.startRowIndex<1&&m.endRowIndex>0&&m.startColumnIndex<columns.length&&m.endColumnIndex>0))return 'header_requires_manual_review';
+    await write(ctx.spreadsheet+':batchUpdate',{requests:[headerRequest(found.properties.sheetId)]});
+    headerAction='empty_header_initialized';
+   }
+  }
+  await ready(ctx,event);
+ }catch{return 'header_initialization_unconfirmed';}
+ // Exercise the same RAW append path with a fictional record, verify it, and clear only that exact synthetic record.
+ const requestId='00000000-0000-4000-8000-000000000001';
+ const v=validate({event:event.id,requestId,name:'SYNTHETIC SETUP TEST',dob:'2018-01-02',madrasa:'TEST ONLY',guardian:'TEST ONLY',phone:'6000000000',address:'FICTIONAL TEST ADDRESS',district:'TEST DISTRICT',state:'TEST STATE',consent:true,website:''},event);
+ const row=registrationRow(v,event);
+ let updatedRange;
+ try{
+  const result=await appendRow(ctx,event,row);updatedRange=result.updates?.updatedRange;
+  const m=typeof updatedRange==='string'?updatedRange.match(/^'?TIBYAN Madrasa 2027'?!A([2-9][0-9]*|1[0-9]+):M([2-9][0-9]*|1[0-9]+)$/):null;
+  if(result.updates?.updatedRows!==1||!m||m[1]!==m[2])return 'test_append_unconfirmed';
+  const cells='A'+m[1]+':M'+m[1];
+  const got=await remote(ctx.base+range(event,cells)+'?valueRenderOption=UNFORMATTED_VALUE',{headers:ctx.auth});
+  if(JSON.stringify(got.values?.[0])!==JSON.stringify(row))return 'test_readback_mismatch';
+  await write(ctx.base+range(event,cells)+':clear',{});
+  const cleared=await remote(ctx.base+range(event,cells)+'?valueRenderOption=FORMULA',{headers:ctx.auth});
+  if(cleared.values?.some(r=>r.some(x=>x!==''&&x!==null)))return 'test_cleanup_unconfirmed';
+  await ready(ctx,event);
+  return 'verified_and_test_cleared:'+headerAction;
+ }catch{return 'test_or_cleanup_unconfirmed';}
+}
 let statusCache=null;
 async function getStatuses(){
  const c=config();
@@ -80,9 +135,17 @@ async function readBounded(req){
  finally{reader.releaseLock();}
  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
+function registrationRow(v,event){return [v.id,new Date().toISOString(),event.id,v.name,v.age,'Cutoff confirmed',v.madrasa,v.guardian,v.phone,v.address,'Adult parent/legal guardian — self-declared consent',v.district,v.state];}
+async function appendRow(ctx,event,row){return remote(ctx.base+range(event,'A1:M1')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});}
 const pending=new Set();
 export default {async fetch(request){
  if(request.method==='GET'){
+   const query=new URL(request.url).searchParams;
+   if(query.get('check')==='initialize'){
+    if(!validSetupTicket(query.get('ticket')))return json({ok:false},404);
+    if(!setupTask)setupTask=initializeApprovedSheet().catch(()=> 'initialization_unconfirmed');
+    return json({ok:true,setup:await setupTask});
+   }
    if(new URL(request.url).searchParams.get('check')==='setup'&&process.env.JAMIA_PROGRAMME_SETUP_CHECK==='1')return json({ok:true,setup:await setupStatus()});
    const statuses=await getStatuses();
    return json({ok:true,events:events.map(e=>({...publicEvent(e),open:statuses[e.id]===true}))});
@@ -103,8 +166,8 @@ export default {async fetch(request){
    const ctx=await context(c);await ready(ctx,event);
    const ids=await remote(ctx.base+range(event,'A2:A'),{headers:ctx.auth});
    if(ids.values?.some(row=>row[0]===v.id))return json({ok:true,reference:v.id});
-   const row=[v.id,new Date().toISOString(),event.id,v.name,v.age,'Cutoff confirmed',v.madrasa,v.guardian,v.phone,v.address,'Adult parent/legal guardian — self-declared consent',v.district,v.state];
-   const saved=await remote(ctx.base+range(event,'A1:M1')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});
+   const row=registrationRow(v,event);
+   const saved=await appendRow(ctx,event,row);
    if(saved.updates?.updatedRows!==1)throw new Error('Submission not confirmed');
    return json({ok:true,reference:v.id});
  }catch{return json({ok:false,message:'Submission could not be confirmed. If you already submitted, please contact the organisers before sending another application.'},503);}
