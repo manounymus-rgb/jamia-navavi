@@ -16,13 +16,12 @@ function showCatalogue(events,selected){
   link.append(make('strong','',item.name+' — '+item.subtitle),make('small','',item.period+' · '+(item.open?'Registration open':'Registration not open')));
   list.append(link);
  }
- by('jp-list').hidden=!events.length;
+ by('jp-list').hidden=!events.length||(events.length===1&&!!selected);
 }
 function render(item){
  event=item;document.title=item.name+' | Programme Registration | Jamia Imam Navavi (RA)';
  set('jp-title',item.name);set('jp-subtitle',item.subtitle);set('jp-eligibility',item.eligibility);set('jp-eligibility-meta',item.eligibility);set('jp-format',item.format);set('jp-period-pill',item.period);set('jp-period',item.period);set('jp-finale',item.finale);
  set('jp-register-title','Register for '+item.name+'.');
- const art=by('jp-art');if(/^\/[a-zA-Z0-9._/-]+$/.test(item.art)){art.src=item.art;}else art.hidden=true;
  const awards=by('jp-awards');awards.replaceChildren();
  const ranks=['First prize','Second prize','Third prize'];
  item.prizes.forEach((amount,i)=>{const card=make('div','jp-prize');card.append(make('span','',ranks[i]||'Prize'),make('strong','',money(amount)));awards.append(card);});
@@ -31,7 +30,7 @@ function render(item){
  set('jp-age-help','Age on '+new Date(item.start+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'.');
  dob.addEventListener('input',()=>{const v=dob.value;by('jp-age').value=v&&v>item.cutoff&&v<=dob.max?String(ageAt(v,item.start)):'';});
  by('jp-fields').disabled=!item.open;
- by('jp-cta').replaceChildren(document.createTextNode(item.open?'Register Now ':'Registration details '),make('span','','↓'));
+ set('jp-cta',item.open?'Register Now':'Registration details');
  state(item.open?'Registration is open. Complete the form below.':'Registration is not open yet. The form will be enabled once the organisers confirm the secure registration arrangements.',item.open?'open':'closed');
  by('jp-detail').hidden=false;
 }
