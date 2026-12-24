@@ -10,27 +10,27 @@ body.jp-page{background:#eeeae4}
 .jp-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--jp-texture);background-size:144px 144px;opacity:.13;mask-image:linear-gradient(90deg,transparent 20%,#000 90%)}
 .jp-hero::after{content:"";position:absolute;inset:auto 0 0;height:3px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#94703e,#efcf91 50%,#94703e)}
 .jp-hero-copy,.jp-hero-awards{min-width:0}
-.jp-hero .jp-eyebrow{color:#e4c68d}
-.jp-hero h1{font-size:clamp(48px,7.3vw,92px);line-height:.99;color:#fff;margin:14px 0 12px;letter-spacing:-.062em;font-weight:800}
-.jp-hero h2{font-size:clamp(22px,2.7vw,34px);line-height:1.22;max-width:27ch;margin:0 0 20px;color:#f8f5ed;font-weight:600}
+.jp-hero .jp-eyebrow{color:#f0d39b;font-size:12px;letter-spacing:.13em;line-height:1.55}
+.jp-hero h1{font-size:clamp(48px,7.1vw,90px);line-height:1.08;color:#fff;margin:16px 0 14px;letter-spacing:-.012em;font-weight:800}
+.jp-hero h2{font-size:clamp(22px,2.6vw,33px);line-height:1.32;max-width:29ch;margin:0 0 22px;color:#f8f5ed;font-weight:600;letter-spacing:0;word-spacing:.025em;text-wrap:balance}
 .jp-hero p{font-size:14px;color:#e0e5ee;margin:0;line-height:1.65}
 .jp-pills{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
 .jp-pills span{font-size:11px;font-weight:600;color:#eef1f8;border:1px solid #b8c5db42;padding:7px 11px;border-radius:40px;background:#ffffff06}
-.jp-hero #jp-format{font-size:12px;font-weight:700;color:#ffe2a4;border:1px solid #d9b77c88;background:#d9b77c1c;padding:8px 15px}
+.jp-hero #jp-format{font-size:12px;font-weight:700;letter-spacing:.025em;color:#ffe2a4;border:1px solid #d9b77caa;background:#d9b77c24;padding:9px 16px}
 .jp-primary{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;min-height:48px;background:linear-gradient(125deg,#f2dfb6,#d9b77c);color:#172943!important;border:1px solid #f2dfb6;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 7px 18px #0002}
 .jp-primary:hover{background:#f5e4c0}
 .jp-hero-awards{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,2.6vw,34px) 0 clamp(20px,2.6vw,34px) clamp(20px,3vw,38px);border-left:1px solid #e1c28555}
-.jp-hero-awards h2{font-size:clamp(20px,2.1vw,28px);max-width:none;margin:9px 0 0;letter-spacing:-.035em}
-.jp-awards{display:grid;grid-template-columns:1.22fr 1fr 1fr;align-items:end;gap:0;margin:26px 0 22px}
-.jp-prize{min-width:0;text-align:center;padding:8px 4px 10px;color:#dbe6f4;border-bottom:1px solid #c5d4ea38}
-.jp-prize+.jp-prize{border-left:1px solid #c5d4ea38}
-.jp-prize:first-child{color:#ffe2a4;border-bottom:2px solid #e8c77e;background:linear-gradient(0deg,#d9b77c19,transparent)}
-.jp-prize:nth-child(3){color:#e5ba9b}
-.jp-prize span{display:block;font-size:10px;line-height:1.4;font-weight:600;color:inherit;white-space:normal}
-.jp-prize strong{display:block;font-family:Manrope,"Plus Jakarta Sans",Arial,sans-serif;font-size:clamp(17px,1.85vw,26px);letter-spacing:-.045em;line-height:1.35;margin-top:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.jp-prize:first-child strong{font-size:clamp(23px,2.45vw,36px);font-weight:800}
-.jp-encouragement{color:#dce4ee;font-size:13px;line-height:1.5;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
-.jp-encouragement strong{font-size:22px;color:#f4d69c;font-weight:800}
+.jp-hero-awards h2{font-size:clamp(22px,2.2vw,30px);max-width:none;margin:8px 0 0;letter-spacing:0;line-height:1.3;font-weight:700}
+.jp-awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;margin:20px 0 16px}
+.jp-prize{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;padding:13px 9px 15px;color:#eef3fa;border:1px solid #b9c8df50;border-radius:12px;background:linear-gradient(140deg,#ffffff13,#a8bbd009);box-shadow:inset 0 1px 0 #ffffff0d}
+.jp-prize:nth-child(2){border-color:#b9c8df72}
+.jp-prize:first-child{grid-column:1/-1;color:#ffe7b0;border:1px solid #e8c77e;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#dfb86b35,transparent 75%),linear-gradient(120deg,#b58d4226,#f2d18b13);padding:16px 16px 18px;box-shadow:inset 0 1px 0 #fff2d329,0 6px 22px #0002}
+.jp-prize:nth-child(3){color:#f0c7aa;border-color:#ca9a795e;background:linear-gradient(140deg,#c0937b1b,#c0937b08)}
+.jp-prize span{display:block;font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.045em;color:inherit;white-space:normal}.jp-prize:first-child span{font-size:13px;font-weight:700}
+.jp-prize strong{display:block;font-family:Manrope,"Plus Jakarta Sans",Arial,sans-serif;font-size:clamp(23px,2.2vw,32px);letter-spacing:0;line-height:1.15;margin:0;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.jp-prize:first-child strong{font-size:clamp(37px,3.65vw,52px);font-weight:800;letter-spacing:.005em}
+.jp-encouragement{color:#f1f3f7;font-size:13px;letter-spacing:.015em;line-height:1.6;display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:10px 13px;border:1px solid #d9b77c42;border-radius:9px;background:#111d3070}
+.jp-encouragement strong{font-size:23px;color:#ffe2a4;font-weight:800;letter-spacing:0}
 .jp-meta{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr 1.45fr;border:1px solid #cec2ac;border-radius:14px;background:linear-gradient(110deg,#f9f5ed,#f0e9dd);overflow:hidden}
 .jp-meta>div{padding:19px clamp(14px,2vw,26px);min-width:0}
 .jp-meta>div+div{border-left:1px solid #d9cdb9}
@@ -86,9 +86,9 @@ body.jp-page{background:#eeeae4}
  .jp-hero h1{font-size:clamp(46px,10vw,78px)}
  .jp-hero h2{font-size:clamp(21px,4.8vw,31px)}
  .jp-hero-awards h2{font-size:clamp(20px,4.2vw,27px)}
- .jp-awards{margin:20px 0 16px}
- .jp-prize strong{font-size:clamp(19px,4.8vw,30px)}
- .jp-prize:first-child strong{font-size:clamp(25px,6.1vw,39px)}
+ .jp-awards{margin:20px 0 16px;gap:10px}
+ .jp-prize strong{font-size:clamp(23px,5.2vw,32px)}
+ .jp-prize:first-child strong{font-size:clamp(37px,8.5vw,52px)}
 }
 @media(max-width:600px){
  .jp-hero{border-radius:16px;padding:24px 20px}
@@ -97,7 +97,7 @@ body.jp-page{background:#eeeae4}
  .jp-hero p{font-size:13px}
  .jp-pills{margin:16px 0 20px;gap:6px}
  .jp-pills span{font-size:10px;padding:6px 8px}
- .jp-hero #jp-format{font-size:11px;padding:7px 12px}
+ .jp-hero #jp-format{font-size:11px;padding:8px 13px}
  .jp-primary{min-height:44px;padding:11px 18px}
  .jp-meta{grid-template-columns:1fr 1fr}
  .jp-meta>div:nth-child(3){grid-column:1/-1;border-top:1px solid #d9cdb9;border-left:0}
@@ -105,7 +105,7 @@ body.jp-page{background:#eeeae4}
  .jp-card{padding:22px 18px}
  .jp-form-grid{grid-template-columns:1fr;gap:14px}
 }
-@media(max-width:360px){.jp-hero{padding:22px 15px}.jp-prize span{font-size:9px}.jp-prize strong{font-size:18px}.jp-prize:first-child strong{font-size:23px}}
+@media(max-width:360px){.jp-hero{padding:22px 15px}.jp-prize span{font-size:11px}.jp-prize strong{font-size:22px}.jp-prize:first-child strong{font-size:37px}.jp-encouragement{font-size:12px;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.jp-event{transition:none}}
 </style></head><body class="jn-subpage jp-page"><a class="jn-skip" href="#main">Skip to content</a><div class="jn-top"><header class="jn-architectural-header"><a class="brand institutional-brand bilingual-brand" href="/" aria-label="Jamia Imam Navavi (RA) — Home"><span class="jn-header-emblem"><img src="/jamia-navbar-emblem.webp" alt="" width="1254" height="652" decoding="async"></span><span class="brand-wordmark"><span class="brand-arabic jn-header-arabic-art" lang="ar" dir="rtl"><span class="jn-header-arabic-measure">جامعة الإمام النووي رضي الله عنه</span><span class="jn-header-arabic-crop" aria-hidden="true"><img src="/jamia-navbar-arabic.webp" alt="" width="1254" height="222" decoding="async"></span></span><strong>Jamia Imam Navavi (RA)</strong></span></a><nav class="nav" id="nav" aria-label="Main navigation"><a href="/">Home</a><details><summary>About</summary><div><a href="/about.html">About Jamia</a><a href="/institutions.html">Our Institutions</a></div></details><details><summary>Academics</summary><div><a href="/courses.html">Courses</a><a href="/projects.html">Projects</a></div></details><a href="/admissions.html">Admissions</a><a href="/campus.html">Campus</a><details><summary>Discover</summary><div><a href="/global.html">Global Engagement</a><a href="/news.html">News &amp; Events</a><a aria-current="page" href="/programmes.html">Programmes</a><a href="/gallery.html">Gallery</a><a href="/convocation.html">Convocation</a><a href="/alumni.html">Alumni</a><a href="/support.html">Support Jamia</a></div></details><a href="/contact.html">Contact</a></nav><div class="head-actions"><button class="search" id="search" type="button" aria-label="Search Jamia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button><button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="/admissions.html" class="btn">Explore Jamia</a></div></header></div>
 <main id="main" class="jp-main">
