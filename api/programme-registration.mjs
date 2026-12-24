@@ -33,7 +33,11 @@ async function context(c){
  let p;try{p=await remote('https://www.googleapis.com/drive/v3/files/'+id+'/permissions?fields=permissions(type,role,emailAddress),nextPageToken',{headers:auth});}catch{throw new Error('Sheet access not verified');}
  const ps=p.permissions;
  const expected=new Map([[c.owner,'owner'],[c.account,'writer'],...c.editors.map(email=>[email,'writer'])]);
- if(p.nextPageToken||!Array.isArray(ps)||ps.length!==expected.size||new Set(ps.map(x=>x.emailAddress?.toLowerCase())).size!==expected.size||ps.some(x=>x.type!=='user'||expected.get(x.emailAddress?.toLowerCase())!==x.role))throw new Error('Private permissions not verified');
+ if(p.nextPageToken||!Array.isArray(ps))throw new Error('permissions_incomplete');
+ if(ps.some(x=>x.type!=='user'))throw new Error('non_individual_sharing');
+ if(!ps.some(x=>x.role==='owner'&&x.emailAddress?.toLowerCase()===c.owner))throw new Error('owner_mismatch');
+ if(!ps.some(x=>x.role==='writer'&&x.emailAddress?.toLowerCase()===c.account))throw new Error('service_account_not_editor');
+ if(ps.length!==expected.size||new Set(ps.map(x=>x.emailAddress?.toLowerCase())).size!==expected.size||ps.some(x=>expected.get(x.emailAddress?.toLowerCase())!==x.role))throw new Error('additional_permissions');
  return {auth,base:'https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/',spreadsheet:'https://sheets.googleapis.com/v4/spreadsheets/'+id};
 }
 const range=(event,cells)=>encodeURIComponent("'"+event.tab.replace(/'/g,"''")+"'!"+cells);
@@ -45,7 +49,7 @@ async function setupStatus(){
  const c=config();
  if(!c)return 'configuration_pending';
  if(c.approved.length)return 'setup_disabled';
- let ctx;try{ctx=await context(c);}catch(e){return e.message==='Sheet access not verified'?'sheet_access_pending':e.message==='Private permissions not verified'?'private_permissions_pending':'identity_pending';}
+ let ctx;try{ctx=await context(c);}catch(e){const allowed=['permissions_incomplete','non_individual_sharing','owner_mismatch','service_account_not_editor','additional_permissions'];return e.message==='Sheet access not verified'?'sheet_access_pending':allowed.includes(e.message)?e.message:'identity_pending';}
  const event=events.find(e=>e.id==='tibyan-madrasa-2027');
  try{await ready(ctx,event);return 'header_verified';}catch{return 'header_pending';}
 }
