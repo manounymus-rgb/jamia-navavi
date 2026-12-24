@@ -38,7 +38,7 @@ async function context(c){
 }
 const range=(event,cells)=>encodeURIComponent("'"+event.tab.replace(/'/g,"''")+"'!"+cells);
 async function ready(ctx,event){
- const r=await remote(ctx.base+range(event,'A1:K1'),{headers:ctx.auth});
+ const r=await remote(ctx.base+range(event,'A1:M1'),{headers:ctx.auth});
  if(JSON.stringify(r.values?.[0])!==JSON.stringify(columns))throw new Error('Sheet header not verified');
 }
 let statusCache=null;
@@ -90,8 +90,8 @@ export default {async fetch(request){
    const ctx=await context(c);await ready(ctx,event);
    const ids=await remote(ctx.base+range(event,'A2:A'),{headers:ctx.auth});
    if(ids.values?.some(row=>row[0]===v.id))return json({ok:true,reference:v.id});
-   const row=[v.id,new Date().toISOString(),event.id,v.name,v.age,'Cutoff confirmed',v.madrasa,v.guardian,v.phone,v.address,'Adult parent/legal guardian — self-declared consent'];
-   const saved=await remote(ctx.base+range(event,'A1:K1')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});
+   const row=[v.id,new Date().toISOString(),event.id,v.name,v.age,'Cutoff confirmed',v.madrasa,v.guardian,v.phone,v.address,'Adult parent/legal guardian — self-declared consent',v.district,v.state];
+   const saved=await remote(ctx.base+range(event,'A1:M1')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{...ctx.auth,'Content-Type':'application/json'},body:JSON.stringify({majorDimension:'ROWS',values:[row]})});
    if(saved.updates?.updatedRows!==1)throw new Error('Submission not confirmed');
    return json({ok:true,reference:v.id});
  }catch{return json({ok:false,message:'Submission could not be confirmed. If you already submitted, please contact the organisers before sending another application.'},503);}

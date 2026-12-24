@@ -42,7 +42,7 @@ by('jp-form').addEventListener('submit',async e=>{
  let phone=String(f.get('phone')||'').replace(/[\s()-]/g,'');if(phone.startsWith('+91'))phone=phone.slice(3);else if(/^91\d{10}$/.test(phone))phone=phone.slice(2);
  if(!/^[6-9]\d{9}$/.test(phone)){state('Enter a valid 10-digit Indian guardian mobile number.','error');by('jp-phone').focus();return;}
  try{requestId ||= crypto.randomUUID();}catch{state('Secure registration requires a supported browser.','error');return;}
- const payload={event:event.id,requestId,name:String(f.get('name')||'').trim(),dob:d,madrasa:String(f.get('madrasa')||'').trim(),guardian:String(f.get('guardian')||'').trim(),phone,address:String(f.get('address')||'').trim(),consent:f.get('consent')==='on',website:String(f.get('website')||'')};
+ const payload={event:event.id,requestId,name:String(f.get('name')||'').trim(),dob:d,madrasa:String(f.get('madrasa')||'').trim(),guardian:String(f.get('guardian')||'').trim(),phone,address:String(f.get('address')||'').trim(),district:String(f.get('district')||'').trim(),state:String(f.get('state')||'').trim(),consent:f.get('consent')==='on',website:String(f.get('website')||'')};
  busy=true;by('jp-submit').disabled=true;set('jp-submit','Submitting…');state('Submitting securely. Please do not close this page.','open');
  try{
   const r=await fetch('/api/programme-registration',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});

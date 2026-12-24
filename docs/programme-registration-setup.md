@@ -5,8 +5,8 @@ The new programme catalogue and registration endpoint are separate from the acad
 ## Before opening registration
 
 1. An authorized adult institutional organizer confirms dates, eligibility, the stated use of the information, guardian verification process, and retention/deletion arrangements.
-2. The official institutional account creates a **new private spreadsheet**. Do not reuse the admissions spreadsheet. Create a tab named **TIBYAN Madrasa 2027**. Put the following exact column names in row 1 (A:K):
-   Registration ID | Submitted at (UTC) | Programme | Student name | Age at programme start | Birth-date eligibility | Madrasa | Parent or guardian | Guardian mobile | Correspondence address | Guardian consent
+2. The official institutional account creates a **new private spreadsheet**. Do not reuse the admissions spreadsheet. Create a tab named **TIBYAN Madrasa 2027**. Put the following exact column names in row 1 (A:M):
+   Registration ID | Submitted at (UTC) | Programme | Student name | Age at programme start | Birth-date eligibility | Madrasa | Parent or guardian | Guardian mobile | Correspondence address | Guardian consent | District | State
 3. Share only with the authorized named adult owner, designated adult organizers as editors, and the website service account as editor. Do not enable public, group, or domain access. Configure the institutional owner's email and any additional approved editors to match the sheet ACL exactly.
 4. In the existing Vercel project, set production environment variables:
    - JAMIA_PROGRAMME_SHEET_ID: new spreadsheet ID
