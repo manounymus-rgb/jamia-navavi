@@ -72,9 +72,9 @@ body.jp-page{
 .jp-submit{width:100%;border:1px solid #263b5e;border-radius:50px;padding:14px 20px;min-height:49px;background:linear-gradient(115deg,#233b62,#172943);color:#fff;font:700 13px "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer}
 .jp-submit:hover{background:#304b75}
 .jp-submit:disabled{background:#8c939f;border-color:#8c939f;color:#fff;cursor:not-allowed}
-.jp-success{padding:22px;border-radius:14px;background:#e5f1e7;color:#155a37;overflow-wrap:anywhere}
-.jp-success h3{margin:0 0 10px;font-size:20px}
-.jp-success p{margin:8px 0;color:inherit}
+.jp-success{padding:clamp(30px,5vw,48px) 20px;border-radius:14px;background:#e5f1e7;color:#155a37;overflow-wrap:anywhere;text-align:center;display:grid;justify-items:center;gap:16px}
+.jp-success h3{margin:0;font-size:clamp(24px,3.5vw,34px);font-weight:800;line-height:1.3;letter-spacing:0;color:inherit}
+.jp-success .jp-success-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#155a37;color:#fff}
 .jp-success code{font-size:11px}
 .jp-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0 24px}
 .jp-event{display:grid;gap:6px;padding:16px 18px;border:1px solid #d9d0c3;background:#faf7f2;border-radius:12px;transition:border-color .2s}
@@ -136,7 +136,7 @@ body.jp-page{
   </div><div class="jp-trap" aria-hidden="true"><label for="jp-website">Leave blank</label><input id="jp-website" name="website" tabindex="-1" autocomplete="off"></div>
   <label class="jp-consent"><input name="consent" type="checkbox" required><span>I am an adult parent or legal guardian of this student. I confirm eligibility and consent to the stated use of this information for this programme.</span></label>
   <button class="jp-submit" id="jp-submit" type="submit">Submit registration</button></fieldset></form>
-  <div id="jp-success" class="jp-success" tabindex="-1" role="status" hidden><h3>Registration received.</h3><p>Keep your registration reference:</p><code id="jp-reference"></code><p>This confirms receipt of your registration, not final competition selection.</p></div>
+  <div id="jp-success" class="jp-success" tabindex="-1" role="status" hidden><span class="jp-success-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12 4 4L19 6"/></svg></span><h3>Registration completed successfully!</h3><code id="jp-reference" hidden></code></div>
   <details class="jp-privacy"><summary>Programme privacy &amp; guardian consent</summary><p>The form is for adult parents or legal guardians. Student name, age, madrasa, guardian name, mobile, correspondence address, district, state and consent are submitted to the restricted programme registration sheet. Date of birth is checked for eligibility but not stored in that sheet. No documents, photos or payments are collected. Information is intended only for programme administration and communication by authorised organisers. Contact the institution for corrections, withdrawal or deletion requests: <a href="mailto:info@jamiaimamnavavi-ra.com">info@jamiaimamnavavi-ra.com</a>.</p><p>Self-declared consent does not establish verified guardianship. The organisers must confirm the appropriate guardian authority and retention arrangements before collecting any further information.</p></details>
   </section>
   <p class="jp-side-note">For programme enquiries, <a href="/contact.html">contact Jamia</a>. Competition and registration are separate from academic admissions.</p>
