@@ -13,7 +13,7 @@ function config(){
  const account=(process.env.JAMIA_PROGRAMME_SERVICE_ACCOUNT||process.env.JAMIA_ADMISSION_SERVICE_ACCOUNT||'').trim().toLowerCase();
  const editors=list(process.env.JAMIA_PROGRAMME_APPROVED_EDITORS).map(x=>x.toLowerCase());
  const approved=list(process.env.JAMIA_PROGRAMME_OPEN_IDS);
- if(process.env.VERCEL_ENV!=='production'||!sheet||sheet===process.env.JAMIA_ADMISSION_TEST_SHEET||!provider||!account||!owner||!approved.length||owner===account||!/^[-\w]{15,}$/.test(sheet)||![owner,account,...editors].every(x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))||new Set([owner,account,...editors]).size!==editors.length+2)return null;
+ if(process.env.VERCEL_ENV!=='production'||!sheet||sheet===process.env.JAMIA_ADMISSION_TEST_SHEET||!provider||!account||!owner||owner===account||!/^[-\w]{15,}$/.test(sheet)||![owner,account,...editors].every(x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))||new Set([owner,account,...editors]).size!==editors.length+2)return null;
  return {sheet,owner,provider,account,editors,approved};
 }
 function canOpen(c,event){return !!c&&c.approved.includes(event.id)&&todayIST()<=event.end;}
@@ -30,16 +30,24 @@ async function context(c){
  if(!access.accessToken)throw new Error('Identity unavailable');
  const auth={Authorization:'Bearer '+access.accessToken};
  const id=encodeURIComponent(c.sheet);
- const p=await remote('https://www.googleapis.com/drive/v3/files/'+id+'/permissions?fields=permissions(type,role,emailAddress),nextPageToken',{headers:auth});
+ let p;try{p=await remote('https://www.googleapis.com/drive/v3/files/'+id+'/permissions?fields=permissions(type,role,emailAddress),nextPageToken',{headers:auth});}catch{throw new Error('Sheet access not verified');}
  const ps=p.permissions;
  const expected=new Map([[c.owner,'owner'],[c.account,'writer'],...c.editors.map(email=>[email,'writer'])]);
  if(p.nextPageToken||!Array.isArray(ps)||ps.length!==expected.size||new Set(ps.map(x=>x.emailAddress?.toLowerCase())).size!==expected.size||ps.some(x=>x.type!=='user'||expected.get(x.emailAddress?.toLowerCase())!==x.role))throw new Error('Private permissions not verified');
- return {auth,base:'https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/'};
+ return {auth,base:'https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/',spreadsheet:'https://sheets.googleapis.com/v4/spreadsheets/'+id};
 }
 const range=(event,cells)=>encodeURIComponent("'"+event.tab.replace(/'/g,"''")+"'!"+cells);
 async function ready(ctx,event){
  const r=await remote(ctx.base+range(event,'A1:M1'),{headers:ctx.auth});
  if(JSON.stringify(r.values?.[0])!==JSON.stringify(columns))throw new Error('Sheet header not verified');
+}
+async function setupStatus(){
+ const c=config();
+ if(!c)return 'configuration_pending';
+ if(c.approved.length)return 'setup_disabled';
+ let ctx;try{ctx=await context(c);}catch(e){return e.message==='Sheet access not verified'?'sheet_access_pending':e.message==='Private permissions not verified'?'private_permissions_pending':'identity_pending';}
+ const event=events.find(e=>e.id==='tibyan-madrasa-2027');
+ try{await ready(ctx,event);return 'header_verified';}catch{return 'header_pending';}
 }
 let statusCache=null;
 async function getStatuses(){
@@ -71,6 +79,7 @@ async function readBounded(req){
 const pending=new Set();
 export default {async fetch(request){
  if(request.method==='GET'){
+   if(new URL(request.url).searchParams.get('check')==='setup'&&process.env.JAMIA_PROGRAMME_SETUP_CHECK==='1')return json({ok:true,setup:await setupStatus()});
    const statuses=await getStatuses();
    return json({ok:true,events:events.map(e=>({...publicEvent(e),open:statuses[e.id]===true}))});
  }
