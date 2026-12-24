@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const by=id=>document.getElementById(id);
 const set=(id,value)=>{by(id).textContent=value;};
-const state=(message,kind='closed')=>{const s=by('jp-status');s.textContent=message;s.dataset.state=kind;};
+const state=(message,kind='closed')=>{const s=by('jp-status');s.textContent=message;s.dataset.state=kind;s.hidden=!message;};
 const money=value=>'₹'+new Intl.NumberFormat('en-IN').format(value);
 const todayIST=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10);
 const dayAfter=date=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);};
@@ -31,7 +31,7 @@ function render(item){
  dob.addEventListener('input',()=>{const v=dob.value;by('jp-age').value=v&&v>item.cutoff&&v<=dob.max?String(ageAt(v,item.start)):'';});
  by('jp-fields').disabled=!item.open;
  set('jp-cta',item.open?'Register Now':'Registration details');
- state(item.open?'Registration is open. Complete the form below.':'Registration is not open yet. The form will be enabled once the organisers confirm the secure registration arrangements.',item.open?'open':'closed');
+ state(item.open?'':'Registration is not open yet. The form will be enabled once the organisers confirm the secure registration arrangements.',item.open?'open':'closed');
  by('jp-detail').hidden=false;
 }
 by('jp-form').addEventListener('submit',async e=>{
