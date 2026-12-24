@@ -4,6 +4,19 @@
 var head=document.querySelector('#home.hero>header.jn-architectural-header,.jn-subpage .jn-top>header.jn-architectural-header');
 var nav=document.getElementById('nav'),menu=document.getElementById('menu'),search=document.getElementById('search');
 if(!head||!nav||!menu)return;
+/* Programme hub: one direct link in the shared desktop and mobile menu. */
+var programmeLink=nav.querySelector('a[href="/programmes.html"]');
+var admissionsLink=nav.querySelector('a[href="/admissions.html"]');
+if(!programmeLink&&admissionsLink&&admissionsLink.parentElement===nav){
+  programmeLink=document.createElement('a');
+  programmeLink.href='/programmes.html';
+  programmeLink.textContent='Programmes';
+  admissionsLink.after(programmeLink);
+}
+if(programmeLink&&window.location.pathname==='/programmes.html'){
+  programmeLink.classList.add('active');
+  programmeLink.setAttribute('aria-current','page');
+}
 var home=head.parentElement.id==='home',wrap=head.parentElement;
 /* Home waits for the full hero; inner pages wait only for their own top navbar. */
 var revealBoundary=wrap;
