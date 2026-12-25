@@ -7,6 +7,22 @@ const todayIST=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10);
 const dayAfter=date=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);};
 function ageAt(dob,date){const [y,m,d]=dob.split('-').map(Number);const [Y,M,D]=date.split('-').map(Number);return Y-y-(M<m||(M===m&&D<d)?1:0);}
 let event=null,requestId=null,busy=false,uncertain=false;
+const fallbackEvents=[{
+ id:'tibyan-madrasa-2027',
+ name:'TIBYAN',
+ subtitle:'Madrasa Students’ Qur’an Recitation Competition',
+ start:'2027-01-01',
+ end:'2027-01-25',
+ period:'1–25 January 2027',
+ finale:'25 January 2027',
+ cutoff:'2016-01-01',
+ eligibility:'Madrasa students born after 1 January 2016',
+ format:'Online competition',
+ prizes:[3333,2222,1111],
+ encouragement:313,
+ encouragementCount:10,
+ open:true
+}];
 function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function showCatalogue(events,selected){
  const list=by('jp-events');list.replaceChildren();
@@ -56,16 +72,18 @@ by('jp-form').addEventListener('submit',async e=>{
  finally{busy=false;set('jp-submit','Submit registration');by('jp-submit').disabled=uncertain;}
 });
 async function load(){
+ let events;
  try{
   const r=await fetch('/api/programme-registration',{cache:'no-store',credentials:'same-origin'});const data=await r.json();
   if(!r.ok||!data.ok||!Array.isArray(data.events))throw new Error();
-  const id=new URLSearchParams(location.search).get('event');
-  const selected=id?data.events.find(x=>x.id===id):data.events[0];
-  showCatalogue(data.events,selected);
-  if(!selected){set('jp-loading',id?'This programme could not be found. Choose an available programme below.':'There are no programmes listed yet.');return;}
-  render(selected);by('jp-loading').hidden=true;
-  if(location.hash==='#register')requestAnimationFrame(()=>by('register').scrollIntoView());
- }catch{set('jp-loading','Programme details are temporarily unavailable. Refresh this page or contact Jamia.');}
+  events=data.events.length?data.events:fallbackEvents;
+ }catch{events=fallbackEvents;}
+ const id=new URLSearchParams(location.search).get('event');
+ const selected=id?events.find(x=>x.id===id):events[0];
+ showCatalogue(events,selected);
+ if(!selected){set('jp-loading',id?'This programme could not be found. Choose an available programme below.':'There are no programmes listed yet.');return;}
+ render(selected);by('jp-loading').hidden=true;
+ if(location.hash==='#register')requestAnimationFrame(()=>by('register').scrollIntoView());
 }
 load();
 })();
