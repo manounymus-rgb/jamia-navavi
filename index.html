@@ -885,7 +885,7 @@ main>#institutions.jia-section+#campus.jf-home{background:linear-gradient(180deg
 .jn-portrait-bridge .jn-bridge-panel:nth-child(3){left:65%;width:35%;clip-path:polygon(11.4286% 0,100% 0,100% 100%,0 100%)}
 .jn-portrait-bridge .jn-bridge-panel img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;filter:none;transform:none}
 .jn-portrait-bridge .jn-bridge-panel:nth-child(1) img{object-position:58% 32%}
-.jn-portrait-bridge .jn-bridge-panel:nth-child(2) img{object-position:44% 24%}
+.jn-portrait-bridge .jn-bridge-panel:nth-child(2) img{position:absolute;top:calc(var(--jamia-curve-height) * .72);height:calc(100% - var(--jamia-curve-height) * .72);object-position:44% 0%}
 .jn-portrait-bridge .jn-bridge-panel:nth-child(3) img{object-position:85% 24%}
 .jn-portrait-bridge .jn-bridge-diagonals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .jn-portrait-bridge>.jn-bridge-top{position:absolute;inset:0 0 auto;width:100%;height:var(--jamia-curve-height);pointer-events:none}
@@ -895,7 +895,6 @@ main>#institutions.jia-section+#campus.jf-home{background:linear-gradient(180deg
 @media(max-width:760px){
  #main>#home.hero+.jn-portrait-bridge{height:clamp(170px,48vw,260px)}
  .jn-portrait-bridge .jn-bridge-panel:nth-child(1) img{object-position:58% 20%}
- .jn-portrait-bridge .jn-bridge-panel:nth-child(2) img{object-position:44% 20%}
  .jn-portrait-bridge .jn-bridge-panel:nth-child(3) img{object-position:62% 20%}
 }
 
