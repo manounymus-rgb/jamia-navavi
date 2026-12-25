@@ -7,7 +7,7 @@
     { "src": "api/*.mjs", "use": "@vercel/node" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/api/(.*)", "dest": "/api/$1.mjs" },
     { "src": "/assets/(.*)", "dest": "/images/assets/$1" },
     { "src": "/(.*\\.(webp|jpg|jpeg|png|ico|svg|avif))", "dest": "/images/$1" },
     { "src": "/robots.txt", "dest": "/robots.txt" },
