@@ -1985,7 +1985,7 @@ document.addEventListener('visibilitychange',sync);window.jamiaMediaChange(reduc
   if(!rows.length||rows.length!==portraits.length)return;
   var mobile=window.matchMedia('(max-width:600px)'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   /* Original row/portrait references remain paired; only mobile display order changes. */
-  var mobileOrder=[2,3,1,4,0];
+  var mobileOrder=[2,3,4,0,1];
   var enabled=false,selected=-1,buttons=[],guide=null;
   function select(index, reveal){
     selected=index===selected?-1:index;
