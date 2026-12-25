@@ -19,7 +19,12 @@
     goldlight: "#e8c77e", paper: "#f7f5ee", shell: "#ece9df",
     ink: "#173333", muted: "#526561"
   };
-  const state = { content: { version: 1, theme: {}, pages: {} }, page: "index.html", snapshot: null };
+  const state = {
+    content: { version: 1, theme: {}, pages: {} },
+    latestUpdates: { version: 1, announcements: [] },
+    page: "index.html",
+    snapshot: null
+  };
   const $ = (id) => document.getElementById(id);
   const loginScreen = $("loginScreen");
   const adminShell = $("adminShell");
@@ -244,6 +249,99 @@
     }
   };
 
+  const latestField = (label, value, type = "text") => {
+    const wrapper = document.createElement("label");
+    wrapper.textContent = label;
+    const input = document.createElement(type === "textarea" ? "textarea" : "input");
+    if (type !== "textarea") input.type = type;
+    input.value = value || "";
+    wrapper.append(input);
+    return { wrapper, input };
+  };
+
+  const renderLatestUpdates = () => {
+    const list = $("latestList");
+    list.replaceChildren();
+    const announcements = state.latestUpdates.announcements || [];
+    if (!announcements.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No Latest Updates images yet.";
+      list.append(empty);
+      return;
+    }
+    announcements.forEach((announcement, index) => {
+      const card = createCard(announcement.title || `Update ${index + 1}`);
+      const thumb = document.createElement("img");
+      thumb.className = "image-thumb";
+      thumb.src = announcement.image || "";
+      thumb.alt = announcement.alt || "";
+      card.append(thumb);
+
+      const title = latestField("Title", announcement.title);
+      const image = latestField("Image URL", announcement.image);
+      const alt = latestField("Alt text", announcement.alt, "textarea");
+      const description = latestField("Description", announcement.description, "textarea");
+      const link = latestField("Link", announcement.link);
+      const linkLabel = latestField("Link label", announcement.linkLabel);
+      const priority = latestField("Priority", String(announcement.priority ?? 0), "number");
+      const publishAt = latestField("Publish date", announcement.publishAt ? announcement.publishAt.slice(0, 16) : "", "datetime-local");
+      const expiresAt = latestField("Expiry date", announcement.expiresAt ? announcement.expiresAt.slice(0, 16) : "", "datetime-local");
+
+      const enabledLabel = document.createElement("label");
+      enabledLabel.className = "checkbox-label";
+      const enabled = document.createElement("input");
+      enabled.type = "checkbox";
+      enabled.checked = announcement.enabled !== false;
+      enabledLabel.append(enabled, "Show this update");
+
+      const update = () => {
+        announcement.title = title.input.value;
+        announcement.image = image.input.value;
+        announcement.alt = alt.input.value;
+        announcement.description = description.input.value;
+        announcement.link = link.input.value;
+        announcement.linkLabel = linkLabel.input.value;
+        announcement.priority = Number(priority.input.value) || 0;
+        announcement.enabled = enabled.checked;
+        announcement.publishAt = publishAt.input.value ? new Date(publishAt.input.value).toISOString() : "";
+        announcement.expiresAt = expiresAt.input.value ? new Date(expiresAt.input.value).toISOString() : "";
+        state.content.latestUpdates = state.latestUpdates;
+        $("saveState").textContent = "Unsaved changes";
+      };
+      [title, image, alt, description, link, linkLabel, priority, publishAt, expiresAt]
+        .forEach(({ input }) => input.addEventListener("input", update));
+      enabled.addEventListener("change", update);
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      const upload = document.createElement("button");
+      upload.type = "button";
+      upload.textContent = "Upload replacement";
+      upload.addEventListener("click", () => imagePicker(async (src) => {
+        image.input.value = src;
+        thumb.src = src;
+        update();
+      }));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", () => {
+        state.latestUpdates.announcements.splice(index, 1);
+        state.content.latestUpdates = state.latestUpdates;
+        renderLatestUpdates();
+        $("saveState").textContent = "Unsaved changes";
+      });
+      actions.append(upload, remove);
+      card.append(
+        title.wrapper, image.wrapper, alt.wrapper, description.wrapper,
+        link.wrapper, linkLabel.wrapper, priority.wrapper, publishAt.wrapper,
+        expiresAt.wrapper, enabledLabel, actions
+      );
+      list.append(card);
+    });
+  };
+
   const renderSettings = () => {
     const page = pageContent();
     $("pageTitle").value = page.title || state.snapshot?.title || "";
@@ -333,6 +431,15 @@
     }
     state.content.theme ||= {};
     state.content.pages ||= {};
+    if (!state.content.latestUpdates) {
+      const response = await fetch("/jamia-live.json", { cache: "no-store" });
+      state.content.latestUpdates = response.ok
+        ? await response.json()
+        : { version: 1, announcements: [] };
+    }
+    state.latestUpdates = state.content.latestUpdates;
+    state.latestUpdates.version ||= 1;
+    state.latestUpdates.announcements ||= [];
   };
 
   const showAdmin = async () => {
@@ -341,6 +448,7 @@
     await loadContent();
     renderPageList();
     renderTheme();
+    renderLatestUpdates();
     await selectPage(state.page);
   };
 
@@ -379,12 +487,28 @@
   $("saveButton").addEventListener("click", async () => {
     pageContent().title = $("pageTitle").value;
     pageContent().description = $("pageDescription").value;
+    state.content.latestUpdates = state.latestUpdates;
     $("saveState").textContent = "Saving…";
     try {
       await request(API, {
         method: "POST",
         body: JSON.stringify({ action: "save", content: state.content })
       });
+
+      $("addLatestButton").addEventListener("click", () => imagePicker(async (src) => {
+        state.latestUpdates.announcements.unshift({
+          id: `latest-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          enabled: true,
+          title: "New Latest Update",
+          image: src,
+          alt: "",
+          description: "",
+          priority: 0
+        });
+        state.content.latestUpdates = state.latestUpdates;
+        renderLatestUpdates();
+        $("saveState").textContent = "Unsaved changes";
+      }));
       $("saveState").textContent = "Saved";
       toast("Changes saved");
     } catch (error) {

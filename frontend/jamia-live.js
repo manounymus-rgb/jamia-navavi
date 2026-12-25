@@ -1,7 +1,7 @@
 /* JAMIA LIVE — homepage-only, no external dependencies. */
 (()=>{"use strict";
 if(document.getElementById("jl-live-bubble"))return;
-const CONFIG="/jamia-live.json",KEY="jamia-live:v1",DELAY=12000,POLL=60000,MAX=100,STORY_DURATION=10000;
+const CONFIG="/api/cms?mode=latest",FALLBACK="/jamia-live.json",KEY="jamia-live:v1",DELAY=12000,POLL=60000,MAX=100,STORY_DURATION=10000;
 const mobilePositionMedia=matchMedia("(max-width: 600px)");
 function positionKey(){return mobilePositionMedia.matches?"jamia-live:mobile:v1":KEY;}
 const now=()=>Date.now();
@@ -124,7 +124,7 @@ function refresh(initial=false){
  if(isOpen()){suppressBatch();if(previous!==active.map(p=>p.id).join("|")||initial)render();}
  schedule(initial);
 }
-async function fetchData(){if(fetching)return;fetching=true;try{const res=await fetch(CONFIG,{cache:"no-store",credentials:"same-origin"});if(!res.ok)throw Error("config unavailable");const data=await res.json();if(!Array.isArray(data?.announcements))throw Error("invalid config");const initial=!loaded;raw=data;loaded=true;refresh(initial);if(isOpen()&&!active.length)render()}catch{if(!loaded){loaded=true;if(isOpen())render()}}finally{fetching=false}}
+async function fetchData(){if(fetching)return;fetching=true;try{let res=await fetch(CONFIG,{cache:"no-store",credentials:"same-origin"});if(!res.ok)res=await fetch(FALLBACK,{cache:"no-store",credentials:"same-origin"});if(!res.ok)throw Error("config unavailable");const data=await res.json();if(!Array.isArray(data?.announcements))throw Error("invalid config");const initial=!loaded;raw=data;loaded=true;refresh(initial);if(isOpen()&&!active.length)render()}catch{if(!loaded){loaded=true;if(isOpen())render()}}finally{fetching=false}}
 function bounds(){const v=window.visualViewport,w=v?.width||document.documentElement.clientWidth,h=v?.height||window.innerHeight;return {left:(v?.offsetLeft||0)+8,top:(v?.offsetTop||0)+8,right:Math.max((v?.offsetLeft||0)+8,(v?.offsetLeft||0)+w-bubble.offsetWidth-8),bottom:Math.max((v?.offsetTop||0)+8,(v?.offsetTop||0)+h-bubble.offsetHeight-8)}}
 const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
 function place(x,y,b=bounds()){setStyle(bubble,"right","auto");setStyle(bubble,"bottom","auto");setStyle(bubble,"left",clamp(x,b.left,b.right)+"px");setStyle(bubble,"top",clamp(y,b.top,b.bottom)+"px")}

@@ -9,6 +9,7 @@ const PUBLIC_HEADERS = {
   'Referrer-Policy': 'same-origin'
 };
 const contentFile = fileURLToPath(new URL('../../frontend/jamia-cms.json', import.meta.url));
+const latestFile = fileURLToPath(new URL('../../frontend/jamia-live.json', import.meta.url));
 const uploadDir = fileURLToPath(new URL('../../frontend/uploads/', import.meta.url));
 const defaultContent = { version: 1, theme: {}, pages: {} };
 const json = (body, status = 200, extra = {}) => Response.json(body, {
@@ -86,6 +87,19 @@ const readContent = async () => {
   return readLocalContent();
 };
 
+const readLatestUpdates = async () => {
+  const content = await readContent();
+  if (content?.latestUpdates && Array.isArray(content.latestUpdates.announcements)) {
+    return content.latestUpdates;
+  }
+  try {
+    return JSON.parse(await readFile(latestFile, 'utf8'));
+  } catch (error) {
+    if (error?.code === 'ENOENT') return { version: 1, announcements: [] };
+    throw error;
+  }
+};
+
 const blobPut = async (path, body, contentType) => {
   const token = process.env.JAMIA_CMS_BLOB_TOKEN || process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) throw new Error('CMS storage is not configured');
@@ -121,6 +135,9 @@ const validContent = (content) => {
         typeof page.texts !== 'object' || typeof page.images !== 'object' ||
         typeof page.links !== 'object' || typeof page.addedImages !== 'object') return false;
   }
+  if (content.latestUpdates !== undefined &&
+      (!content.latestUpdates || typeof content.latestUpdates !== 'object' ||
+       !Array.isArray(content.latestUpdates.announcements))) return false;
   return true;
 };
 
@@ -148,6 +165,10 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'GET' && url.searchParams.get('mode') === 'content') {
       try { return json(await readContent()); }
+      catch (error) { return json({ ok: false, message: error.message }, 503); }
+    }
+    if (request.method === 'GET' && url.searchParams.get('mode') === 'latest') {
+      try { return json(await readLatestUpdates()); }
       catch (error) { return json({ ok: false, message: error.message }, 503); }
     }
     if (request.method === 'GET' && url.searchParams.get('mode') === 'session') {

@@ -274,7 +274,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 
 .editor-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-bottom: 1px solid var(--line);
 }
 .editor-tabs button {
@@ -327,6 +327,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
   font-size: 9px;
 }
 .editor-card textarea { min-height: 74px; resize: vertical; }
+.editor-card input[type="checkbox"] {
+  width: auto;
+  margin-right: 7px;
+}
+.editor-card .checkbox-label {
+  display: flex;
+  align-items: center;
+  margin: 12px 0 6px;
+  color: var(--ink);
+  font-size: 11px;
+  text-transform: none;
+}
 .editor-card .card-meta {
   display: flex;
   align-items: center;

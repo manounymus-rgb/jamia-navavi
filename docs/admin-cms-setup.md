@@ -2,6 +2,8 @@
 
 The private editor is available at `/admin.html`. It is not linked from public pages and is marked `noindex,nofollow`.
 
+The **Latest** tab manages the homepage Latest Updates viewer. It can upload a new poster, replace an existing poster, edit the title/description/alt text/link/date fields, enable or disable an update, and delete an update.
+
 ## Required environment variables
 
 - `JAMIA_ADMIN_PASSWORD`: administrator password.
