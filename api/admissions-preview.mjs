@@ -1,1 +1,1 @@
-export default { fetch(){return Response.json({ok:false,message:'The document-upload preview has been retired. Use the initial registration page.'},{status:410,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})} };
+export { default } from '../backend/api/admissions-preview.mjs';
