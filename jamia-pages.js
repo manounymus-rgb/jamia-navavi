@@ -237,11 +237,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   if(!first)return;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   var sources=[
-    ['/highlight-hadith-01.webp','69% 35%',1365],
-    ['/highlight-hadith-02.webp','42% 30%',1365],
-    ['/highlight-hadith-03.webp','60% 31%',1365],
     ['/highlight-hadith-04.webp','47% 40%',1365],
-    ['/highlight-hadith-05.webp','60% 36%',1365],
     ['/highlight-hadith-07.webp','60% 35%',1365],
     ['/highlight-hadith-08.webp','50% 40%',1365]
   ];
